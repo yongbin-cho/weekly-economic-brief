@@ -83,7 +83,7 @@ CH = [
   ("10월", "dn", "10월 바이낸스 63억달러 해킹", "역대 최대 가상자산 탈취로 투자심리 위축"),
   ("11월", "dn", "11월 △23%, 6만달러 붕괴", "현물 ETF 월간 사상 최대 유출, 금리 인상 우려"),
   (ASOF, "dn", "12월 4만달러대", "연준 추가 인상 우려 속 롱 포지션 연쇄 청산")], dp=0, every=2)]
-flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
+flowsec = chartlib.section("sec-flow", "01", "지표 추이 분석", "", CH)
 
 EVENTS = [("국제", "1/29", "금값 사상 최고", "현물 5,595달러, 이튿날 △9.8%", "연초 금 변동성 확대"),
           ("국제", "2월 말", "미국·이스라엘-이란 전쟁", "중동 원유 공급 차질", "3월 WTI +51%, 코스피 △19%"),
@@ -115,12 +115,12 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <style>{css}</style></head><body>
 <header class="top"><div class="w bar"><span class="brand">{chartlib.per("연간")}</span><span class="mid"><select id="wkSel" aria-label="연도 선택"><option value="{YEAR_ID}" selected>{YEAR_LABEL}</option></select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">연간 경제 동향</span></h1><p class="ml">월말 종가 기준 · 변동은 전년말 종가 대비 · {ASOF}까지 반영</p></div></header>
-<nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">지표 추이</a><a href="#sec-table">지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">주요 사건</a></div></nav>
+<nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">추이 분석</a><a href="#sec-table">핵심 지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">주요 사건</a></div></nav>
 <main class="w">
 <section id="kpi" class="kg">{kpi}</section>
 <p class="basis">{ASOF} 종가 기준(미국은 현지 날짜) · 전년말은 국내 25/12/30, 미국 25/12/31 · 국고채·원/달러·코스닥은 월말 자료를 모으는 중이라 이번 판에서 제외</p>
 {flowsec}
-<section class="card" id="sec-table"><header class="sh"><span class="sn">02</span><h2>주요 지표<span class="hu">(pt, %, $)</span></h2></header>{table}<p class="sum"><b>연간 요약</b>코스피는 상반기 반도체 랠리로 두 배 넘게 올랐다가 7월 폭락과 11월 조정을 거쳐 연초 대비 +22.2%. 유가는 이란 전쟁으로 출렁였고, 연준은 9월·12월 두 차례 인상.</p></section>
+<section class="card" id="sec-table"><header class="sh"><span class="sn">02</span><h2>핵심 지표<span class="hu">(pt, %, $)</span></h2></header>{table}<p class="sum"><b>연간 요약</b>코스피는 상반기 반도체 랠리로 두 배 넘게 올랐다가 7월 폭락과 11월 조정을 거쳐 연초 대비 +22.2%. 유가는 이란 전쟁으로 출렁였고, 연준은 9월·12월 두 차례 인상.</p></section>
 <section class="card" id="sec-macro"><header class="sh"><span class="sn">03</span><h2>기준금리·물가<span class="hu">(%, bp)</span></h2><span class="su">출처: 한국은행, 연준, 미 노동통계국</span></header>
 <div class="mg">
 <div class="m"><span class="ml2">한국 기준금리</span><b>3.25%</b><span class="mc up">+75bp</span><small>7·8·11월 세 차례 인상</small></div>

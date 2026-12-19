@@ -141,7 +141,7 @@ CH = [
  chartlib.chart("BTC", "$, 일별 종가", BD_, [
   ("11/20","dn","11/20 6만달러 붕괴","현물 ETF 하루 5.8억달러 유출(11/19), 앤트로픽 상장으로 자금 이동"),
   ("11/30","dn","11월 △22.9%","현물 ETF 월간 사상 최대 유출, 바이낸스 해킹·금리 인상 우려")], dp=0, every=7)]
-flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
+flowsec = chartlib.section("sec-flow", "01", "지표 추이 분석", "", CH)
 
 css = open('style2.css').read()
 ver = open('gh/version.txt').read().strip() if os.path.exists('gh/version.txt') else '0'
@@ -156,7 +156,7 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <style>{css}</style></head><body>
 <header class="top"><div class="w bar"><span class="brand">{chartlib.per("월간")}</span><span class="mid"><select id="wkSel" aria-label="월 선택">{opts}</select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">월간 경제 동향</span></h1><p class="ml">종가 기준 · 변동은 전월말(10/30) 종가 대비</p></div></header>
-<nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">지표 추이</a><a href="#sec-equities">주식</a><a href="#sec-flows">수급</a><a href="#sec-bonds">채권</a><a href="#sec-fx">환율·원자재</a><a href="#sec-crypto">가상자산</a><a href="#sec-macro">거시</a><a href="#sec-realestate">부동산</a><a href="#sec-schedule">일정</a></div></nav>
+<nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">추이 분석</a><a href="#sec-equities">주식</a><a href="#sec-flows">수급</a><a href="#sec-bonds">채권</a><a href="#sec-fx">환율·원자재</a><a href="#sec-crypto">가상자산</a><a href="#sec-macro">거시</a><a href="#sec-realestate">부동산</a><a href="#sec-schedule">일정</a></div></nav>
 <main class="w">
 <section id="kpi" class="kg">{kpi}</section>
 <p class="basis">11/30(월) 종가 기준(미국은 현지 날짜) · 주차 열은 그 주 금요일 종가 · 전년말은 국내 25/12/30, 미국 25/12/31</p>
