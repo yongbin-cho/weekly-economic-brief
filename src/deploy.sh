@@ -3,7 +3,7 @@
 # src/ 안에서 빌드 → 루트의 index.html·news.html·go.html·version.txt 갱신 → push
 set -e
 R=$(cd "$(dirname "$0")/.." && pwd); B=/tmp/brief_build
-rm -rf $B && mkdir -p $B/gh && cp $R/src/* $B/ && cp $R/config.js $B/gh/ 2>/dev/null || true
+rm -rf $B && mkdir -p $B/gh && cp $R/src/*.py $R/src/*.css $B/ && cp $R/config.js $B/gh/ 2>/dev/null || true
 cp $R/weeks.json $B/ 2>/dev/null || true
 cd $B && python3 gen2.py >/dev/null && python3 post.py
 python3 - <<'P'

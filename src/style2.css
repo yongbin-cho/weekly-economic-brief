@@ -308,3 +308,4 @@ main.news .lead{margin:18px 0 12px}
 background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 #wkSel option{color:#111;background:#fff}
 @media(max-width:1060px){html:not(.pcview) .top .bar{grid-template-columns:auto 1fr}html:not(.pcview) .top .brand{display:none}html:not(.pcview) .top .mid{display:block;text-align:left}}
+.top .brand{visibility:hidden}
