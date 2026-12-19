@@ -101,14 +101,14 @@ def section(id_, num, title, note, charts, pre=''):
 
 CSS = '''
 .flowg{display:grid;grid-template-columns:1fr;gap:0;margin-top:6px}
-.fc{padding:26px 0 30px;border-top:1px solid var(--bd2)}.fc:first-child{border-top:0}
+.fc{padding:28px 0 26px;border-top:1px solid var(--bd)}.fc:first-child{border-top:0}
 .fc .fh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
 .fc h3{font-size:15px;font-weight:700;margin:0;letter-spacing:.2px}.fc h3 .hu{font-size:11px;font-weight:400;color:var(--tm);margin-left:8px;letter-spacing:.4px}
 .fc .lg{font-size:11px;color:var(--tm);display:flex;align-items:center;gap:6px;letter-spacing:.3px}
-.fc .lgl{display:inline-block;width:16px;height:1.4px;background:var(--tx)}.fc .lgb{display:inline-block;width:4px;height:9px;background:var(--tm);opacity:.35;margin-left:10px}
+.fc .lgl{display:inline-block;width:16px;height:1.2px;background:var(--tm)}.fc .lgb{display:inline-block;width:4px;height:9px;background:var(--tm);opacity:.35;margin-left:10px}
 .fc svg{width:100%;height:auto;display:block;overflow:visible}
-.fc .ax{fill:var(--tm);font-size:11px;letter-spacing:.3px}.fc .tk{stroke:var(--tm);stroke-width:1}.fc .z{stroke:var(--tm);stroke-width:.8;opacity:.35}
-.fc .ln{fill:none;stroke:var(--tx);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.fc .ax{fill:var(--tm);font-size:11px;letter-spacing:.3px}.fc .tk{stroke:var(--bd);stroke-width:1}.fc .z{stroke:var(--tm);stroke-width:.8;opacity:.35}
+.fc .ln{fill:none;stroke:var(--tx);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
 .fc .br.up{fill:var(--up);opacity:.22}.fc .br.dn{fill:var(--dn);opacity:.22}
 .fc .ld{stroke:var(--bd);stroke-width:.8}
 .fc .rg{fill:var(--bg);stroke:var(--tx);stroke-width:1.3}.fc .rg.up{stroke:var(--up)}.fc .rg.dn{stroke:var(--dn)}

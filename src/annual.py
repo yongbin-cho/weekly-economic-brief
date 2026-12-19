@@ -122,14 +122,14 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <p class="basis">{ASOF} 종가 기준(미국은 현지 날짜) · 전년말은 국내 25/12/30, 미국 25/12/31 · 국고채·원/달러·코스닥은 월말 자료를 모으는 중이라 이번 판에서 제외</p>
 {flowsec}
 
-<section class="card" id="sec-macro"><header class="sh"><span class="sn">02</span><h2>거시경제<span class="hu">(%, bp)</span></h2><span class="su">출처: 한국은행, 연준, 미 노동통계국</span></header>
+<section class="card" id="sec-macro"><header class="sh"><span class="sn">02</span><h2>거시경제<span class="hu">(%, bp)</span></h2></header>
 <div class="mg">
 <div class="m"><span class="ml2">한국 기준금리</span><b>3.25%</b><span class="mc up">+75bp</span><small>7·8·11월 세 차례 인상</small></div>
 <div class="m"><span class="ml2">미국 기준금리</span><b>4.25%</b><span class="mc up">+50bp</span><small>9·12월 인상 · 목표범위 상단</small></div>
 <div class="m"><span class="ml2">한국 CPI 전년비</span><b>2.7%</b><small>11월</small></div>
 <div class="m"><span class="ml2">미국 CPI 전년비</span><b>3.7%</b><small>11월</small></div>
 </div></section>
-<section class="card" id="sec-schedule"><header class="sh"><span class="sn">03</span><h2>주요 일정<span class="hu">(현지 표기 외 한국시간)</span></h2></header>
+<section class="card" id="sec-schedule"><header class="sh"><span class="sn">03</span><h2>주요 일정·이벤트<span class="hu">(현지 표기 외 한국시간)</span></h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">구분</th><th>일시</th><th>사건</th><th>내용</th><th>영향</th></tr></thead><tbody>{ev}</tbody></table></div></section>
 </main>
 <footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC 월말 종가) · 미 재무부(미국채) · 한국은행 · 연준 · 미 노동통계국 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색</footer>
