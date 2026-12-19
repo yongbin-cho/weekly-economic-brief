@@ -1,5 +1,8 @@
 import time as _t
 BUILD_V=_t.strftime('%m%d%H%M')
+# ---- 주차 설정: 새 주로 넘어갈 때 이 두 줄을 바꿉니다 (드롭다운·제목에 반영) ----
+WEEK_ID='2026-12-3'
+WEEK_LABEL='26년 12월 3주차'
 import html
 E=html.escape
 D=None
@@ -120,12 +123,12 @@ for lab,dt,r,kind,dp,suf in KPI:
 
 css=open('style2.css').read()
 out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{if(localStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
-<title>주간 경제 동향 · 26년 12월 3주차</title>
+<title>주간 경제 동향 · {WEEK_LABEL}</title>
 <meta name="claude:search" content="2026년 12월 3주차 주간 경제 동향 브리핑. 주식·수급·채권·환율·원자재·가상자산·거시·서울 부동산·주요 일정·금융업 동향을 일자별 종가 표와 주간변동, 지표별 변동 사유로 정리. 흰 바탕 카드와 첫 열 고정 표로 구성된 주간 마켓 모니터 형식.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap">
 <style>{css}</style></head><body>
-<header class="top"><div class="w bar"><span class="brand">주간 경제 동향</span><span class="mid">26년 12월 3주차</span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
+<header class="top"><div class="w bar"><span class="brand">주간 경제 동향</span><span class="mid"><select id="wkSel" aria-label="주차 선택"><option value="{WEEK_ID}" selected>{WEEK_LABEL}</option></select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">주간 경제 동향</span><span class="tsep" aria-hidden="true">|</span><a class="tb" href="news.html">뉴스</a></h1><p class="ml">종가 기준 · 변동은 전주말(12/11) 종가 대비</p></div></header>
 <nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-equities">주식</a><a href="#sec-flows">수급</a><a href="#sec-bonds">채권</a><a href="#sec-fx">환율·원자재</a><a href="#sec-crypto">가상자산</a><a href="#sec-macro">거시</a><a href="#sec-realestate">부동산</a><a href="#sec-schedule">일정</a><a href="#sec-finance">업권별 동향</a></div></nav>
 <main class="w">
@@ -166,6 +169,8 @@ const set=pc=>{{v.setAttribute('content',pc?'width=1280':'width=device-width,ini
 if(small()){{r.classList.add('smalldev');let pc=false;try{{pc=sessionStorage.getItem('pcview')==='1'}}catch(e){{}}if(pc)set(true);
 b.addEventListener('click',()=>{{set(!r.classList.contains('pcview'));scrollTo(0,0)}})}}}}</script>
 </body></html>'''
+import weeks_menu as _wm
+out=out.replace('</body></html>',_wm.script(_wm.update(WEEK_ID,WEEK_LABEL))+'</body></html>')
 from news_add import restack as _rs
 open('index.html','w').write(_rs(out).replace('href="news.html"','href="news.html?v='+BUILD_V+'"'))
 print(len(out))
