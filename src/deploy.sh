@@ -19,4 +19,4 @@ M=$(python3 -c "import re;print(re.search(r\"MONTHS = \\[\\('([^']+)'\",open('mo
 Y=$(python3 -c "import re;print(re.search(r\"YEAR_ID = '([^']+)'\",open('annual.py').read()).group(1))")
 python3 archive_page.py monthly.html $R/months/$M && python3 archive_page.py monthly.html $R/artifact/months/$M
 python3 archive_page.py annual.html $R/years/$Y && python3 archive_page.py annual.html $R/artifact/years/$Y
-cd $R && git add -A && git -c user.name=nasyb86 -c user.email=nasyb86@users.noreply.github.com commit -qm "${1:-update}" && git -c push.negotiate=true push 2>&1 | tail -1
+cd $R && git add -A && git -c user.name=yongbin-cho -c user.email=yongbin-cho@users.noreply.github.com commit -qm "${1:-update}" && git -c push.negotiate=true push 2>&1 | tail -1

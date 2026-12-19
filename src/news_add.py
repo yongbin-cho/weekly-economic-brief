@@ -45,7 +45,7 @@ SUM=[
 NOEMB={7,14,15}  # 사이트가 미리보기를 막은 기사(supple.kr, mt.co.kr, fnnews.com)
 CATS=["금융", "증권", "부동산", "업계", "가상자산", "해외송금", "해외경제"]
 def md(d): m,dd=d.split('/'); return int(m)*100+int(dd)
-GH='https://nasyb86.github.io/weekly-economic-brief/'
+GH='https://yongbin-cho.github.io/weekly-economic-brief/'
 def kk_btn(nid,gh):
     if gh: return '<button type="button" class="sb kk">카카오톡</button>'
     return f'<a class="sb kk" href="{GH}news.html#a{nid}" target="_blank" rel="noopener">카카오톡</a>'
