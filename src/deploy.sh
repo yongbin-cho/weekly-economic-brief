@@ -5,14 +5,14 @@ set -e
 R=$(cd "$(dirname "$0")/.." && pwd); B=/tmp/brief_build
 rm -rf $B && mkdir -p $B/gh && cp $R/src/*.py $R/src/*.css $B/ && cp $R/config.js $B/gh/ 2>/dev/null || true
 cp $R/weeks.json $B/ 2>/dev/null || true
-cd $B && python3 gen2.py >/dev/null && python3 post.py
+cd $B && python3 gen2.py >/dev/null && python3 post.py && python3 monthly.py
 python3 - <<'P'
 v=open('gh/version.txt').read().strip(); h=open('index.html').read()
 vc="<script>{const V='"+v+"';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}</script>"
 open('gh/index.html','w').write(h.replace('<head>','<head>'+vc,1))
 P
-cp gh/index.html gh/news.html gh/go.html gh/version.txt $R/
+cp gh/index.html gh/news.html gh/go.html gh/version.txt monthly.html $R/
 W=$(python3 -c "import re;print(re.search(r\"WEEK_ID='([^']+)'\",open('gen2.py').read()).group(1))")
-mkdir -p $R/artifact && cp index.html news.html weeks.json $R/artifact/ && cp weeks.json $R/
+mkdir -p $R/artifact && cp index.html news.html weeks.json monthly.html $R/artifact/ && cp weeks.json $R/
 python3 archive.py gh $R/weeks/$W && python3 archive.py . $R/artifact/weeks/$W
 cd $R && git add -A && git -c user.name=nasyb86 -c user.email=nasyb86@users.noreply.github.com commit -qm "${1:-update}" && git -c push.negotiate=true push 2>&1 | tail -1

@@ -12,4 +12,5 @@ for f in ('index.html','news.html'):
         h=h.replace('<head>',"<head><script>{const V='"+v+"';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}</script>",1)
     h=h.replace("fetch('version.txt?","fetch('../../version.txt?",1)  # 지난 주차도 새 버전이면 자동 새로고침
     h=h.replace('src="config.js','src="../../config.js')
+    h=h.replace('href="monthly.html','href="../../monthly.html')  # 월간 탭은 루트
     open(os.path.join(dst,f),'w').write(h)
