@@ -3,13 +3,6 @@ BUILD_V=_t.strftime('%m%d%H%M')
 # ---- 주차 설정: 새 주로 넘어갈 때 이 두 줄을 바꿉니다 (드롭다운·제목에 반영) ----
 WEEK_ID='2026-12-3'
 WEEK_LABEL='26년 12월 3주차'
-# 거시경제 지표: 이번 주(월~금) 발표된 한국·미국 지표 (국가, 지표, 발표일, 결과, 방향, 직전, 예상, 원인) — 월간과 같은 카드 형식
-WMACRO = [
-    ("한국", "11월 취업자(전년비)", "12/16", "+9.4만명", "dn", "10월 +13.9만명", "", "숙박음식·도소매 부진, 건설·농림어업은 기상 악화로 감소"),
-    ("미국", "11월 생산자물가(전월비)", "12/15", "△0.1%", "dn", "10월 +0.1%", "예상 △0.1%", "휘발유 △15.6%로 하락, 근원은 +0.4%(예상 +0.2%)"),
-    ("미국", "11월 소매판매(전월비)", "12/16", "0.0%", "", "10월 +0.3%", "예상 0.0%", "휘발유값 하락에 주유소 매출 △5.3%, 13개 업종 중 10개 증가"),
-]
-WMACRO_LABEL = "12/14~18 발표분"
 import html
 E=html.escape
 D=None
@@ -131,8 +124,6 @@ for lab,dt,r,kind,dp,suf in KPI:
 
 css=open('style2.css').read()
 import chartlib as _cl; _per=_cl.per('주간')
-import macro as _macro
-_macsec = _macro.cards(WMACRO, "06", WMACRO_LABEL)
 out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{if(sessionStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
 <title>주간 경제 동향 · {WEEK_LABEL}</title>
 <meta name="claude:search" content="26년 12월 3주차 주간 경제 동향 브리핑. 주식·수급·채권·환율·원자재·가상자산·거시·서울 부동산·주요 일정·금융업 동향을 일자별 종가 표와 주간변동, 지표별 변동 사유로 정리. 흰 바탕 카드와 첫 열 고정 표로 구성된 주간 마켓 모니터 형식.">
@@ -150,7 +141,13 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 {sec("sec-bonds","03","채권시장","단위: %, bp",table(bd_rows,"전주말<br>대비")+summary("국고채는 12/15~16 위험회피로 하락했다가 12/17~18 미 금리·유가 상승에 반등. 단기물(3Y △1.2bp)보다 장기물(10Y +3.5bp, 30Y +8.5bp) 상승폭이 커짐."))}
 {sec("sec-fx","04","환율·원자재","단위: 원, $/bbl, $/oz",table(fx_rows,"전주말<br>대비")+summary("원/달러는 외국인 주식 매도에 12/16 1,350원까지 올랐다가 1,338.1원으로 마감(+10.4원). WTI는 +5.6% 반등, 금은 △0.2% 약세."))}
 {sec("sec-crypto","05","가상자산","단위: $, 억달러",table(cr_rows,"전주말<br>대비")+summary("BTC는 긴축 우려 속 △4.6% 하락. 스테이블코인 시가총액은 USDT 1,715억달러(△2.9억달러), USDC 692억달러(△2.5억달러)로 소폭 감소."))}
-{_macsec}
+<section class="card" id="sec-macro"><header class="sh"><span class="sn">06</span><h2>거시경제<span class="hu">(%, bp)</span></h2></header>
+<div class="mg">
+<div class="m"><span class="ml2">한국 기준금리</span><b>3.25%</b><span class="mc up">+25bp</span><small>11월 인상</small></div>
+<div class="m"><span class="ml2">미국 기준금리</span><b>4.25%</b><span class="mc up">+25bp</span><small>12/10 인상 · 목표범위 상단</small></div>
+<div class="m"><span class="ml2">한국 CPI 전년비</span><b>2.7%</b><small>11월</small></div>
+<div class="m"><span class="ml2">미국 CPI 전년비</span><b>3.7%</b><small>11월</small></div>
+</div></section>
 <section class="card" id="sec-realestate"><header class="sh"><span class="sn">07</span><h2>서울 아파트 시장<span class="hu">(%, p)</span></h2><span class="su">12/7 조사 기준</span></header>
 <div class="tw"><table class="s re"><thead><tr><th class="c0">지표</th><th>한국부동산원</th><th>KB부동산</th><th class="rh">변동 사유</th></tr></thead><tbody>
 <tr><th scope="row">매매가격 <em>전주비</em></th><td class="dn">△0.05%</td><td class="up">+0.04%</td><td class="rs">강남권 하락이 한강벨트로 확산, 매수 관망(KB는 강남3구 약세로 오름폭 축소)</td></tr>
