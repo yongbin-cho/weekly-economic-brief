@@ -7,7 +7,7 @@ E = html.escape
 YEAR_ID = '2026'
 YEAR_LABEL = '2026년'
 ASOF = '12/18'
-COLS = [("전년말", "25년", "p"), ("3월말", "", ""), ("6월말", "", ""), ("9월말", "", ""), ("10월말", "", ""), ("11월말", "", ""), (ASOF, "현재", "")]
+COLS = [("전년말", "2025년", "p"), ("3월말", "", ""), ("6월말", "", ""), ("9월말", "", ""), ("10월말", "", ""), ("11월말", "", ""), (ASOF, "현재", "")]
 
 def rnd(x, dp): return float(Decimal(str(x)).quantize(Decimal(1).scaleb(-dp), rounding=ROUND_HALF_UP))
 def f(v, dp): return '—' if v is None else f"{rnd(v, dp):,.{dp}f}"
@@ -16,7 +16,7 @@ def sgn(x, dp, unit=''):
     return ('△' + s) if x < 0 else ('+' + s if x > 0 else s)
 
 # 월말 종가: [25년말, 1월 … 11월, 12/18]
-M = ['25말', '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', ASOF]
+M = ['전년말', '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', ASOF]
 S = {
  "KOSPI":   ("Yahoo Finance", 1, 'pct', [4214.17, 5224.36, 6244.13, 5052.46, 6598.87, 8476.15, 8476.48, 6595.45, 6820.02, 6838.04, 5730.74, 5221.17, 5150.48]),
  "S&P500":  ("Yahoo Finance", 1, 'pct', [6845.50, 6939.03, 6878.88, 6528.52, 7209.01, 7580.06, 7499.36, 7489.72, 7686.14, 7651.54, 7580.07, 7344.73, 7301.33]),
@@ -71,7 +71,7 @@ CH = [
   ("11월", "dn", "11/20 고점 대비 10% 넘게 조정", "AI 투자 비용·수익성 우려, 중간선거 후 AI 규제 우려")], dp=0, every=2),
  chartlib.chart("미국채 10Y", "%, 월말", P("미국채 10Y"), [
   ("9월", "up", "9/16 연준 3년 2개월 만에 인상(3.75~4.00%)", "이란 전쟁 유가 급등에 물가 불안, 9월 말 10년물 5.29%"),
-  (ASOF, "up", "12/9 추가 인상(4.00~4.25%)", "27년 두 차례 추가 인상 시사")], dp=2, every=2),
+  (ASOF, "up", "12/9 추가 인상(4.00~4.25%)", "2027년 두 차례 추가 인상 시사")], dp=2, every=2),
  chartlib.chart("WTI", "$/bbl, 월말 종가", P("WTI"), [
   ("3월", "up", "3월 +51%, 100달러 돌파", "미국·이스라엘-이란 전쟁으로 중동 원유 공급 차질"),
   ("10월", "up", "10월 104달러, 한때 110달러 상회", "중동 분쟁 확산 우려"),
@@ -83,7 +83,7 @@ CH = [
   ("10월", "dn", "10월 바이낸스 63억달러 해킹", "역대 최대 가상자산 탈취로 투자심리 위축"),
   ("11월", "dn", "11월 △23%, 6만달러 붕괴", "현물 ETF 월간 사상 최대 유출, 금리 인상 우려"),
   (ASOF, "dn", "12월 4만달러대", "연준 추가 인상 우려 속 롱 포지션 연쇄 청산")], dp=0, every=2)]
-flowsec = chartlib.section("sec-flow", "01", "지표 추이 분석", "", CH)
+flowsec = chartlib.section("sec-flow", "01", "지표 추이 분석", "", CH, pre=table + '<p class="sum"><b>연간 요약</b>코스피는 상반기 반도체 랠리로 두 배 넘게 올랐다가 7월 폭락과 11월 조정을 거쳐 연초 대비 +22.2%. 유가는 이란 전쟁으로 출렁였고, 연준은 9월·12월 두 차례 인상.</p>')
 
 EVENTS = [("국제", "1/29", "금값 사상 최고", "현물 5,595달러, 이튿날 △9.8%", "연초 금 변동성 확대"),
           ("국제", "2월 말", "미국·이스라엘-이란 전쟁", "중동 원유 공급 차질", "3월 WTI +51%, 코스피 △19%"),
@@ -94,7 +94,7 @@ EVENTS = [("국제", "1/29", "금값 사상 최고", "현물 5,595달러, 이튿
           ("국제", "10월", "바이낸스 해킹", "약 63억달러 탈취", "가상자산 투자심리 위축"),
           ("미국", "11/3(현지)", "중간선거", "민주당 상·하원 장악", "AI 규제 우려에 기술주 급락, 유가 급락"),
           ("한국", "11/26", "금통위 인상", "3.00→3.25%, 올해 세 번째", "한미 금리차 축소"),
-          ("미국", "12/9(현지)", "연준 인상", "4.00~4.25%, 만장일치", "27년 2차례 추가 인상 시사")]
+          ("미국", "12/9(현지)", "연준 인상", "4.00~4.25%, 만장일치", "2027년 2차례 추가 인상 시사")]
 ev = ''; i = 0
 while i < len(EVENTS):
     j = i
@@ -115,20 +115,20 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <style>{css}</style></head><body>
 <header class="top"><div class="w bar"><span class="brand">{chartlib.per("연간")}</span><span class="mid"><select id="wkSel" aria-label="연도 선택"><option value="{YEAR_ID}" selected>{YEAR_LABEL}</option></select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">연간 경제 동향</span></h1><p class="ml">월말 종가 기준 · 변동은 전년말 종가 대비 · {ASOF}까지 반영</p></div></header>
-<nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">추이 분석</a><a href="#sec-table">핵심 지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">주요 사건</a></div></nav>
+<nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">추이 분석</a><a href="#sec-macro">거시</a><a href="#sec-schedule">주요 사건</a></div></nav>
 <main class="w">
 <section id="kpi" class="kg">{kpi}</section>
-<p class="basis">{ASOF} 종가 기준(미국은 현지 날짜) · 전년말은 국내 25/12/30, 미국 25/12/31 · 국고채·원/달러·코스닥은 월말 자료를 모으는 중이라 이번 판에서 제외</p>
+<p class="basis">{ASOF} 종가 기준(미국은 현지 날짜) · 전년말은 국내 2025/12/30, 미국 2025/12/31 · 국고채·원/달러·코스닥은 월말 자료를 모으는 중이라 이번 판에서 제외</p>
 {flowsec}
-<section class="card" id="sec-table"><header class="sh"><span class="sn">02</span><h2>핵심 지표<span class="hu">(pt, %, $)</span></h2></header>{table}<p class="sum"><b>연간 요약</b>코스피는 상반기 반도체 랠리로 두 배 넘게 올랐다가 7월 폭락과 11월 조정을 거쳐 연초 대비 +22.2%. 유가는 이란 전쟁으로 출렁였고, 연준은 9월·12월 두 차례 인상.</p></section>
-<section class="card" id="sec-macro"><header class="sh"><span class="sn">03</span><h2>기준금리·물가<span class="hu">(%, bp)</span></h2><span class="su">출처: 한국은행, 연준, 미 노동통계국</span></header>
+
+<section class="card" id="sec-macro"><header class="sh"><span class="sn">02</span><h2>기준금리·물가<span class="hu">(%, bp)</span></h2><span class="su">출처: 한국은행, 연준, 미 노동통계국</span></header>
 <div class="mg">
 <div class="m"><span class="ml2">한국 기준금리</span><b>3.25%</b><span class="mc up">+75bp</span><small>7·8·11월 세 차례 인상</small></div>
 <div class="m"><span class="ml2">미국 기준금리</span><b>4.25%</b><span class="mc up">+50bp</span><small>9·12월 인상 · 목표범위 상단</small></div>
 <div class="m"><span class="ml2">한국 CPI 전년비</span><b>2.7%</b><small>11월</small></div>
 <div class="m"><span class="ml2">미국 CPI 전년비</span><b>3.7%</b><small>11월</small></div>
 </div></section>
-<section class="card" id="sec-schedule"><header class="sh"><span class="sn">04</span><h2>{YEAR_LABEL} 주요 사건<span class="hu">(현지 표기 외 한국시간)</span></h2></header>
+<section class="card" id="sec-schedule"><header class="sh"><span class="sn">03</span><h2>{YEAR_LABEL} 주요 사건<span class="hu">(현지 표기 외 한국시간)</span></h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">구분</th><th>일시</th><th>사건</th><th>내용</th><th>영향</th></tr></thead><tbody>{ev}</tbody></table></div></section>
 </main>
 <footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC 월말 종가) · 미 재무부(미국채) · 한국은행 · 연준 · 미 노동통계국 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색</footer>
