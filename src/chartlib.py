@@ -71,7 +71,7 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
                 lab, d, l1, l2 = e; i = idx[lab]; x, y = X(i), Y(vals[i]); yy = y - 17
                 boxes += [(x - 10, yy - 10, x + 10, y + 5)]
                 fg += (f'<line class="ld" x1="{x:.1f}" y1="{y-3:.1f}" x2="{x:.1f}" y2="{yy+8:.1f}"/><circle class="rg {d}" cx="{x:.1f}" cy="{y:.1f}" r="3"/>'
-                       f'<circle class="bb {d}" cx="{x:.1f}" cy="{yy:.1f}" r="8"/><text class="bn" x="{x:.1f}" y="{yy+3.8:.1f}" text-anchor="middle">{num[id(e)]}</text>')
+                       f'<circle class="bb {d}" cx="{x:.1f}" cy="{yy:.1f}" r="8"/><text class="bn {d}" x="{x:.1f}" y="{yy+3.8:.1f}" text-anchor="middle">{num[id(e)]}</text>')
         # 주요 시점 값 (각주·점과 겹치지 않는 자리로)
         vfs = fs - 2; evl = {e[0] for e in evs}
         for lab in marks:
@@ -116,13 +116,13 @@ CSS = '''
 .fc .t2{font-size:12px;fill:var(--tm)}
 .fc .vd{fill:var(--tx)}.fc .vm{font-size:11.5px;fill:var(--tx);font-weight:500;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .fc .bb{fill:var(--tx)}.fc .bb.up{fill:var(--up)}.fc .bb.dn{fill:var(--dn)}.fc .rg.up,.fc .rg.dn{fill:var(--bg)}
-.fc .bn{fill:#fff;font-size:10.5px;font-weight:700}
+.fc .bn{fill:var(--bg);font-size:10.5px;font-weight:700}
 .fc .mo{display:none}
 @media(max-width:767px){html:not(.pcview) .fc .pc{display:none}html:not(.pcview) .fc .mo{display:block}html:not(.pcview) .fc .fh{flex-direction:column;align-items:flex-start;gap:4px}}
 .evl{list-style:none;padding:0;margin:10px 0 0}
 .evl li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--bd)}
 .evl .no{width:20px;height:20px;border-radius:50%;background:var(--tx);color:var(--bg);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
-.evl .no.up{background:var(--up);color:#fff!important}.evl .no.dn{background:var(--dn);color:#fff!important}
+.evl .no.up{background:var(--up);color:var(--bg)!important}.evl .no.dn{background:var(--dn);color:var(--bg)!important}
 .evl b{font-size:14px;font-weight:700}.evl p{margin:1px 0 0;font-size:13.5px;color:var(--tm);line-height:1.5}
 .note.fl{margin-top:-2px}
 .per{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden;vertical-align:middle}
