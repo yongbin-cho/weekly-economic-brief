@@ -143,7 +143,7 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 {sec("sec-crypto","05","가상자산","단위: $, 억달러",table(cr_rows,"전주말<br>대비")+summary("BTC는 긴축 우려 속 △4.6% 하락. 스테이블코인 시가총액은 USDT 1,715억달러(△2.9억달러), USDC 692억달러(△2.5억달러)로 소폭 감소."))}
 <section class="card" id="sec-macro"><header class="sh"><span class="sn">06</span><h2>거시경제<span class="hu">(%, bp)</span></h2></header>
 <div class="mg">
-<div class="m"><span class="ml2">한국 기준금리</span><b>3.25%</b><span class="mc up">+25bp</span><small>11월 인상</small></div>
+<div class="m"><span class="ml2">한국 기준금리</span><b>3.25%</b><span class="mc up">+25bp</span><small>11/26 인상</small></div>
 <div class="m"><span class="ml2">미국 기준금리</span><b>4.25%</b><span class="mc up">+25bp</span><small>12/10 인상 · 목표범위 상단</small></div>
 <div class="m"><span class="ml2">한국 CPI 전년비</span><b>2.7%</b><small>11월</small></div>
 <div class="m"><span class="ml2">미국 CPI 전년비</span><b>3.7%</b><small>11월</small></div>
