@@ -35,3 +35,22 @@ def charts(asof=None, us_asof_rate=None):
             dp=1, bar_label="직전 발표 대비 변동폭", mode='pp', marks=mk(US_CPI), line_label='전년동월비'),
     ]
     return chartlib.section("sec-macro", "02", "거시경제 지표 추이", "", ch)
+
+# ---- 월간: 그달 발표된 거시지표 카드 (26년 11월 발표분) ----
+E = chartlib.E
+NOV = [  # (국가, 지표, 발표일, 결과, 결과 증감 표시(up/dn/''), 직전, 예상, 원인)
+    ("한국", "기준금리", "11/26", "3.25%", "up", "직전 3.00%", "", "반도체 호황에 물가 압력, 성장률 전망 3.9%로 상향"),
+    ("한국", "10월 소비자물가(전년비)", "11/3", "2.8%", "dn", "9월 2.9%", "", "농산물 하락에도 가공식품·석유류(14.9%) 상승"),
+    ("한국", "10월 수출(전년비)", "11/1", "+93.7%", "up", "9월 +83.5%", "", "반도체 +259%, 메모리 수출 +360.5%"),
+    ("한국", "10월 취업자(전년비)", "11/11", "+13.9만명", "up", "9월 +11.3만명", "", "서비스업 증가, 실업률 2.0%로 10월 기준 최저"),
+    ("미국", "10월 비농업 고용(전월비)", "11/6", "+16.5만명", "up", "9월 +2.9만명", "예상 +7.0만명", "실업률 4.1%로 하락(예상 4.2%)"),
+    ("미국", "10월 소비자물가(전월비)", "11/10", "+0.4%", "up", "9월 +0.6%", "예상 +0.3%", "식품 0.5%·에너지 0.7% 상승, 전년비는 25년 셧다운으로 미발표"),
+]
+
+def month_cards():
+    cards = ''.join(
+        f'<div class="mx"><div class="mxh"><span class="mxc">{E(c)}</span><b>{E(n)}</b><i>{E(d)} 발표</i></div>'
+        f'<div class="mxv"><span class="v">{E(v)}</span><span class="p">{E(p)}{(" · " + E(x)) if x else ""}</span></div>'
+        f'<p>{E(r)}</p></div>' for c, n, d, v, k, p, x, r in NOV)
+    return (f'<section class="card" id="sec-macro"><header class="sh"><span class="sn">02</span><h2>거시경제 지표<span class="hu">(11월 발표분, 미국은 현지 날짜)</span></h2></header>'
+            f'<div class="mxg">{cards}</div></section>')

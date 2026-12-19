@@ -160,7 +160,7 @@ CH = [
   ("11/20","dn","11/20 6만달러 붕괴","미 AI주 투매·금리 인상 우려"),
   ("11/30","dn","11월 △23.1%","연준 인상 우려·AI주 약세")], dp=0, every=7, bar_label="일간 등락률", marks=[("10/31", "전월말")] + WKT[1:])]
 import macro
-macsec = macro.charts()
+macsec = macro.month_cards()   # 월간은 그달 발표된 거시지표 카드
 flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
 
 css = open('style2.css').read()
