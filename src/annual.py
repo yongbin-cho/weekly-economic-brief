@@ -21,8 +21,10 @@ M = ['전년말', '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월'
 S = {
  "KOSPI":   ("Yahoo Finance", 1, 'pct', [4214.17, 5224.36, 6244.13, 5052.46, 6598.87, 8476.15, 8476.48, 6595.45, 6820.02, 6838.04, 5730.74, 5221.17, 5150.48]),
  "S&P500":  ("Yahoo Finance", 1, 'pct', [6845.50, 6939.03, 6878.88, 6528.52, 7209.01, 7580.06, 7499.36, 7489.72, 7686.14, 7651.54, 7580.07, 7344.73, 7301.33]),
+ "국고채 10Y": ("금융투자협회", 3, 'bp', [3.385, 3.607, 3.446, 3.879, 3.923, 4.068, 4.091, 4.261, 4.313, 4.407, 4.008, 3.841, 3.677]),
  "미국채 3Y": ("미 재무부", 2, 'bp', [3.55, 3.60, 3.39, 3.81, 3.91, 4.06, 4.15, 4.34, 4.40, 5.00, 4.65, 4.74, 4.82]),
  "미국채 10Y": ("미 재무부", 2, 'bp', [4.18, 4.26, 3.97, 4.30, 4.40, 4.45, 4.44, 4.75, 4.75, 5.29, 4.94, 4.93, 4.98]),
+ "원/달러":  ("서울외환시장", 1, 'won', [1439.0, 1439.5, 1439.7, 1530.1, 1483.3, 1507.9, 1549.4, 1424.0, 1368.6, 1352.8, 1334.3, 1324.8, 1338.1]),
  "WTI":     ("Yahoo Finance·NYMEX", 1, 'pct', [57.42, 65.21, 67.02, 101.38, 105.07, 87.36, 69.50, 84.67, 85.76, 90.42, 104.12, 82.40, 81.25]),
  "국제 금":  ("Yahoo Finance", 1, 'pct', [4341.10, 4745.10, 5247.90, 4647.60, 4629.60, 4593.00, 4038.50, 4107.00, 4481.50, 4186.70, 3898.90, 3665.80, 3677.90]),
  "BTC":     ("Yahoo Finance", 0, 'pct', [87508.83, 78621.12, 66995.86, 68233.31, 76304.32, 73579.69, 58558.86, 62813.75, 78548.63, 83553.85, 77434.75, 59535.66, 45973.85]),
@@ -31,8 +33,10 @@ PICK = [0, 3, 6, 9, 10, 11, 12]   # 표에 보일 열
 REASON = {
  "KOSPI": "상반기 AI 반도체 랠리로 9,385까지 오른 뒤 7월 폭락, 11월 AI 규제 우려로 추가 하락",
  "S&P500": "10/6 사상 최고 후 11월 AI 투자 우려로 10% 조정, 연초 대비로는 상승",
+ "국고채 10Y": "이란 전쟁발 물가 압력과 한은 연속 인상에 9월 말 4.41%까지 상승",
  "미국채 3Y": "연준이 9월·12월 두 차례 인상하며 단기 금리 상승",
  "미국채 10Y": "유가발 물가 불안·연준 인상에 9월 말 5.29%까지 상승",
+ "원/달러": "이란 전쟁 고유가에 6월 말 1,549원까지 올랐다가 종전 합의 후 하락",
  "WTI": "이란 전쟁으로 3~4월·10월 100달러 넘었다가 11월 종전 기대에 급락",
  "국제 금": "1/29 사상 최고 후 연준 인상·달러 강세에 하락 전환",
  "BTC": "9월 이후 바이낸스 해킹·현물 ETF 유출·금리 인상 우려로 급락",
@@ -40,12 +44,13 @@ REASON = {
 
 def chg(kind, v):
     a, b = v[0], v[-1]
+    if kind == 'won': return sgn(b - a, 1, '원')
     return sgn((b / a - 1) * 100, 1, '%') if kind == 'pct' else sgn((b - a) * 100, 1, 'bp')
 
 rows = ''
 for name, (src, dp, kind, v) in S.items():
     c = chg(kind, v); cl = ' dn' if c.startswith('△') else (' up' if c.startswith('+') else '')
-    tds = ''.join(f'<td class="n {COLS[j][2] or "t"}">{f(v[i], dp if kind == "pct" else 2)}</td>' for j, i in enumerate(PICK))
+    tds = ''.join(f'<td class="n {COLS[j][2] or "t"}">{f(v[i], dp)}</td>' for j, i in enumerate(PICK))
     rows += f'<tr><th scope="row">{E(name)}<small>{E(src)}</small></th>{tds}<td class="n chg{cl}">{E(c)}</td><td class="rs">{E(REASON[name])}</td></tr>'
 table = ('<div class="tw"><table class="ts"><colgroup><col class="w0">' + '<col class="wn">' * 7 + '<col class="wc"><col class="wr"></colgroup><thead><tr><th class="c0">지표</th>'
          + ''.join(f'<th class="{k or "t"}">{d}<span>{w}</span></th>' for d, w, k in COLS)
@@ -55,7 +60,7 @@ def spark(vals):
     lo, hi = min(vals), max(vals); r = (hi - lo) or 1; n = len(vals)
     return '<svg viewBox="0 0 60 24" aria-hidden="true"><polyline points="' + ' '.join(f'{2+56*i/(n-1):.1f},{22-20*(x-lo)/r:.1f}' for i, x in enumerate(vals)) + '"/></svg>'
 kpi = ''
-for lab, dp, suf in (("KOSPI", 1, ''), ("S&P500", 1, ''), ("미국채 10Y", 2, '%'), ("WTI", 1, ''), ("국제 금", 1, ''), ("BTC", 0, '')):
+for lab, dp, suf in (("KOSPI", 1, ''), ("S&P500", 1, ''), ("국고채 10Y", 3, '%'), ("미국채 10Y", 2, '%'), ("원/달러", 1, ''), ("WTI", 1, '')):
     src, _, kind, v = S[lab]; t = chg(kind, v); cl = ' kdn' if t.startswith('△') else (' kup' if t.startswith('+') else '')
     kpi += f'<div class="k{cl}"><div class="kt">{E(lab)}<span>{ASOF}</span></div><div class="kv">{f(v[-1], dp)}{suf}</div><div class="kb"><b>{t}</b><i>연초 대비</i>{spark(v)}</div></div>'
 
@@ -128,14 +133,14 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">주요 지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">일정</a></div></nav>
 <main class="w">
 <section id="kpi" class="kg">{kpi}</section>
-<p class="basis">{ASOF} 종가 기준(미국은 현지 날짜) · 전년말은 국내 25/12/30, 미국 25/12/31 · 국고채·원/달러·코스닥은 월말 자료를 모으는 중이라 이번 판에서 제외</p>
+<p class="basis">{ASOF} 종가 기준(미국은 현지 날짜) · 전년말은 국내 25/12/30, 미국 25/12/31 · 원/달러는 15:30 종가 · 코스닥은 월말 자료를 모으는 중이라 이번 판에서 제외</p>
 {flowsec}
 
 {macsec}
 <section class="card" id="sec-schedule"><header class="sh"><span class="sn">03</span><h2>주요 일정·이벤트<span class="hu">(현지 표기 외 한국시간)</span></h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">구분</th><th>일시</th><th>사건</th><th>내용</th><th>영향</th></tr></thead><tbody>{ev}</tbody></table></div></section>
 </main>
-<footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC 월말 종가) · 미 재무부(미국채) · 한국은행 · 연준 · 국가데이터처 · 미 노동통계국 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색</footer>
+<footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC 월말 종가) · 금융투자협회(국고채) · 서울외환시장(원/달러 15:30 종가) · 미 재무부(미국채) · 한국은행 · 연준 · 국가데이터처 · 미 노동통계국 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색</footer>
 '''
 wk = open('index.html').read()
 scripts = re.findall(r"<script>\{const n=document\.querySelector\('\.(?:nv|stk)'\).*?</script>|<script>\{const r=document\.documentElement,b=document\.getElementById\('themeBtn'\).*?</script>|<script>\{const v=document\.getElementById\('vp'\).*?</script>", wk, flags=re.S)
