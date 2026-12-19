@@ -47,10 +47,14 @@ NOV = [  # (국가, 지표, 발표일, 결과, 결과 증감 표시(up/dn/''), �
     ("미국", "10월 소비자물가(전월비)", "11/10", "+0.4%", "up", "9월 +0.6%", "예상 +0.3%", "식품 0.5%·에너지 0.7% 상승, 전년비는 25년 셧다운으로 미발표"),
 ]
 
-def month_cards():
-    cards = ''.join(
+def cards(items, num, label):
+    """주간·월간 공용: 그 기간에 발표된 거시지표 카드. items = [(국가, 지표, 발표일, 결과, 방향, 직전, 예상, 원인)]"""
+    body = ''.join(
         f'<div class="mx"><div class="mxh"><span class="mxc">{E(c)}</span><b>{E(n)}</b><i>{E(d)} 발표</i></div>'
         f'<div class="mxv"><span class="v">{E(v)}</span><span class="p">{E(p)}{(" · " + E(x)) if x else ""}</span></div>'
-        f'<p>{E(r)}</p></div>' for c, n, d, v, k, p, x, r in NOV)
-    return (f'<section class="card" id="sec-macro"><header class="sh"><span class="sn">02</span><h2>거시경제 지표<span class="hu">(11월 발표분, 미국은 현지 날짜)</span></h2></header>'
-            f'<div class="mxg">{cards}</div></section>')
+        f'<p>{E(r)}</p></div>' for c, n, d, v, k, p, x, r in items)
+    return (f'<section class="card" id="sec-macro"><header class="sh"><span class="sn">{num}</span><h2>거시경제 지표<span class="hu">({E(label)}, 미국은 현지 날짜)</span></h2></header>'
+            f'<div class="mxg">{body}</div></section>')
+
+def month_cards():
+    return cards(NOV, "02", "11월 발표분")

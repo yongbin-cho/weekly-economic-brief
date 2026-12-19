@@ -3,6 +3,13 @@ BUILD_V=_t.strftime('%m%d%H%M')
 # ---- 주차 설정: 새 주로 넘어갈 때 이 두 줄을 바꿉니다 (드롭다운·제목에 반영) ----
 WEEK_ID='2026-12-3'
 WEEK_LABEL='26년 12월 3주차'
+# 거시경제 지표: 이번 주(월~금) 발표된 한국·미국 지표 (국가, 지표, 발표일, 결과, 방향, 직전, 예상, 원인) — 월간과 같은 카드 형식
+WMACRO = [
+    ("한국", "11월 취업자(전년비)", "12/16", "+9.4만명", "dn", "10월 +13.9만명", "", "숙박음식·도소매 부진, 건설·농림어업은 기상 악화로 감소"),
+    ("미국", "11월 생산자물가(전월비)", "12/15", "△0.1%", "dn", "10월 +0.1%", "예상 △0.1%", "휘발유 △15.6%로 하락, 근원은 +0.4%(예상 +0.2%)"),
+    ("미국", "11월 소매판매(전월비)", "12/16", "0.0%", "", "10월 +0.3%", "예상 0.0%", "휘발유값 하락에 주유소 매출 △5.3%, 13개 업종 중 10개 증가"),
+]
+WMACRO_LABEL = "12/14~18 발표분"
 import html
 E=html.escape
 D=None
@@ -82,7 +89,7 @@ BD=[("국고채 3Y","한국은행",[3.674,3.741,3.555,3.558,3.531,3.475,3.510,3.
 ("미국채 10Y","미 재무부",[4.93,5.01,4.88,4.86,4.84,4.90,4.99,4.98],2,
  "11월 근원 PPI 예상 상회(+0.4%)로 추가 긴축 우려")]
 FX=[("원/달러","한국은행",[1324.8,1322.7,1327.7,1322.3,1344.4,1350.0,1344.8,1338.1],1,
- "외국인 주식 대규모 순매도·연준 추가 인상 가능성(강달러)"),
+ "연준 추가 인상 전망에 강달러, 외국인 주식 대규모 매도"),
 ("WTI","Yahoo Finance",[82.40,83.15,77.20,77.52,76.08,78.34,81.51,81.25],1,
  "미 원유재고 깜짝 감소·중동 유조선 피격"),
 ("국제 금","Yahoo Finance",[3665.80,3783.30,3743.70,3689.60,3738.10,3638.80,3734.60,3677.90],1,
@@ -90,7 +97,7 @@ FX=[("원/달러","한국은행",[1324.8,1322.7,1327.7,1322.3,1344.4,1350.0,1344
 
 for L in (EQ,BD,FX):
     for r in L: del r[2][1]
-CR=[("BTC","Yahoo Finance",[59535.66,D,46930.45,45696.64,44234.39,43988.54,44772.54,45973.85],0,"연준 추가 인상 우려 속 롱 포지션 연쇄 청산"),
+CR=[("BTC","Yahoo Finance",[59535.66,D,46930.45,45696.64,44234.39,43988.54,44772.54,45973.85],0,"근원 PPI 예상 상회로 연준 추가 인상 우려"),
 ("USDT 시가총액","CoinGecko",[1735.19,D,1718.00,1717.91,1717.10,1715.65,1715.09,D],1,"가상자산 약세 속 환매 지속(10~11월 사상 최대 감소 흐름 연장)"),
 ("USDC 시가총액","CoinGecko",[691.30,D,694.75,696.12,689.84,691.25,692.30,D],1,"가상자산 약세 속 환매로 소폭 감소")]
 for r in CR: del r[2][1]
@@ -124,6 +131,8 @@ for lab,dt,r,kind,dp,suf in KPI:
 
 css=open('style2.css').read()
 import chartlib as _cl; _per=_cl.per('주간')
+import macro as _macro
+_macsec = _macro.cards(WMACRO, "06", WMACRO_LABEL)
 out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{if(sessionStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
 <title>주간 경제 동향 · {WEEK_LABEL}</title>
 <meta name="claude:search" content="26년 12월 3주차 주간 경제 동향 브리핑. 주식·수급·채권·환율·원자재·가상자산·거시·서울 부동산·주요 일정·금융업 동향을 일자별 종가 표와 주간변동, 지표별 변동 사유로 정리. 흰 바탕 카드와 첫 열 고정 표로 구성된 주간 마켓 모니터 형식.">
@@ -141,13 +150,7 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 {sec("sec-bonds","03","채권시장","단위: %, bp",table(bd_rows,"전주말<br>대비")+summary("국고채는 12/15~16 위험회피로 하락했다가 12/17~18 미 금리·유가 상승에 반등. 단기물(3Y △1.2bp)보다 장기물(10Y +3.5bp, 30Y +8.5bp) 상승폭이 커짐."))}
 {sec("sec-fx","04","환율·원자재","단위: 원, $/bbl, $/oz",table(fx_rows,"전주말<br>대비")+summary("원/달러는 외국인 주식 매도에 12/16 1,350원까지 올랐다가 1,338.1원으로 마감(+10.4원). WTI는 +5.6% 반등, 금은 △0.2% 약세."))}
 {sec("sec-crypto","05","가상자산","단위: $, 억달러",table(cr_rows,"전주말<br>대비")+summary("BTC는 긴축 우려 속 △4.6% 하락. 스테이블코인 시가총액은 USDT 1,715억달러(△2.9억달러), USDC 692억달러(△2.5억달러)로 소폭 감소."))}
-<section class="card" id="sec-macro"><header class="sh"><span class="sn">06</span><h2>거시경제<span class="hu">(%, bp)</span></h2></header>
-<div class="mg">
-<div class="m"><span class="ml2">한국 기준금리</span><b>3.25%</b><span class="mc up">+25bp</span><small>11월 인상</small></div>
-<div class="m"><span class="ml2">미국 기준금리</span><b>4.25%</b><span class="mc up">+25bp</span><small>12/10 인상 · 목표범위 상단</small></div>
-<div class="m"><span class="ml2">한국 CPI 전년비</span><b>2.7%</b><small>11월</small></div>
-<div class="m"><span class="ml2">미국 CPI 전년비</span><b>3.7%</b><small>11월</small></div>
-</div></section>
+{_macsec}
 <section class="card" id="sec-realestate"><header class="sh"><span class="sn">07</span><h2>서울 아파트 시장<span class="hu">(%, p)</span></h2><span class="su">12/7 조사 기준</span></header>
 <div class="tw"><table class="s re"><thead><tr><th class="c0">지표</th><th>한국부동산원</th><th>KB부동산</th><th class="rh">변동 사유</th></tr></thead><tbody>
 <tr><th scope="row">매매가격 <em>전주비</em></th><td class="dn">△0.05%</td><td class="up">+0.04%</td><td class="rs">강남권 하락이 한강벨트로 확산, 매수 관망(KB는 강남3구 약세로 오름폭 축소)</td></tr>
@@ -155,7 +158,7 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 <tr><th scope="row">매수우위지수 <em>기준 100</em></th><td>—</td><td>44.4 <span class="dn">(△2.5p)</span></td><td class="rs">집값 하락 전환에 매수 심리 위축</td></tr>
 </tbody></table></div><p class="note">매수우위지수는 KB부동산만 집계 · 12/14 조사분은 이번 작업에서 확인하지 못해 12/7 조사분으로 표시</p></section>
 <section class="card" id="sec-schedule"><header class="sh"><span class="sn">08</span><h2>주요 일정·이벤트<span class="hu">(한국시간 기준)</span></h2></header>
-<div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">국가</th><th>일시</th><th>발표</th><th>결과</th><th>영향</th></tr></thead><tbody><tr><th scope="row" rowspan="2">한국</th><td class="dt">12/16</td><td class="ev">11월 고용동향</td><td>취업자 +9.4만명(5개월 만에 최소), 청년 고용률 31개월째 하락</td><td>숙박음식·도소매·건설 부진으로 내수 고용 둔화 확인</td></tr><tr><td class="dt">12/17</td><td class="ev">12월 최근 경제동향(그린북)</td><td>수출·투자 중심 '견조한 성장세', 소비 개선 주춤, 11월 수출 +100.2%</td><td>반도체 수출 호조와 내수 부진의 양극화 진단</td></tr><tr><th scope="row" rowspan="3">미국</th><td class="dt">12/15 22:30</td><td class="ev">11월 생산자물가(PPI)</td><td>전월비 △0.1%(예상 부합), 근원 +0.4%(예상 +0.2%), 전년비 5.7%</td><td>근원 물가 부담에 뉴욕증시 하락·금값 2주 최저, 외국인 매도 확대</td></tr><tr><td class="dt">12/16</td><td class="ev">11월 소매판매 · 12월 S&P PMI(예비)</td><td>소매판매 보합, 기업활동 증가세 9개월 만에 최저</td><td>경기 신호 엇갈렸으나 반도체주 반등으로 증시 상승</td></tr><tr><td class="dt">12/18 06:00</td><td class="ev">마이크론 분기 실적</td><td>사상 최대 실적 발표, 다만 시간외 주가 한때 7% 넘게 하락</td><td>12/18 코스피 5,200 터치 후 하락 전환, 반도체주 차익실현</td></tr><tr><th scope="row" rowspan="2">유럽</th><td class="dt">12/17 21:00</td><td class="ev">영란은행(BOE) 기준금리</td><td>4.00% 동결(5대4), 이르면 27년 2월 인상 가능성 언급</td><td>파운드화 약세</td></tr><tr><td class="dt">12/17 22:15</td><td class="ev">유럽중앙은행(ECB) 기준금리</td><td>예금금리 2.50→2.75%(+25bp, 올해 3번째), 27년 물가 전망 상향</td><td>예상에 부합해 유로화는 큰 변동 없음, 글로벌 긴축 기조 재확인</td></tr><tr><th scope="row" rowspan="1">일본</th><td class="dt">12/18 12시경</td><td class="ev">일본은행(BOJ) 기준금리</td><td>1.25→1.50%(+25bp), 1995년 이후 최고, 추가 인상 시사</td><td>시장이 98% 반영한 결정으로 예상에 부합, 글로벌 긴축 흐름 동참</td></tr><tr><th scope="row" rowspan="1">중국</th><td class="dt">12/15</td><td class="ev">11월 실물지표</td><td>소매판매 +0.5%·산업생산 +4.6% 예상 하회, 투자 △8.9%</td><td>내수 부진 재확인, 27년 내수 진작 최우선 과제로 추가 부양 시사</td></tr></tbody></table></div></section>
+<div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">국가</th><th>일시</th><th>발표</th><th>결과</th><th>영향</th></tr></thead><tbody><tr><th scope="row" rowspan="1">한국</th><td class="dt">12/16</td><td class="ev">11월 고용동향</td><td>취업자 +9.4만명(5개월래 최소), 숙박음식·도소매·건설 부진</td><td>청년 고용률 31개월째 하락, 정부 일자리 대책 연내 발표</td></tr><tr><th scope="row" rowspan="3">미국</th><td class="dt">12/15 22:30</td><td class="ev">11월 생산자물가(PPI)</td><td>전월비 △0.1%(예상 부합), 근원 +0.4%(예상 +0.2%), 전년비 5.7%</td><td>근원 물가 부담에 뉴욕증시 하락·금값 2주 최저, 외국인 매도 확대</td></tr><tr><td class="dt">12/16</td><td class="ev">11월 소매판매 · 12월 S&P PMI(예비)</td><td>소매판매 보합, 기업활동 증가세 9개월 만에 최저</td><td>경기 신호 엇갈렸으나 반도체주 반등으로 증시 상승</td></tr><tr><td class="dt">12/18 06:00</td><td class="ev">마이크론 분기 실적</td><td>사상 최대 실적 발표, 다만 시간외 주가 한때 7% 넘게 하락</td><td>12/18 코스피 5,200 터치 후 하락 전환, 반도체주 차익실현</td></tr><tr><th scope="row" rowspan="2">유럽</th><td class="dt">12/17 21:00</td><td class="ev">영란은행(BOE) 기준금리</td><td>4.00% 동결(5대4), 이르면 27년 2월 인상 가능성 언급</td><td>파운드화 약세</td></tr><tr><td class="dt">12/17 22:15</td><td class="ev">유럽중앙은행(ECB) 기준금리</td><td>예금금리 2.50→2.75%(+25bp, 올해 3번째), 27년 물가 전망 상향</td><td>예상에 부합해 유로화는 큰 변동 없음, 글로벌 긴축 기조 재확인</td></tr><tr><th scope="row" rowspan="1">일본</th><td class="dt">12/18 12시경</td><td class="ev">일본은행(BOJ) 기준금리</td><td>1.25→1.50%(+25bp), 95년 이후 최고, 추가 인상 시사</td><td>시장이 98% 반영한 결정으로 예상에 부합, 글로벌 긴축 흐름 동참</td></tr><tr><th scope="row" rowspan="1">중국</th><td class="dt">12/15</td><td class="ev">11월 실물지표</td><td>소매판매 +0.5%·산업생산 +4.6% 예상 하회, 투자 △8.9%</td><td>내수 부진 재확인, 27년 내수 진작 최우선 과제로 추가 부양 시사</td></tr></tbody></table></div></section>
 <section class="card" id="sec-finance"><header class="sh"><span class="sn">09</span><h2>업권별 주요 동향</h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:88px"><col><col></colgroup><thead><tr><th class="c0">업권</th><th>주요 뉴스</th><th>업계 영향</th></tr></thead><tbody><tr><th scope="row">보험</th><td>내년 실손보험료 8~10% 인상 검토, 예보료율 인상안에 업계 반발</td><td>신규 가입자 보험료 부담 확대, 예보료 추가 부담 우려</td></tr><tr><th scope="row">증권</th><td>유동성비율 규제 전 49개 증권사로 확대(27년 1월 시행)</td><td>채무보증 많은 중소형사 유동성 확보 부담 증가</td></tr><tr><th scope="row">자산운용</th><td>삼성운용 ETF 점유율 39.0%로 1위 격차 확대</td><td>ETF 대형사 쏠림 심화, 배당·인컴형 상품 경쟁</td></tr><tr><th scope="row">저축은행</th><td>지역대출 한도 상향·대형사 주식한도 2배, 레버리지 투자 규제</td><td>대출·투자 여력 확대, 고위험 상품 투자는 제약</td></tr><tr><th scope="row">리츠</th><td>리츠 자산 130조원 돌파, 5년간 법령 위반 812건</td><td>시장 확대 속 감독 강화 압력</td></tr><tr><th scope="row">PE</th><td>홈플러스 사태로 차입한도 축소 입법, MBK 등 일본 투자 확대</td><td>국내 규제 강화로 해외·반도체 소부장 투자 이동</td></tr><tr><th scope="row">은행</th><td>코픽스 3.74%로 2년 11개월 만에 최고, 예금금리 인상 경쟁</td><td>대출금리 상승 압력, 예대금리차 축소</td></tr><tr><th scope="row">가상자산</th><td>5대 거래소 주간 거래대금 12.3조원(△38.6%), 2종 상장폐지</td><td>거래 위축 지속, 업비트 점유율 59.2%(△2.4%p)</td></tr><tr><th scope="row">해외송금</th><td>외국환거래법 개정 시행, 이나인페이 해킹에 IPO 27년 1월 연기</td><td>한패스 송금 증가, 은행권 스테이블코인 송금 준비로 경쟁 재편</td></tr></tbody></table></div></section>
 </main>

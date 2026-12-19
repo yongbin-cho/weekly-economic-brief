@@ -150,8 +150,9 @@ CSS = '''
 .mxv{display:flex;align-items:baseline;gap:10px;margin-top:8px}.mxv .v{font-size:22px;font-weight:700;color:var(--tx)}
 .mxv .p{font-size:12.5px;color:var(--tm)}
 .mx p{margin:6px 0 0;font-size:13px;color:var(--tm);line-height:1.5}
-@media(max-width:1023px){html:not(.pcview) .mxg{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){html:not(.pcview) .mxg{grid-template-columns:1fr}}
+.mxg>.mx:nth-child(-n+3){border-top:0}
+@media(max-width:1023px){html:not(.pcview) .mxg{grid-template-columns:repeat(2,1fr)}html:not(.pcview) .mxg>.mx:nth-child(3){border-top:1px solid var(--bd)}}
+@media(max-width:600px){html:not(.pcview) .mxg{grid-template-columns:1fr}html:not(.pcview) .mxg>.mx:nth-child(2){border-top:1px solid var(--bd)}}
 .evl{list-style:none;padding:0;margin:10px 0 0}
 .evl li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--bd)}
 .evl .no{width:20px;height:20px;border-radius:50%;background:var(--tx);color:var(--bg);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
