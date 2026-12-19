@@ -60,34 +60,37 @@ for lab, dp, suf in (("KOSPI", 1, ''), ("S&P500", 1, ''), ("미국채 10Y", 2, '
 
 P = lambda k: list(zip(M, S[k][3]))
 QM = ['전년말', '3월', '6월', '9월', ASOF]
+MM = [(m, m) for m in M]   # 전년말·1~12월 모든 시점 값과 시점 이름
 CH = [
  chartlib.chart("KOSPI", "pt", P("KOSPI"), [
   ("3월", "dn", "3월 △19.1%", "이란 전쟁 발발"),
   ("5월", "up", "5/26 첫 8,000", "AI 반도체 랠리"),
   ("6월", "up", "6/19 장중 최고 9,385", "미 반도체지수 6% 급등"),
   ("7월", "dn", "7월 △22.2%", "CXMT 상장·AI 정점 우려"),
-  ("11월", "dn", "11월 △8.9%", "AI 규제 우려·외국인 매도")], dp=0, every=1, bar_label="월간 등락률", marks=QM),
+  ("11월", "dn", "11월 △8.9%", "AI 규제 우려·외국인 매도")], dp=0, every=1, bar_label="월간 등락률", marks=MM),
  chartlib.chart("S&P500", "pt", P("S&P500"), [
   ("3월", "dn", "3월 △5.1%", "이란 전쟁·유가 급등"),
   ("10월", "up", "10/6 최고 7,819", "AI주 강세·국채금리 하락"),
-  ("11월", "dn", "11월 고점 대비 △10%", "AI 투자 수익성 우려")], dp=0, every=1, bar_label="월간 등락률", marks=QM),
+  ("11월", "dn", "11월 고점 대비 △10%", "AI 투자 수익성 우려")], dp=0, every=1, bar_label="월간 등락률", marks=MM),
  chartlib.chart("미국채 10Y", "%", P("미국채 10Y"), [
   ("2월", "dn", "2월 △29bp", "고용·소비 부진에 인하 기대"),
   ("9월", "up", "9/16 연준 인상 (+54bp)", "유가발 물가 급등"),
-  (ASOF, "up", "12/9 추가 인상", "물가 여전히 높아 긴축 지속")], dp=2, every=1, bar_label="월간 변동폭", mode='bp', marks=QM),
+  (ASOF, "up", "12/9 추가 인상", "물가 여전히 높아 긴축 지속")], dp=2, every=1, bar_label="월간 변동폭", mode='bp', marks=MM),
  chartlib.chart("WTI", "$/bbl", P("WTI"), [
   ("3월", "up", "3월 +51%", "이란 전쟁 공급 차질"),
   ("6월", "dn", "6월 △20.4%", "종전 합의·호르무즈 통항 재개"),
   ("10월", "up", "10월 104달러", "중동 분쟁 확산 우려"),
-  ("11월", "dn", "11월 △21%", "종전 기대·공급과잉")], dp=0, every=1, bar_label="월간 등락률", marks=QM),
+  ("11월", "dn", "11월 △21%", "종전 기대·공급과잉")], dp=0, every=1, bar_label="월간 등락률", marks=MM),
  chartlib.chart("국제 금", "$/oz", P("국제 금"), [
   ("1월", "dn", "1/29 최고 후 1/30 △9%", "매파 워시 연준 의장 지명"),
   ("6월", "dn", "6월 △12.1%", "금리 인상 기대·달러 강세"),
-  ("11월", "dn", "9~11월 연속 하락", "연준 인상·달러 강세")], dp=0, every=1, bar_label="월간 등락률", marks=QM),
+  ("11월", "dn", "9~11월 연속 하락", "연준 인상·달러 강세")], dp=0, every=1, bar_label="월간 등락률", marks=MM),
  chartlib.chart("BTC", "$", P("BTC"), [
   ("10월", "dn", "10월 △7.3%", "바이낸스 63억달러 해킹"),
   ("11월", "dn", "11월 △23%", "연준 인상 우려·AI주 약세"),
-  (ASOF, "dn", "12월 4만달러대", "양자컴퓨터 해킹 우려")], dp=0, every=1, bar_label="월간 등락률", marks=QM)]
+  (ASOF, "dn", "12월 4만달러대", "양자컴퓨터 해킹 우려")], dp=0, every=1, bar_label="월간 등락률", marks=MM)]
+import macro
+macsec = macro.charts(ASOF, 4.25)
 flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
 
 EVENTS = [("국제", "1/29", "금값 사상 최고", "현물 5,595달러, 이튿날 △9.8%", "연초 금 변동성 확대"),
@@ -126,17 +129,11 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <p class="basis">{ASOF} 종가 기준(미국은 현지 날짜) · 전년말은 국내 25/12/30, 미국 25/12/31 · 국고채·원/달러·코스닥은 월말 자료를 모으는 중이라 이번 판에서 제외</p>
 {flowsec}
 
-<section class="card" id="sec-macro"><header class="sh"><span class="sn">02</span><h2>거시경제<span class="hu">(%, bp)</span></h2></header>
-<div class="mg">
-<div class="m"><span class="ml2">한국 기준금리</span><b>3.25%</b><span class="mc up">+75bp</span><small>7·8·11월 세 차례 인상</small></div>
-<div class="m"><span class="ml2">미국 기준금리</span><b>4.25%</b><span class="mc up">+50bp</span><small>9·12월 인상 · 목표범위 상단</small></div>
-<div class="m"><span class="ml2">한국 CPI 전년비</span><b>2.7%</b><small>11월</small></div>
-<div class="m"><span class="ml2">미국 CPI 전년비</span><b>3.7%</b><small>11월</small></div>
-</div></section>
+{macsec}
 <section class="card" id="sec-schedule"><header class="sh"><span class="sn">03</span><h2>주요 일정·이벤트<span class="hu">(현지 표기 외 한국시간)</span></h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">구분</th><th>일시</th><th>사건</th><th>내용</th><th>영향</th></tr></thead><tbody>{ev}</tbody></table></div></section>
 </main>
-<footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC 월말 종가) · 미 재무부(미국채) · 한국은행 · 연준 · 미 노동통계국 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색</footer>
+<footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC 월말 종가) · 미 재무부(미국채) · 한국은행 · 연준 · 국가데이터처 · 미 노동통계국 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색</footer>
 '''
 wk = open('index.html').read()
 scripts = re.findall(r"<script>\{const n=document\.querySelector\('\.(?:nv|stk)'\).*?</script>|<script>\{const r=document\.documentElement,b=document\.getElementById\('themeBtn'\).*?</script>|<script>\{const v=document\.getElementById\('vp'\).*?</script>", wk, flags=re.S)

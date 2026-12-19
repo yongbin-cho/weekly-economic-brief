@@ -2,6 +2,7 @@
 import html
 E = html.escape
 NUMS = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫'
+MISS = []
 
 def _fmt(v, dp):
     return f"{v:,.{dp}f}"
@@ -9,13 +10,16 @@ def _fmt(v, dp):
 def _w(s, px):  # 글자 폭 대략 계산
     return sum(px if ord(c) > 255 else px * 0.58 for c in s)
 
-def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='pct', marks=()):
+def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='pct', marks=(), line_label='종가'):
     """미니멀 그래프: 가는 선(종가) + 옅은 막대(기간 등락) + 사건 각주 + 주요 시점 값.
     pts: [(라벨, 값)], events: [(라벨, 'up'|'dn'|'', 첫 줄, 둘째 줄)]"""
     vals = [v for _, v in pts]; n = len(pts)
     if mode == 'pct': chg = [None] + [(vals[i] / vals[i - 1] - 1) * 100 for i in range(1, n)]; bu = '%'
     elif mode == 'bp': chg = [None] + [(vals[i] - vals[i - 1]) * 100 for i in range(1, n)]; bu = 'bp'
+    elif mode == 'pp': chg = [None] + [round(vals[i] - vals[i - 1], 4) for i in range(1, n)]; bu = '%p'
     else: chg = [None] + [vals[i] - vals[i - 1] for i in range(1, n)]; bu = '원'
+    marks = [m if isinstance(m, tuple) else (m, '') for m in marks]
+    same = {l for l, g in marks if g == l}
     idx = {lab: i for i, (lab, _) in enumerate(pts)}
     evs = sorted([e for e in events if e[0] in idx], key=lambda e: idx[e[0]])
     num = {id(e): k + 1 for k, e in enumerate(events)}
@@ -24,26 +28,28 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
         return any(b[0] < o[2] and o[0] < b[2] and b[1] < o[3] and o[1] < b[3] for o in boxes)
 
     def build(W, PB, BT, BB, fs, callout, top):
-        L, R = 56, 44
+        L, R = 56, (60 if mode == 'pp' else 44)   # %p 표기는 오른쪽 여백을 조금 더
         T = top + 26
         H = BB + 34
-        lo, hi = min(vals), max(vals); pad = (hi - lo) * 0.06 or 1; lo -= pad; hi += pad
+        lo, hi = min(vals), max(vals); pad = (hi - lo) * 0.06 or 1; lo -= pad * (1 if callout else 3); hi += pad
         X = lambda i: L + (W - L - R) * (i + 0.5) / n
         Y = lambda v: T + (PB - T) * (1 - (v - lo) / (hi - lo))
         m = max(abs(c) for c in chg[1:]) or 1; z = (BT + BB) / 2
+        ms = (f'{m:.2f}'.rstrip('0').rstrip('.') if mode == 'pp' else f'{m:.0f}')
         BY = lambda c: z - (BB - BT) / 2 * c / m
         s = f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{E(title)} 추이">'
         # 축: 최고·최저 값만, 선은 기준선 하나
         for v in (max(vals), min(vals)):
             y = Y(v); s += f'<text class="ax" x="{L-10}" y="{y+4:.1f}" text-anchor="end">{_fmt(v, dp)}</text><line class="tk" x1="{L-6}" x2="{L-2}" y1="{y:.1f}" y2="{y:.1f}"/>'
         s += f'<line class="z" x1="{L}" x2="{W-R}" y1="{z:.1f}" y2="{z:.1f}"/>'
-        s += f'<text class="ax" x="{W-R+8}" y="{BT+4:.1f}">+{m:.0f}{bu}</text><text class="ax" x="{W-R+8}" y="{BB+4:.1f}">△{m:.0f}{bu}</text>'
+        s += f'<text class="ax" x="{W-R+8}" y="{BT+4:.1f}">+{ms}{bu}</text><text class="ax" x="{W-R+8}" y="{BB+4:.1f}">△{ms}{bu}</text>'
         bw = max(1.6, (W - L - R) / n * 0.38)
         for i, c in enumerate(chg):
             if c is None: continue
             y = BY(c)
             s += f'<rect class="br {"up" if c > 0 else "dn"}" x="{X(i)-bw/2:.1f}" y="{min(y, z):.1f}" width="{bw:.1f}" height="{max(abs(y-z), .6):.1f}"/>'
         for i, (lab, _) in enumerate(pts):
+            if not callout and lab in same: continue   # 휴대폰: 값 위에 같은 시점 이름이 있으면 아래 축 글자는 생략
             if (i % every == 0 and n - 1 - i >= every / 2) or i == n - 1:
                 s += f'<text class="ax" x="{X(i):.1f}" y="{H-8}" text-anchor="middle">{E(lab)}</text>'
         s += '<polyline class="ln" points="' + ' '.join(f'{X(i):.1f},{Y(v):.1f}' for i, v in enumerate(vals)) + '"/>'
@@ -74,24 +80,39 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
                        f'<circle class="bb {d}" cx="{x:.1f}" cy="{yy:.1f}" r="8"/><text class="bn {d}" x="{x:.1f}" y="{yy+3.8:.1f}" text-anchor="middle">{num[id(e)]}</text>')
         # 주요 시점 값 (각주·점과 겹치지 않는 자리로)
         vfs = fs - 2; evl = {e[0] for e in evs}
-        for lab in marks:
+        vfs, tfs = (11.5, 10) if callout else (10.5, 9)   # CSS .vm·.vt 글자 크기와 같게(휴대폰은 .mo 규칙)
+        for lab, tag in marks:
             if lab not in idx: continue
-            i = idx[lab]; x, y = X(i), Y(vals[i]); txt = _fmt(vals[i], dp); w = _w(txt, vfs) + 4
-            for dx, dy in ((0, 16), (0, -9), (w / 2 + 6, 4), (-w / 2 - 6, 4), (0, 28)):
-                bx = (x + dx - w / 2, y + dy - vfs, x + dx + w / 2, y + dy + 3)
-                if bx[0] >= L - 4 and bx[2] <= W - R + 4 and bx[3] <= PB + 16 and not hit(bx, boxes):
+            i = idx[lab]; x, y = X(i), Y(vals[i]); txt = _fmt(vals[i], dp)
+            w = max(_w(txt, vfs), _w(tag, tfs)) + 4; th = (tfs + 3) if tag else 0   # 시점 이름 줄 높이
+            lo_x, hi_x = L - 4 + w / 2, W - R + 4 - w / 2
+            for dx, dy in ((0, 16 + th), (0, -9), (w / 2 + 6, 4 + th / 2), (-w / 2 - 6, 4 + th / 2), (0, 30 + th), (0, -24),
+                           (0, 44 + th), (0, -39), (w / 2 + 6, -14), (-w / 2 - 6, -14), (w / 2 + 6, 22 + th), (-w / 2 - 6, 22 + th),
+                           (0, 58 + th), (0, -54), (w / 2 + 6, -30), (-w / 2 - 6, -30),
+                           (0, -69), (0, 72 + th), (w / 2 + 6, -46), (-w / 2 - 6, -46), (w / 2 + 6, 38 + th), (-w / 2 - 6, 38 + th)):
+                dx = min(max(x + dx, lo_x), hi_x) - x   # 양 끝 값은 그래프 안쪽으로 밀어 넣음
+                bx = (x + dx - w / 2, y + dy - vfs - th, x + dx + w / 2, y + dy + 3)
+                if bx[1] >= (T - 24 if callout else 2) and bx[3] <= PB + 14 and not hit(bx, boxes):
                     boxes.append(bx)
-                    fg += (f'<circle class="vd" cx="{x:.1f}" cy="{y:.1f}" r="2"/>' if lab not in evl else '') + f'<text class="vm" x="{x+dx:.1f}" y="{y+dy:.1f}" text-anchor="middle">{txt}</text>'
+                    fg += (f'<circle class="vd" cx="{x:.1f}" cy="{y:.1f}" r="2"/>' if lab not in evl else '')
+                    if tag: fg += f'<text class="vt" x="{x+dx:.1f}" y="{y+dy-vfs-1.5:.1f}" text-anchor="middle">{E(tag)}</text>'
+                    fg += f'<text class="vm" x="{x+dx:.1f}" y="{y+dy:.1f}" text-anchor="middle">{txt}</text>'
                     break
+            else:
+                build.miss.append(lab)
         return s + fg + '</svg>'
 
-    build.used = 0
+    build.used = 0; build.miss = []
     build(1000, 0, 0, 0, 14, True, 0)
     top = 14 + build.used * 40
+    build.miss = []
     pc = build(1000, top + 26 + 150, top + 26 + 168, top + 26 + 216, 14, True, top)
-    mo = build(420, 26 + 120, 26 + 136, 26 + 176, 12, False, 0)
+    miss_pc = list(build.miss); build.miss = []
+    mh = 120 + (60 if len(marks) > 8 else 30 if marks else 0)   # 값 표시가 많으면 휴대폰 그래프를 더 높게
+    mo = build(420, 26 + mh, 26 + mh + 16, 26 + mh + 56, 12, False, 0)
+    if miss_pc or build.miss: MISS.append((title, miss_pc, list(build.miss)))   # 자리를 못 찾은 값 표시(점검용)
     lis = ''.join(f'<li><span class="no {d}">{k+1}</span><div><b>{E(l1)}</b><p>{E(l2)}</p></div></li>' for k, (lab, d, l1, l2) in enumerate(events))
-    lg = f'<div class="lg"><i class="lgl"></i>종가<i class="lgb"></i>{E(bar_label)}</div>'
+    lg = f'<div class="lg"><i class="lgl"></i>{E(line_label)}<i class="lgb"></i>{E(bar_label)}</div>'
     return (f'<div class="fc"><div class="fh"><h3>{E(title)}<span class="hu">{E(unit)}</span></h3>{lg}</div>'
             f'<div class="pc">{pc}</div><div class="mo">{mo}<ol class="evl">{lis}</ol></div></div>')
 
@@ -115,6 +136,8 @@ CSS = '''
 .fc .t1{font-size:13px;font-weight:600;fill:var(--tx);letter-spacing:.2px}.fc .t1.up{fill:var(--up)}.fc .t1.dn{fill:var(--dn)}
 .fc .t2{font-size:12px;fill:var(--tm)}
 .fc .vd{fill:var(--tx)}.fc .vm{font-size:11.5px;fill:var(--tx);font-weight:500;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fc .vt{font-size:10px;fill:var(--tm);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;letter-spacing:.2px}
+.fc .mo .vm{font-size:10.5px;stroke-width:3.5px}.fc .mo .vt{font-size:9px;stroke-width:3.5px}
 .fc .bb{fill:var(--tx)}.fc .bb.up{fill:var(--up)}.fc .bb.dn{fill:var(--dn)}.fc .rg.up,.fc .rg.dn{fill:var(--bg)}
 .fc .bn{fill:var(--bg);font-size:10.5px;font-weight:700}
 .fc .mo{display:none}
