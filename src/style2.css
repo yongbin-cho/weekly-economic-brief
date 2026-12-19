@@ -333,7 +333,7 @@ a.nt:hover{text-decoration:none}
 .evl{list-style:none;padding:0;margin:12px 0 0}
 .evl li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--bd2)}
 .evl .no{width:20px;height:20px;border-radius:50%;background:var(--tx);color:var(--bg);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
-.evl .no.up{background:var(--up);color:#fff}.evl .no.dn{background:var(--dn);color:#fff}
+.evl .no.up{background:var(--up);color:#fff!important}.evl .no.dn{background:var(--dn);color:#fff!important}
 .evl b{font-size:14px;font-weight:700}.evl p{margin:2px 0 0;font-size:13.5px;color:var(--tm);line-height:1.55}
 .note.fl{margin-top:-2px}
 .per{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden;vertical-align:middle}
