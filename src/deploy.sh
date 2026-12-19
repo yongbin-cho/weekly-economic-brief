@@ -1,0 +1,15 @@
+#!/bin/sh
+# 사용법: 저장소 루트에서  sh src/deploy.sh "커밋 메시지"
+# src/ 안에서 빌드 → 루트의 index.html·news.html·go.html·version.txt 갱신 → push
+set -e
+R=$(cd "$(dirname "$0")/.." && pwd); B=/tmp/brief_build
+rm -rf $B && mkdir -p $B/gh && cp $R/src/* $B/ && cp $R/config.js $B/gh/ 2>/dev/null || true
+cd $B && python3 gen2.py >/dev/null && python3 post.py
+python3 - <<'P'
+v=open('gh/version.txt').read().strip(); h=open('index.html').read()
+vc="<script>{const V='"+v+"';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}</script>"
+open('gh/index.html','w').write(h.replace('<head>','<head>'+vc,1))
+P
+cp gh/index.html gh/news.html gh/go.html gh/version.txt $R/
+mkdir -p $R/artifact && cp index.html news.html $R/artifact/
+cd $R && git add -A && git -c user.name=nasyb86 -c user.email=nasyb86@users.noreply.github.com commit -qm "${1:-update}" && git -c push.negotiate=true push 2>&1 | tail -1
