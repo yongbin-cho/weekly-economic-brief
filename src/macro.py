@@ -52,7 +52,7 @@ def cards(items, num, label):
         f'<div class="mxv"><span class="v">{E(v)}</span><span class="p">{E(p)}{(" · " + E(x)) if x else ""}</span></div>'
         f'<p>{E(r)}</p></div>' for c, n, d, v, k, p, x, r in items)
     return (f'<section class="card" id="sec-macro"><header class="sh"><span class="sn">{num}</span><h2>거시경제 지표<span class="hu">({E(label)}, 미국은 현지 날짜)</span></h2></header>'
-            f'<div class="mxg">{body}</div></section>')
+            f'<div class="mxg{" c4" if len(items) == 4 else ""}">{body}</div></section>')
 
 def month_cards():
     return cards(NOV, "02", "11월 기준")
