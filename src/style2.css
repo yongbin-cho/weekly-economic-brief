@@ -336,6 +336,7 @@ a.nt:hover{text-decoration:none}
 .fc .t2{font-size:14px;fill:var(--tm)}
 .fc .mk .b{fill:var(--tx)}.fc .mk.up .b,.fc .mk.up .rg{fill:var(--up);stroke:var(--up)}.fc .mk.dn .b,.fc .mk.dn .rg{fill:var(--dn);stroke:var(--dn)}
 .fc .mk text{fill:#fff;font-size:12px;font-weight:700}
+.fc .vm circle{fill:var(--tx)}.fc .vm text{font-size:12.5px;fill:var(--tx);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .fc .mo{display:none}
 @media(max-width:767px){html:not(.pcview) .fc .pc{display:none}html:not(.pcview) .fc .mo{display:block}}
 .evl{list-style:none;padding:0;margin:10px 0 0}

@@ -9,11 +9,13 @@ def _fmt(v, dp):
 def _w(s, px):  # 글자 폭 대략 계산
     return sum(px if ord(c) > 255 else px * 0.58 for c in s)
 
-def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률'):
+def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='pct', marks=()):
     """막대(기간별 등락률, 오른쪽 축) + 선(종가, 왼쪽 축) + 사건 말풍선.
     pts: [(라벨, 값)], events: [(라벨, 'up'|'dn'|'', 첫 줄, 둘째 줄)]"""
     vals = [v for _, v in pts]; n = len(pts)
-    chg = [None] + [(vals[i] / vals[i - 1] - 1) * 100 for i in range(1, n)]
+    if mode == 'pct': chg = [None] + [(vals[i] / vals[i - 1] - 1) * 100 for i in range(1, n)]; bu = '%'
+    elif mode == 'bp': chg = [None] + [(vals[i] - vals[i - 1]) * 100 for i in range(1, n)]; bu = 'bp'
+    else: chg = [None] + [vals[i] - vals[i - 1] for i in range(1, n)]; bu = '원'
     idx = {lab: i for i, (lab, _) in enumerate(pts)}
     def build(W, H, L, R, T, PB, BT, BB, fs, callout):
         lo, hi = min(vals), max(vals); pad = (hi - lo) * 0.08 or 1; lo -= pad; hi += pad
@@ -25,8 +27,8 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률'):
         for k in range(3):
             v = lo + (hi - lo) * k / 2; y = Y(v)
             s += f'<line class="gl" x1="{L}" x2="{W-R}" y1="{y:.1f}" y2="{y:.1f}"/><text class="ax" x="{L-8}" y="{y+4:.1f}" text-anchor="end">{_fmt(v, dp)}</text>'
-        s += f'<line class="z" x1="{L}" x2="{W-R}" y1="{z:.1f}" y2="{z:.1f}"/><text class="ax r" x="{W-R+8}" y="{z+4:.1f}">0%</text>'
-        s += f'<text class="ax r" x="{W-R+8}" y="{BT+4:.1f}">+{m:.0f}%</text><text class="ax r" x="{W-R+8}" y="{BB+4:.1f}">△{m:.0f}%</text>'
+        s += f'<line class="z" x1="{L}" x2="{W-R}" y1="{z:.1f}" y2="{z:.1f}"/><text class="ax r" x="{W-R+8}" y="{z+4:.1f}">0</text>'
+        s += f'<text class="ax r" x="{W-R+8}" y="{BT+4:.1f}">+{m:.0f}{bu}</text><text class="ax r" x="{W-R+8}" y="{BB+4:.1f}">△{m:.0f}{bu}</text>'
         bw = max(2.0, (W - L - R) / n * 0.62)
         for i, c in enumerate(chg):
             if c is None: continue
@@ -36,6 +38,10 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률'):
             if (i % every == 0 and n - 1 - i >= every / 2) or i == n - 1:
                 s += f'<text class="ax" x="{X(i):.1f}" y="{H-6}" text-anchor="middle">{E(lab)}</text>'
         s += '<polyline class="ln" points="' + ' '.join(f'{X(i):.1f},{Y(v):.1f}' for i, v in enumerate(vals)) + '"/>'
+        for lab in marks:
+            if lab not in idx: continue
+            i = idx[lab]; x, y = X(i), Y(vals[i]); ty = y + 20 if y < PB - 22 else y - 12
+            s += f'<g class="vm"><circle cx="{x:.1f}" cy="{y:.1f}" r="2.6"/><text x="{x:.1f}" y="{ty:.1f}" text-anchor="middle">{_fmt(vals[i], dp)}</text></g>'
         right = [L - 100.0] * 4; used = build.used
         order = sorted(range(len(events)), key=lambda k: idx.get(events[k][0], -1))
         for k in order:
@@ -89,6 +95,7 @@ CSS = '''
 .fc .t2{font-size:14px;fill:var(--tm)}
 .fc .mk .b{fill:var(--tx)}.fc .mk.up .b,.fc .mk.up .rg{fill:var(--up);stroke:var(--up)}.fc .mk.dn .b,.fc .mk.dn .rg{fill:var(--dn);stroke:var(--dn)}
 .fc .mk text{fill:#fff;font-size:12px;font-weight:700}
+.fc .vm circle{fill:var(--tx)}.fc .vm text{font-size:12.5px;fill:var(--tx);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .fc .mo{display:none}
 @media(max-width:767px){html:not(.pcview) .fc .pc{display:none}html:not(.pcview) .fc .mo{display:block}}
 .evl{list-style:none;padding:0;margin:10px 0 0}

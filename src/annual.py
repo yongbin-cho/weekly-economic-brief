@@ -5,9 +5,9 @@ import chartlib
 E = html.escape
 
 YEAR_ID = '2026'
-YEAR_LABEL = '2026년'
+YEAR_LABEL = '26년'
 ASOF = '12/18'
-COLS = [("전년말", "2025년", "p"), ("3월말", "", ""), ("6월말", "", ""), ("9월말", "", ""), ("10월말", "", ""), ("11월말", "", ""), (ASOF, "현재", "")]
+COLS = [("전년말", "25년", "p"), ("3월말", "", ""), ("6월말", "", ""), ("9월말", "", ""), ("10월말", "", ""), ("11월말", "", ""), (ASOF, "현재", "")]
 
 def rnd(x, dp): return float(Decimal(str(x)).quantize(Decimal(1).scaleb(-dp), rounding=ROUND_HALF_UP))
 def f(v, dp): return '—' if v is None else f"{rnd(v, dp):,.{dp}f}"
@@ -59,31 +59,32 @@ for lab, dp, suf in (("KOSPI", 1, ''), ("S&P500", 1, ''), ("미국채 10Y", 2, '
     kpi += f'<div class="k{cl}"><div class="kt">{E(lab)}<span>{ASOF}</span></div><div class="kv">{f(v[-1], dp)}{suf}</div><div class="kb"><b>{t}</b><i>연초 대비</i>{spark(v)}</div></div>'
 
 P = lambda k: list(zip(M, S[k][3]))
+QM = ['전년말', '3월', '6월', '9월', ASOF]
 CH = [
- chartlib.chart("코스피", "pt", P("KOSPI"), [
+ chartlib.chart("KOSPI", "pt", P("KOSPI"), [
   ("3월", "dn", "3월 △19.1%", "이란 전쟁 발발"),
   ("5월", "up", "5/26 첫 8,000", "AI 반도체 랠리"),
   ("6월", "", "6/19 최고 9,385", "상반기 +101%"),
   ("7월", "dn", "7월 △22.2%", "CXMT 상장·AI 정점 우려"),
-  ("11월", "dn", "11월 △8.9%", "AI 규제 우려·외국인 매도")], dp=0, every=1, bar_label="월간 등락률"),
+  ("11월", "dn", "11월 △8.9%", "AI 규제 우려·외국인 매도")], dp=0, every=1, bar_label="월간 등락률", marks=QM),
  chartlib.chart("S&P500", "pt", P("S&P500"), [
   ("10월", "", "10/6 최고 7,819", "사상 최고치"),
-  ("11월", "dn", "11월 고점 대비 △10%", "AI 투자 수익성 우려")], dp=0, every=1, bar_label="월간 등락률"),
+  ("11월", "dn", "11월 고점 대비 △10%", "AI 투자 수익성 우려")], dp=0, every=1, bar_label="월간 등락률", marks=QM),
  chartlib.chart("미국채 10Y", "%", P("미국채 10Y"), [
   ("9월", "up", "9/16 연준 인상", "3년 2개월 만, 10년물 5.29%"),
-  (ASOF, "up", "12/9 추가 인상", "4.00~4.25%")], dp=2, every=1, bar_label="월간 변동률"),
+  (ASOF, "up", "12/9 추가 인상", "4.00~4.25%")], dp=2, every=1, bar_label="월간 변동폭", mode='bp', marks=QM),
  chartlib.chart("WTI", "$/bbl", P("WTI"), [
   ("3월", "up", "3월 +51%", "이란 전쟁 공급 차질"),
   ("10월", "up", "10월 104달러", "중동 분쟁 확산 우려"),
-  ("11월", "dn", "11월 △21%", "종전 기대·공급과잉")], dp=0, every=1, bar_label="월간 등락률"),
+  ("11월", "dn", "11월 △21%", "종전 기대·공급과잉")], dp=0, every=1, bar_label="월간 등락률", marks=QM),
  chartlib.chart("국제 금", "$/oz", P("국제 금"), [
   ("1월", "up", "1/29 최고 5,595달러", "이튿날 △9.8%"),
-  ("11월", "dn", "9~11월 연속 하락", "연준 인상·달러 강세")], dp=0, every=1, bar_label="월간 등락률"),
+  ("11월", "dn", "9~11월 연속 하락", "연준 인상·달러 강세")], dp=0, every=1, bar_label="월간 등락률", marks=QM),
  chartlib.chart("BTC", "$", P("BTC"), [
   ("10월", "dn", "10월 바이낸스 해킹", "63억달러 탈취"),
   ("11월", "dn", "11월 △23%", "ETF 유출·금리 우려"),
-  (ASOF, "dn", "12월 4만달러대", "롱 포지션 연쇄 청산")], dp=0, every=1, bar_label="월간 등락률")]
-flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH, pre=table + '<p class="sum"><b>연간 요약</b>코스피는 상반기 반도체 랠리로 두 배 넘게 올랐다가 7월 폭락과 11월 조정을 거쳐 연초 대비 +22.2%. 유가는 이란 전쟁으로 출렁였고, 연준은 9월·12월 두 차례 인상.</p>')
+  (ASOF, "dn", "12월 4만달러대", "롱 포지션 연쇄 청산")], dp=0, every=1, bar_label="월간 등락률", marks=QM)]
+flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
 
 EVENTS = [("국제", "1/29", "금값 사상 최고", "현물 5,595달러, 이튿날 △9.8%", "연초 금 변동성 확대"),
           ("국제", "2월 말", "미국·이스라엘-이란 전쟁", "중동 원유 공급 차질", "3월 WTI +51%, 코스피 △19%"),
@@ -94,7 +95,7 @@ EVENTS = [("국제", "1/29", "금값 사상 최고", "현물 5,595달러, 이튿
           ("국제", "10월", "바이낸스 해킹", "약 63억달러 탈취", "가상자산 투자심리 위축"),
           ("미국", "11/3(현지)", "중간선거", "민주당 상·하원 장악", "AI 규제 우려에 기술주 급락, 유가 급락"),
           ("한국", "11/26", "금통위 인상", "3.00→3.25%, 올해 세 번째", "한미 금리차 축소"),
-          ("미국", "12/9(현지)", "연준 인상", "4.00~4.25%, 만장일치", "2027년 2차례 추가 인상 시사")]
+          ("미국", "12/9(현지)", "연준 인상", "4.00~4.25%, 만장일치", "27년 2차례 추가 인상 시사")]
 ev = ''; i = 0
 while i < len(EVENTS):
     j = i
@@ -115,20 +116,20 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <style>{css}</style></head><body>
 <header class="top"><div class="w bar"><span class="brand">{chartlib.per("연간")}</span><span class="mid"><select id="wkSel" aria-label="연도 선택"><option value="{YEAR_ID}" selected>{YEAR_LABEL}</option></select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">연간 경제 동향</span></h1><p class="ml">월말 종가 기준 · 변동은 전년말 종가 대비 · {ASOF}까지 반영</p></div></header>
-<nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">주요 지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">주요 사건</a></div></nav>
+<nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">주요 지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">일정</a></div></nav>
 <main class="w">
 <section id="kpi" class="kg">{kpi}</section>
-<p class="basis">{ASOF} 종가 기준(미국은 현지 날짜) · 전년말은 국내 2025/12/30, 미국 2025/12/31 · 국고채·원/달러·코스닥은 월말 자료를 모으는 중이라 이번 판에서 제외</p>
+<p class="basis">{ASOF} 종가 기준(미국은 현지 날짜) · 전년말은 국내 25/12/30, 미국 25/12/31 · 국고채·원/달러·코스닥은 월말 자료를 모으는 중이라 이번 판에서 제외</p>
 {flowsec}
 
-<section class="card" id="sec-macro"><header class="sh"><span class="sn">02</span><h2>기준금리·물가<span class="hu">(%, bp)</span></h2><span class="su">출처: 한국은행, 연준, 미 노동통계국</span></header>
+<section class="card" id="sec-macro"><header class="sh"><span class="sn">02</span><h2>거시경제<span class="hu">(%, bp)</span></h2><span class="su">출처: 한국은행, 연준, 미 노동통계국</span></header>
 <div class="mg">
 <div class="m"><span class="ml2">한국 기준금리</span><b>3.25%</b><span class="mc up">+75bp</span><small>7·8·11월 세 차례 인상</small></div>
 <div class="m"><span class="ml2">미국 기준금리</span><b>4.25%</b><span class="mc up">+50bp</span><small>9·12월 인상 · 목표범위 상단</small></div>
 <div class="m"><span class="ml2">한국 CPI 전년비</span><b>2.7%</b><small>11월</small></div>
 <div class="m"><span class="ml2">미국 CPI 전년비</span><b>3.7%</b><small>11월</small></div>
 </div></section>
-<section class="card" id="sec-schedule"><header class="sh"><span class="sn">03</span><h2>{YEAR_LABEL} 주요 사건<span class="hu">(현지 표기 외 한국시간)</span></h2></header>
+<section class="card" id="sec-schedule"><header class="sh"><span class="sn">03</span><h2>주요 일정<span class="hu">(현지 표기 외 한국시간)</span></h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">구분</th><th>일시</th><th>사건</th><th>내용</th><th>영향</th></tr></thead><tbody>{ev}</tbody></table></div></section>
 </main>
 <footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC 월말 종가) · 미 재무부(미국채) · 한국은행 · 연준 · 미 노동통계국 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색</footer>
