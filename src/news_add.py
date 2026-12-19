@@ -69,7 +69,7 @@ def build(out,gh=False):
     for i,c in enumerate(CATS):
         items=sorted([n for n in N if n[1]==c],key=lambda n:-md(n[0]))
         if not items: continue
-        body+=f'<section class="card" id="n-{i}"><header class="sh"><span class="sn">{i+1:02d}</span><h2>{c}</h2><span class="su">{len(items)}건</span></header><div class="nl">'
+        body+=f'<section class="card" id="n-{i}"><header class="sh"><span class="sn">{i+1:02d}</span><h2>{c}<span class="hu">({len(items)}건)</span></h2></header><div class="nl">'
         for d,_,src,t,s,u in items:
             nid=N.index((d,_,src,t,s,u))
             tg='https://t.me/share/url?url='+up.quote(u,safe='')+'&text='+up.quote(t,safe='')
