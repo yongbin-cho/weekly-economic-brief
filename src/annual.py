@@ -36,7 +36,7 @@ REASON = {
  "국고채 10Y": "이란 전쟁발 물가 압력과 한은 연속 인상에 9월 말 4.41%까지 상승",
  "미국채 3Y": "연준이 9월·12월 두 차례 인상하며 단기 금리 상승",
  "미국채 10Y": "유가발 물가 불안·연준 인상에 9월 말 5.29%까지 상승",
- "원/달러": "이란 전쟁 고유가에 6월 말 1,549원까지 올랐다가 종전 합의 후 하락",
+ "원/달러": "이란 전쟁 고유가에 6월 말 1,549원까지 오른 뒤 7월 달러 공급 확대로 급락",
  "WTI": "이란 전쟁으로 3~4월·10월 100달러 넘었다가 11월 종전 기대에 급락",
  "국제 금": "1/29 사상 최고 후 연준 인상·달러 강세에 하락 전환",
  "BTC": "9월 이후 바이낸스 해킹·현물 ETF 유출·금리 인상 우려로 급락",
@@ -78,23 +78,23 @@ CH = [
   ("3월", "dn", "3월 △5.1%", "이란 전쟁 발발에 유가 급등, 인플레이션 우려 확산"),
   ("10월", "up", "10/6 최고 7,819", "AI주 강세와 국채금리 하락에 사상 최고"),
   ("11월", "dn", "11월 고점 대비 △10%", "AI 투자 수익성 우려에 중간선거 후 규제 우려 겹쳐")], dp=0, every=1, bar_label="월간 등락률", marks=MM),
+ chartlib.chart("국고채 10Y", "%", P("국고채 10Y"), [
+  ("3월", "up", "3월 +43bp", "이란 전쟁 유가 급등에 물가 우려, 금리 인상 기대 확산"),
+  ("7월", "up", "7월 +17bp", "미·이란 충돌 격화로 유가 상승, 한은 인상 경계감 확대"),
+  ("10월", "dn", "10월 △40bp", "유가 100달러 하회, WGBI 편입 자금 등 외국인 매수 확대")], dp=3, every=1, bar_label="월간 변동폭", mode='bp', marks=MM),
  chartlib.chart("미국채 10Y", "%", P("미국채 10Y"), [
   ("2월", "dn", "2월 △29bp", "고용·소비 지표 부진에 연준 인하 기대 확산"),
   ("9월", "up", "9/16 연준 인상 (+54bp)", "유가발 물가 급등에 3년 2개월 만에 연준 인상"),
   (ASOF, "up", "12/9 추가 인상", "물가 여전히 높아 긴축 지속")], dp=2, every=1, bar_label="월간 변동폭", mode='bp', marks=MM),
+ chartlib.chart("원/달러", "원", P("원/달러"), [
+  ("3월", "up", "3월 +90원", "이란 전쟁 고유가·달러 강세에 1,530원, 17년 만에 최고"),
+  ("6월", "up", "6월 말 1,549원", "외국인 주식 순매도와 엔화 약세에 1,550원 육박"),
+  ("7월", "dn", "7월 △125원", "SK하이닉스 ADR 달러 유입·한은 인상에 금융위기 후 최대 하락")], dp=1, every=1, bar_label="월간 변동폭", mode='won', marks=MM),
  chartlib.chart("WTI", "$/bbl", P("WTI"), [
   ("3월", "up", "3월 +51%", "이란 전쟁 발발로 호르무즈 해협 원유 공급 차질"),
   ("6월", "dn", "6월 △20.4%", "미·이란 종전 합의, 호르무즈 통항 재개로 공급 정상화"),
   ("10월", "up", "10월 104달러", "중동 분쟁 확산 우려에 공급 불안 재부각"),
-  ("11월", "dn", "11월 △21%", "종전 기대에 전쟁 중에도 중동 수출 지속, 공급과잉")], dp=0, every=1, bar_label="월간 등락률", marks=MM),
- chartlib.chart("국제 금", "$/oz", P("국제 금"), [
-  ("1월", "dn", "1/29 최고 후 1/30 △9%", "매파 워시 연준 의장 지명에 달러 반등, 차익실현 매물"),
-  ("6월", "dn", "6월 △12.1%", "중동 긴장 완화 속 연준 인상 기대·달러 강세"),
-  ("11월", "dn", "9~11월 연속 하락", "연준 인상과 추가 인상 기대에 달러 강세")], dp=0, every=1, bar_label="월간 등락률", marks=MM),
- chartlib.chart("BTC", "$", P("BTC"), [
-  ("10월", "dn", "10월 △7.3%", "바이낸스 63억달러 해킹에 가상자산 투자심리 급랭"),
-  ("11월", "dn", "11월 △23%", "연준 인상 우려·AI주 약세에 현물 ETF 62억달러 유출"),
-  (ASOF, "dn", "12월 4만달러대", "AI 발전에 암호체계 붕괴 우려 확산, 4만달러대 추락")], dp=0, every=1, bar_label="월간 등락률", marks=MM)]
+  ("11월", "dn", "11월 △21%", "종전 기대에 전쟁 중에도 중동 수출 지속, 공급과잉")], dp=0, every=1, bar_label="월간 등락률", marks=MM)]
 import macro
 macsec = macro.charts(ASOF, 4.25)
 flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
@@ -140,7 +140,7 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <section class="card" id="sec-schedule"><header class="sh"><span class="sn">03</span><h2>주요 일정·이벤트<span class="hu">(현지 표기 외 한국시간)</span></h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">구분</th><th>일시</th><th>사건</th><th>내용</th><th>영향</th></tr></thead><tbody>{ev}</tbody></table></div></section>
 </main>
-<footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC 월말 종가) · 금융투자협회(국고채) · 서울외환시장(원/달러 15:30 종가) · 미 재무부(미국채) · 한국은행 · 연준 · 국가데이터처 · 미 노동통계국 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색</footer>
+<footer class="w">출처: Yahoo Finance(주가지수·WTI 월말 종가) · 금융투자협회(국고채) · 서울외환시장(원/달러 15:30 종가) · 미 재무부(미국채) · 한국은행 · 연준 · 국가데이터처 · 미 노동통계국 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색</footer>
 '''
 wk = open('index.html').read()
 scripts = re.findall(r"<script>\{const n=document\.querySelector\('\.(?:nv|stk)'\).*?</script>|<script>\{const r=document\.documentElement,b=document\.getElementById\('themeBtn'\).*?</script>|<script>\{const v=document\.getElementById\('vp'\).*?</script>", wk, flags=re.S)
