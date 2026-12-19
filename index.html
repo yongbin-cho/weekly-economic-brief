@@ -279,6 +279,9 @@ html{scroll-padding-top:calc(var(--navh,110px) + 16px)!important}
 main.news .lead{margin-bottom:-8px}
 @media(max-width:1060px){.stk h1.tabs{font-size:24px}.stk .ttl{padding-top:10px}}
 @media(max-width:599px){.stk h1.tabs{font-size:21px}.stk .nv .w{padding-block:8px 10px}.top .bar{height:52px}}
+/* land on the section heading, not on the empty space above it */
+.card{scroll-margin-top:-52px!important}
+@media(min-width:1061px){.card{scroll-margin-top:-72px!important}}
 </style></head><body>
 <header class="top"><div class="w bar"><span class="brand">주간 경제 동향</span><span class="mid">26년 12월 3주차</span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 </header>
