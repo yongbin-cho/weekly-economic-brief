@@ -60,30 +60,30 @@ for lab, dp, suf in (("KOSPI", 1, ''), ("S&P500", 1, ''), ("미국채 10Y", 2, '
 
 P = lambda k: list(zip(M, S[k][3]))
 CH = [
- chartlib.chart("코스피", "pt, 월말 종가", P("KOSPI"), [
-  ("3월", "dn", "3월 △19.1%", "2월 말 미국·이스라엘-이란 전쟁 발발, 3월부터 외국인 매도 전환"),
-  ("5월", "up", "5월 +28.4%, 5/26 첫 8,000 마감", "삼성전자·SK하이닉스 중심 AI 반도체 랠리, 미·이란 휴전 기대"),
-  ("6월", "", "6/19 사상 최고 9,385.59", "상반기 +101%로 세계 주요 증시 중 상승률 1위"),
-  ("7월", "dn", "7월 △22.2%, 역대 최대 월간 낙폭", "미·이란 무력충돌 재발, 중국 CXMT 상장·AI 반도체 정점 우려, 7/28~29 이틀 연속 서킷브레이커"),
-  ("11월", "dn", "11월 △8.9%", "미 중간선거 후 AI 규제 우려·AI주 투매, 외국인 매도 지속")], dp=0, every=2),
- chartlib.chart("S&P500", "pt, 월말 종가", P("S&P500"), [
-  ("10월", "", "10/6 사상 최고 7,818.93", "이후 11월까지 AI 투자 우려로 조정"),
-  ("11월", "dn", "11/20 고점 대비 10% 넘게 조정", "AI 투자 비용·수익성 우려, 중간선거 후 AI 규제 우려")], dp=0, every=2),
- chartlib.chart("미국채 10Y", "%, 월말", P("미국채 10Y"), [
-  ("9월", "up", "9/16 연준 3년 2개월 만에 인상(3.75~4.00%)", "이란 전쟁 유가 급등에 물가 불안, 9월 말 10년물 5.29%"),
-  (ASOF, "up", "12/9 추가 인상(4.00~4.25%)", "2027년 두 차례 추가 인상 시사")], dp=2, every=2),
- chartlib.chart("WTI", "$/bbl, 월말 종가", P("WTI"), [
-  ("3월", "up", "3월 +51%, 100달러 돌파", "미국·이스라엘-이란 전쟁으로 중동 원유 공급 차질"),
-  ("10월", "up", "10월 104달러, 한때 110달러 상회", "중동 분쟁 확산 우려"),
-  ("11월", "dn", "11월 약 △21%", "민주당 승리 후 이란 종전 기대, 중동 수출 지속·공급과잉 전망")], dp=0, every=2),
- chartlib.chart("국제 금", "$/oz, 선물 월말 종가", P("국제 금"), [
-  ("1월", "up", "1/29 사상 최고(현물 5,595달러), 이튿날 △9.8%", "연초 급등 뒤 하루 만에 급락하며 변동성 확대"),
-  ("11월", "dn", "9~11월 3개월 연속 하락", "연준 인상·달러 강세로 이자 없는 금의 매력 저하")], dp=0, every=2),
- chartlib.chart("BTC", "$, 월말 종가", P("BTC"), [
-  ("10월", "dn", "10월 바이낸스 63억달러 해킹", "역대 최대 가상자산 탈취로 투자심리 위축"),
-  ("11월", "dn", "11월 △23%, 6만달러 붕괴", "현물 ETF 월간 사상 최대 유출, 금리 인상 우려"),
-  (ASOF, "dn", "12월 4만달러대", "연준 추가 인상 우려 속 롱 포지션 연쇄 청산")], dp=0, every=2)]
-flowsec = chartlib.section("sec-flow", "01", "지표 추이 분석", "", CH, pre=table + '<p class="sum"><b>연간 요약</b>코스피는 상반기 반도체 랠리로 두 배 넘게 올랐다가 7월 폭락과 11월 조정을 거쳐 연초 대비 +22.2%. 유가는 이란 전쟁으로 출렁였고, 연준은 9월·12월 두 차례 인상.</p>')
+ chartlib.chart("코스피", "pt", P("KOSPI"), [
+  ("3월", "dn", "3월 △19.1%", "이란 전쟁 발발"),
+  ("5월", "up", "5/26 첫 8,000", "AI 반도체 랠리"),
+  ("6월", "", "6/19 최고 9,385", "상반기 +101%"),
+  ("7월", "dn", "7월 △22.2%", "CXMT 상장·AI 정점 우려"),
+  ("11월", "dn", "11월 △8.9%", "AI 규제 우려·외국인 매도")], dp=0, every=1, bar_label="월간 등락률"),
+ chartlib.chart("S&P500", "pt", P("S&P500"), [
+  ("10월", "", "10/6 최고 7,819", "사상 최고치"),
+  ("11월", "dn", "11월 고점 대비 △10%", "AI 투자 수익성 우려")], dp=0, every=1, bar_label="월간 등락률"),
+ chartlib.chart("미국채 10Y", "%", P("미국채 10Y"), [
+  ("9월", "up", "9/16 연준 인상", "3년 2개월 만, 10년물 5.29%"),
+  (ASOF, "up", "12/9 추가 인상", "4.00~4.25%")], dp=2, every=1, bar_label="월간 변동률"),
+ chartlib.chart("WTI", "$/bbl", P("WTI"), [
+  ("3월", "up", "3월 +51%", "이란 전쟁 공급 차질"),
+  ("10월", "up", "10월 104달러", "중동 분쟁 확산 우려"),
+  ("11월", "dn", "11월 △21%", "종전 기대·공급과잉")], dp=0, every=1, bar_label="월간 등락률"),
+ chartlib.chart("국제 금", "$/oz", P("국제 금"), [
+  ("1월", "up", "1/29 최고 5,595달러", "이튿날 △9.8%"),
+  ("11월", "dn", "9~11월 연속 하락", "연준 인상·달러 강세")], dp=0, every=1, bar_label="월간 등락률"),
+ chartlib.chart("BTC", "$", P("BTC"), [
+  ("10월", "dn", "10월 바이낸스 해킹", "63억달러 탈취"),
+  ("11월", "dn", "11월 △23%", "ETF 유출·금리 우려"),
+  (ASOF, "dn", "12월 4만달러대", "롱 포지션 연쇄 청산")], dp=0, every=1, bar_label="월간 등락률")]
+flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH, pre=table + '<p class="sum"><b>연간 요약</b>코스피는 상반기 반도체 랠리로 두 배 넘게 올랐다가 7월 폭락과 11월 조정을 거쳐 연초 대비 +22.2%. 유가는 이란 전쟁으로 출렁였고, 연준은 9월·12월 두 차례 인상.</p>')
 
 EVENTS = [("국제", "1/29", "금값 사상 최고", "현물 5,595달러, 이튿날 △9.8%", "연초 금 변동성 확대"),
           ("국제", "2월 말", "미국·이스라엘-이란 전쟁", "중동 원유 공급 차질", "3월 WTI +51%, 코스피 △19%"),
@@ -115,7 +115,7 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <style>{css}</style></head><body>
 <header class="top"><div class="w bar"><span class="brand">{chartlib.per("연간")}</span><span class="mid"><select id="wkSel" aria-label="연도 선택"><option value="{YEAR_ID}" selected>{YEAR_LABEL}</option></select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">연간 경제 동향</span></h1><p class="ml">월말 종가 기준 · 변동은 전년말 종가 대비 · {ASOF}까지 반영</p></div></header>
-<nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">추이 분석</a><a href="#sec-macro">거시</a><a href="#sec-schedule">주요 사건</a></div></nav>
+<nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">주요 지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">주요 사건</a></div></nav>
 <main class="w">
 <section id="kpi" class="kg">{kpi}</section>
 <p class="basis">{ASOF} 종가 기준(미국은 현지 날짜) · 전년말은 국내 2025/12/30, 미국 2025/12/31 · 국고채·원/달러·코스닥은 월말 자료를 모으는 중이라 이번 판에서 제외</p>
