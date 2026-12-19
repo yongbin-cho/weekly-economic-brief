@@ -32,7 +32,7 @@ main{padding-block:24px 48px}
 .kb{display:flex;align-items:center;gap:6px;font-size:12.5px}
 .kb b{font-weight:700;white-space:nowrap}.kb i{font-style:normal;font-size:11px;color:var(--tm);white-space:nowrap;margin-right:auto}
 .kb svg{width:52px;height:20px;overflow:visible}.kb polyline{fill:none;stroke:var(--tm);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-.k.kup b{color:var(--up)}.k.kup polyline{stroke:var(--up)}.k.dn b{color:var(--dn)}.k.dn polyline{stroke:var(--dn)}
+.k.kup b{color:var(--up)}.k.kup polyline{stroke:var(--up)}.k.kdn b{color:var(--dn)}.k.kdn polyline{stroke:var(--dn)}
 .basis{font-size:12px;color:var(--tm);margin:0 0 8px}
 
 /* sections */
