@@ -36,8 +36,8 @@ def chart(title, unit, pts, events, dp=1, every=1):
     return f'<div class="fc"><h3>{E(title)}<span class="hu">({E(unit)})</span></h3>{s}<ol class="evl">{lis}</ol></div>'
 
 def section(id_, num, title, note, charts):
-    return (f'<section class="card" id="{id_}"><header class="sh"><span class="sn">{num}</span><h2>{title}</h2></header>'
-            f'<p class="note fl">{E(note)}</p><div class="flowg">{"".join(charts)}</div></section>')
+    return (f'<section class="card" id="{id_}"><header class="sh"><span class="sn">{num}</span><h2>{title}</h2></header>' +
+            (f'<p class="note fl">{E(note)}</p>' if note else '') + f'<div class="flowg">{"".join(charts)}</div></section>')
 
 CSS = '''
 .flowg{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;margin-top:14px}

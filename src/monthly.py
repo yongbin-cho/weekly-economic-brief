@@ -141,7 +141,7 @@ CH = [
  chartlib.chart("BTC", "$, 일별 종가", BD_, [
   ("11/20","dn","11/20 6만달러 붕괴","현물 ETF 하루 5.8억달러 유출(11/19), 앤트로픽 상장으로 자금 이동"),
   ("11/30","dn","11월 △22.9%","현물 ETF 월간 사상 최대 유출, 바이낸스 해킹·금리 인상 우려")], dp=0, every=7)]
-flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "큰 폭으로 움직인 날에 번호를 달고, 그날 무슨 일이 있었는지 보도 기준으로 정리", CH)
+flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
 
 css = open('style2.css').read()
 ver = open('gh/version.txt').read().strip() if os.path.exists('gh/version.txt') else '0'
