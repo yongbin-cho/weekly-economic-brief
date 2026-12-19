@@ -94,7 +94,15 @@ CH = [
   ("3월", "up", "3월 +51%", "이란 전쟁 발발로 호르무즈 해협 원유 공급 차질"),
   ("6월", "dn", "6월 △20.4%", "미·이란 종전 합의, 호르무즈 통항 재개로 공급 정상화"),
   ("10월", "up", "10월 104달러", "중동 분쟁 확산 우려에 공급 불안 재부각"),
-  ("11월", "dn", "11월 △21%", "종전 기대에 전쟁 중에도 중동 수출 지속, 공급과잉")], dp=0, every=1, bar_label="월간 등락률", marks=MM)]
+  ("11월", "dn", "11월 △21%", "종전 기대에 전쟁 중에도 중동 수출 지속, 공급과잉")], dp=0, every=1, bar_label="월간 등락률", marks=MM),
+ chartlib.chart("국제 금", "$/oz", P("국제 금"), [
+  ("1월", "dn", "1/29 최고 후 1/30 △9%", "매파 워시 연준 의장 지명에 달러 반등, 차익실현 매물"),
+  ("6월", "dn", "6월 △12.1%", "중동 긴장 완화 속 연준 인상 기대·달러 강세"),
+  ("11월", "dn", "9~11월 연속 하락", "연준 인상과 추가 인상 기대에 달러 강세")], dp=0, every=1, bar_label="월간 등락률", marks=MM),
+ chartlib.chart("BTC", "$", P("BTC"), [
+  ("10월", "dn", "10월 △7.3%", "바이낸스 63억달러 해킹에 가상자산 투자심리 급랭"),
+  ("11월", "dn", "11월 △23%", "연준 인상 우려·AI주 약세에 현물 ETF 62억달러 유출"),
+  (ASOF, "dn", "12월 4만달러대", "AI 발전에 암호체계 붕괴 우려 확산, 4만달러대 추락")], dp=0, every=1, bar_label="월간 등락률", marks=MM)]
 import macro
 macsec = macro.charts(ASOF, 4.25)
 flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
@@ -140,7 +148,7 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <section class="card" id="sec-schedule"><header class="sh"><span class="sn">03</span><h2>주요 일정·이벤트<span class="hu">(현지 표기 외 한국시간)</span></h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">구분</th><th>일시</th><th>사건</th><th>내용</th><th>영향</th></tr></thead><tbody>{ev}</tbody></table></div></section>
 </main>
-<footer class="w">출처: Yahoo Finance(주가지수·WTI 월말 종가) · 금융투자협회(국고채) · 서울외환시장(원/달러 15:30 종가) · 미 재무부(미국채) · 한국은행 · 연준 · 국가데이터처 · 미 노동통계국 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색</footer>
+<footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC 월말 종가) · 금융투자협회(국고채) · 서울외환시장(원/달러 15:30 종가) · 미 재무부(미국채) · 한국은행 · 연준 · 국가데이터처 · 미 노동통계국 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색</footer>
 '''
 wk = open('index.html').read()
 scripts = re.findall(r"<script>\{const n=document\.querySelector\('\.(?:nv|stk)'\).*?</script>|<script>\{const r=document\.documentElement,b=document\.getElementById\('themeBtn'\).*?</script>|<script>\{const v=document\.getElementById\('vp'\).*?</script>", wk, flags=re.S)
