@@ -34,7 +34,8 @@ def table(rows,chg_label):
     return h
 
 def sec(id_,num,title,unit,body):
-    return f'<section class="card" id="{id_}"><header class="sh"><span class="sn">{num}</span><h2>{title}</h2><span class="su">{unit}</span></header>{body}</section>'
+    u=unit.replace('단위: ','').replace('단위:','').strip()
+    return f'<section class="card" id="{id_}"><header class="sh"><span class="sn">{num}</span><h2>{title}<span class="hu">({u})</span></h2></header>{body}</section>'
 
 def summary(t): return f'<p class="sum"><b>주간 요약</b>{t}</p>'
 
@@ -122,7 +123,7 @@ for lab,dt,r,kind,dp,suf in KPI:
     kpi+=f'<div class="k{" dn" if ch<0 else (" kup" if ch>0 else "")}"><div class="kt">{lab}<span>{dt}</span></div><div class="kv">{f(lv,dp)}{suf}</div><div class="kb"><b>{txt}</b><i>전주말 대비</i>{spark(vals,ch<0)}</div></div>'
 
 css=open('style2.css').read()
-out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{if(localStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
+out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{if(sessionStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
 <title>주간 경제 동향 · {WEEK_LABEL}</title>
 <meta name="claude:search" content="2026년 12월 3주차 주간 경제 동향 브리핑. 주식·수급·채권·환율·원자재·가상자산·거시·서울 부동산·주요 일정·금융업 동향을 일자별 종가 표와 주간변동, 지표별 변동 사유로 정리. 흰 바탕 카드와 첫 열 고정 표로 구성된 주간 마켓 모니터 형식.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,18 +136,18 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 <section id="kpi" class="kg">{kpi}</section>
 <p class="basis">국내 지표는 12/18(금) 종가, 미국 지표는 12/18(현지) 종가까지 반영 · 스테이블코인 12/18 시가총액은 집계 전으로 "—" 표시</p>
 {sec("sec-equities","01","주식시장","단위: pt, %",table(eq_rows,"전주말<br>대비")+summary("국내외 증시는 주초 AI 투자 불확실성과 연준 추가 긴축 우려로 하락했으나, 12/16~17 미국 반도체주 급반등과 국내 기관 매수에 힘입어 모두 주간 상승으로 마감."))}
-{sec("sec-flows","02","국내 증시 수급","단위: 억원(순매수)",table(fl_rows,"12/14~18<br>누적").replace("전주말<span></span>","전주말<span>12/7~11 누적</span>",1)+summary("코스피에서 외국인은 주간 5조3,780억원을 순매도했고 기관은 2조1,893억원을 순매수해 지수를 방어. 코스닥은 기관 순매수(+3,438억원)가 상승을 이끌었음."))}
+{sec("sec-flows","02","국내 증시 수급","단위: 억원",table(fl_rows,"12/14~18<br>누적").replace("전주말<span></span>","전주말<span>12/7~11 누적</span>",1)+summary("코스피에서 외국인은 주간 5조3,780억원을 순매도했고 기관은 2조1,893억원을 순매수해 지수를 방어. 코스닥은 기관 순매수(+3,438억원)가 상승을 이끌었음."))}
 {sec("sec-bonds","03","채권시장","단위: %, bp",table(bd_rows,"전주말<br>대비")+summary("국고채는 12/15~16 위험회피로 하락했다가 12/17~18 미 금리·유가 상승에 반등. 단기물(3Y △1.2bp)보다 장기물(10Y +3.5bp, 30Y +8.5bp) 상승폭이 커짐."))}
 {sec("sec-fx","04","환율·원자재","단위: 원, $/bbl, $/oz",table(fx_rows,"전주말<br>대비")+summary("원/달러는 외국인 주식 매도에 12/16 1,350원까지 올랐다가 1,338.1원으로 마감(+10.4원). WTI는 +5.6% 반등, 금은 △0.2% 약세."))}
 {sec("sec-crypto","05","가상자산","단위: $, 억달러",table(cr_rows,"전주말<br>대비")+summary("BTC는 긴축 우려 속 △4.6% 하락. 스테이블코인 시가총액은 USDT 1,715억달러(△2.9억달러), USDC 692억달러(△2.5억달러)로 소폭 감소."))}
-<section class="card" id="sec-macro"><header class="sh"><span class="sn">06</span><h2>거시경제</h2><span class="su">출처: 한국은행, FRED</span></header>
+<section class="card" id="sec-macro"><header class="sh"><span class="sn">06</span><h2>거시경제<span class="hu">(%, bp)</span></h2><span class="su">출처: 한국은행, FRED</span></header>
 <div class="mg">
 <div class="m"><span class="ml2">한국 기준금리</span><b>3.25%</b><span class="mc up">+25bp</span><small>11월 인상</small></div>
 <div class="m"><span class="ml2">미국 기준금리</span><b>4.25%</b><span class="mc up">+25bp</span><small>12/10 인상 · 목표범위 상단</small></div>
 <div class="m"><span class="ml2">한국 CPI 전년비</span><b>2.7%</b><small>11월</small></div>
 <div class="m"><span class="ml2">미국 CPI 전년비</span><b>3.7%</b><small>11월</small></div>
 </div></section>
-<section class="card" id="sec-realestate"><header class="sh"><span class="sn">07</span><h2>서울 아파트 시장</h2><span class="su">12/7 조사 기준</span></header>
+<section class="card" id="sec-realestate"><header class="sh"><span class="sn">07</span><h2>서울 아파트 시장<span class="hu">(%, p)</span></h2><span class="su">12/7 조사 기준</span></header>
 <div class="tw"><table class="s re"><thead><tr><th class="c0">지표</th><th>한국부동산원</th><th>KB부동산</th><th class="rh">변동 사유</th></tr></thead><tbody>
 <tr><th scope="row">매매가격 <em>전주비</em></th><td class="dn">△0.05%</td><td class="up">+0.04%</td><td class="rs">강남권 하락이 한강벨트로 확산, 매수 관망(KB는 강남3구 약세로 오름폭 축소)</td></tr>
 <tr><th scope="row">전세가격 <em>전주비</em></th><td class="up">+0.10%</td><td class="up">+0.13%</td><td class="rs">입주 감소·재건축 이주로 수급 불균형, 외곽 중심 상승</td></tr>
@@ -159,7 +160,7 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 </main>
 <footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC) · CoinGecko(스테이블코인 시가총액) · 한국은행 ECOS(국고채·원/달러 15:30 종가·기준금리·CPI) · FRED(미국채·연방기금금리·CPI) · 다음 금융(투자자별 매매) · 한국부동산원·KB부동산 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색으로 표시</footer>
 <script>{{const n=document.querySelector('.nv');const f=()=>document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');f();addEventListener('resize',f);}}</script>
-<script>{{const r=document.documentElement,b=document.getElementById('themeBtn');if(r.dataset.theme==='dark')b.textContent='LIGHT';b.addEventListener('click',()=>{{const d=r.dataset.theme!=='dark';r.dataset.theme=d?'dark':'light';b.textContent=d?'LIGHT':'DARK';try{{localStorage.setItem('wbTheme',r.dataset.theme)}}catch(e){{}}}});}}</script>
+<script>{{const r=document.documentElement,b=document.getElementById('themeBtn');if(r.dataset.theme==='dark')b.textContent='LIGHT';b.addEventListener('click',()=>{{const d=r.dataset.theme!=='dark';r.dataset.theme=d?'dark':'light';b.textContent=d?'LIGHT':'DARK';try{{sessionStorage.setItem('wbTheme',r.dataset.theme)}}catch(e){{}}}});}}</script>
 <script>{{const v=document.getElementById('vp'),b=document.getElementById('viewBtn'),r=document.documentElement;
 const small=()=>screen.width<=1060||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=1060);
 const mq=[];for(const sh of document.styleSheets){{let rs;try{{rs=sh.cssRules}}catch(e){{continue}}for(const ru of rs){{if(ru.media&&/max-width/.test(ru.media.mediaText))mq.push([ru,ru.media.mediaText])}}}}

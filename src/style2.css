@@ -309,3 +309,13 @@ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-
 #wkSel option{color:#111;background:#fff}
 @media(max-width:1060px){html:not(.pcview) .top .bar{grid-template-columns:auto 1fr}html:not(.pcview) .top .brand{display:none}html:not(.pcview) .top .mid{display:block;text-align:left}}
 .top .brand{visibility:hidden}
+/* 터치 기기: 바로가기 버튼 음영이 눌린 뒤 남지 않게 (앱 내 웹과 동일) */
+@media (hover:none),(pointer:coarse){
+.nv a:hover{background:none;color:var(--tx)}
+h1.tabs a.tb:hover{color:inherit}
+a.nt:hover{text-decoration:none}
+.sb:hover{opacity:1}
+.nv a:active{background:var(--tx);color:var(--bg)}
+}
+/* 소제목 옆 단위 */
+.sh h2 .hu{font-size:.62em;font-weight:400;color:var(--tm);margin-left:6px;letter-spacing:0;white-space:nowrap}
