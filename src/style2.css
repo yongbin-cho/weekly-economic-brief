@@ -319,3 +319,28 @@ a.nt:hover{text-decoration:none}
 }
 /* 소제목 옆 단위 */
 .sh h2 .hu{font-size:.62em;font-weight:400;color:var(--tm);margin-left:6px;letter-spacing:0;white-space:nowrap}
+
+/* 기간 전환(주간·월간·연간)과 지표 흐름 그래프 */
+.flowg{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;margin-top:14px}
+@media(max-width:1060px){html:not(.pcview) .flowg{grid-template-columns:1fr;gap:30px}}
+.fc h3{font-size:16px;font-weight:700;margin:0 0 6px}.fc h3 .hu{font-size:.7em;font-weight:400;color:var(--tm);margin-left:5px}
+.fc svg{width:100%;height:auto;display:block;overflow:visible}
+.fc .ax{fill:var(--tm);font-size:13px}.fc .gl{stroke:var(--bd2);stroke-width:1}
+.fc .ln{fill:none;stroke:var(--tx);stroke-width:1.8;stroke-linejoin:round}
+.fc .mk line{stroke:var(--tm);stroke-width:1}.fc .mk circle{fill:var(--tx)}.fc .mk .b{fill:var(--tx)}
+.fc .mk.up circle,.fc .mk.up .b{fill:var(--up)}.fc .mk.dn circle,.fc .mk.dn .b{fill:var(--dn)}
+.fc .mk text{fill:#fff;font-size:13px;font-weight:700}
+.evl{list-style:none;padding:0;margin:12px 0 0}
+.evl li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--bd2)}
+.evl .no{width:20px;height:20px;border-radius:50%;background:var(--tx);color:var(--bg);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.evl .no.up{background:var(--up);color:#fff}.evl .no.dn{background:var(--dn);color:#fff}
+.evl b{font-size:14px;font-weight:700}.evl p{margin:2px 0 0;font-size:13.5px;color:var(--tm);line-height:1.55}
+.note.fl{margin-top:-2px}
+.per{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden;vertical-align:middle}
+.per a,.per span{padding:5px 11px;font-size:13px;line-height:1.3;color:var(--tm);text-decoration:none;letter-spacing:.3px}
+.per a+a,.per a+span,.per span+a{border-left:1px solid var(--bd)}
+.per .on{background:var(--tx);color:var(--bg);font-weight:700}
+.top .brand{visibility:visible!important}
+@media(max-width:1060px){html:not(.pcview) .top .bar{grid-template-columns:auto auto 1fr}html:not(.pcview) .top .brand{display:block}html:not(.pcview) .top .mid{text-align:left}}
+@media(max-width:400px){html:not(.pcview) .top .bar{grid-template-columns:auto auto;height:auto;padding:8px 0;row-gap:8px}html:not(.pcview) .top .mid{grid-column:1/-1;grid-row:2}}
+@media(max-width:430px){.per a,.per span{padding:5px 8px;font-size:12px}#wkSel{padding:5px 22px 5px 8px;font-size:12px;background-position:right 6px center}.top .bar{gap:8px}.acts{gap:10px}.acts #viewBtn+#themeBtn{padding-left:10px}}
