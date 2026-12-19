@@ -327,24 +327,25 @@ a.nt:hover{text-decoration:none}
 .sh h2 .hu{font-size:.62em;font-weight:400;color:var(--tm);margin-left:6px;letter-spacing:0;white-space:nowrap}
 
 /* 기간 전환(주간·월간·연간)과 지표 흐름 그래프 */
-.flowg{display:grid;grid-template-columns:1fr;gap:44px;margin-top:18px}
-.fc h3{font-size:17px;font-weight:700;margin:0}.fc h3 .hu{font-size:.68em;font-weight:400;color:var(--tm);margin-left:5px}
-.fc .lg{font-size:12px;color:var(--tm);margin:4px 0 2px;display:flex;align-items:center;gap:6px}
-.fc .lgl{display:inline-block;width:18px;height:2px;background:var(--tx)}.fc .lgb{display:inline-block;width:8px;height:10px;background:var(--up);opacity:.35;margin-left:10px}
+.flowg{display:grid;grid-template-columns:1fr;gap:0;margin-top:6px}
+.fc{padding:26px 0 30px;border-top:1px solid var(--bd2)}.fc:first-child{border-top:0}
+.fc .fh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.fc h3{font-size:15px;font-weight:700;margin:0;letter-spacing:.2px}.fc h3 .hu{font-size:11px;font-weight:400;color:var(--tm);margin-left:8px;letter-spacing:.4px}
+.fc .lg{font-size:11px;color:var(--tm);display:flex;align-items:center;gap:6px;letter-spacing:.3px}
+.fc .lgl{display:inline-block;width:16px;height:1.4px;background:var(--tx)}.fc .lgb{display:inline-block;width:4px;height:9px;background:var(--tm);opacity:.35;margin-left:10px}
 .fc svg{width:100%;height:auto;display:block;overflow:visible}
-.fc .ax{fill:var(--tm);font-size:13px}.fc .gl{stroke:var(--bd2);stroke-width:1}.fc .z{stroke:var(--bd);stroke-width:1}
-.fc .ln{fill:none;stroke:var(--tx);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.fc .br.up{fill:var(--up);opacity:.28}.fc .br.dn{fill:var(--dn);opacity:.28}
-.fc .ld{stroke:var(--tm);stroke-width:1;stroke-dasharray:3 3}
-.fc .rg{fill:var(--bg);stroke:var(--tx);stroke-width:2}
-.fc .co.up .rg{stroke:var(--up)}.fc .co.dn .rg{stroke:var(--dn)}
-.fc .t1{font-size:15px;font-weight:700;fill:var(--tx)}.fc .co.up .t1{fill:var(--up)}.fc .co.dn .t1{fill:var(--dn)}
-.fc .t2{font-size:14px;fill:var(--tm)}
-.fc .mk .b{fill:var(--tx)}.fc .mk.up .b,.fc .mk.up .rg{fill:var(--up);stroke:var(--up)}.fc .mk.dn .b,.fc .mk.dn .rg{fill:var(--dn);stroke:var(--dn)}
-.fc .mk text{fill:#fff;font-size:12px;font-weight:700}
-.fc .vm circle{fill:var(--tx)}.fc .vm text{font-size:12.5px;fill:var(--tx);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fc .ax{fill:var(--tm);font-size:11px;letter-spacing:.3px}.fc .tk{stroke:var(--tm);stroke-width:1}.fc .z{stroke:var(--tm);stroke-width:.8;opacity:.35}
+.fc .ln{fill:none;stroke:var(--tx);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.fc .br.up{fill:var(--up);opacity:.22}.fc .br.dn{fill:var(--dn);opacity:.22}
+.fc .ld{stroke:var(--bd);stroke-width:.8}
+.fc .rg{fill:var(--bg);stroke:var(--tx);stroke-width:1.3}.fc .rg.up{stroke:var(--up)}.fc .rg.dn{stroke:var(--dn)}
+.fc .t1{font-size:13px;font-weight:600;fill:var(--tx);letter-spacing:.2px}.fc .t1.up{fill:var(--up)}.fc .t1.dn{fill:var(--dn)}
+.fc .t2{font-size:12px;fill:var(--tm)}
+.fc .vd{fill:var(--tx)}.fc .vm{font-size:11.5px;fill:var(--tx);font-weight:500;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fc .bb{fill:var(--tx)}.fc .bb.up{fill:var(--up)}.fc .bb.dn{fill:var(--dn)}.fc .rg.up,.fc .rg.dn{fill:var(--bg)}
+.fc .bn{fill:#fff;font-size:10.5px;font-weight:700}
 .fc .mo{display:none}
-@media(max-width:767px){html:not(.pcview) .fc .pc{display:none}html:not(.pcview) .fc .mo{display:block}}
+@media(max-width:767px){html:not(.pcview) .fc .pc{display:none}html:not(.pcview) .fc .mo{display:block}html:not(.pcview) .fc .fh{flex-direction:column;align-items:flex-start;gap:4px}}
 .evl{list-style:none;padding:0;margin:10px 0 0}
 .evl li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--bd2)}
 .evl .no{width:20px;height:20px;border-radius:50%;background:var(--tx);color:var(--bg);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
@@ -362,7 +363,7 @@ a.nt:hover{text-decoration:none}
 </style></head><body>
 <header class="top"><div class="w bar"><span class="brand"><nav aria-label="기간" class="per"><span aria-current="page" class="on">주간</span><a href="monthly.html">월간</a><a href="annual.html">연간</a></nav></span><span class="mid"><select aria-label="주차 선택" id="wkSel"><option selected="" value="2026-12-3">26년 12월 3주차</option></select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 </header>
-<div class="stk"><div class="w ttl"><h1 class="tabs"><span aria-current="page" class="tb on">주간 경제 동향</span><span aria-hidden="true" class="tsep">|</span><a class="tb" href="news.html?v=12192119">뉴스</a></h1></div><nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-equities">주식</a><a href="#sec-flows">수급</a><a href="#sec-bonds">채권</a><a href="#sec-fx">환율·원자재</a><a href="#sec-crypto">가상자산</a><a href="#sec-macro">거시</a><a href="#sec-realestate">부동산</a><a href="#sec-schedule">일정</a><a href="#sec-finance">업권별 동향</a></div></nav></div>
+<div class="stk"><div class="w ttl"><h1 class="tabs"><span aria-current="page" class="tb on">주간 경제 동향</span><span aria-hidden="true" class="tsep">|</span><a class="tb" href="news.html?v=12192122">뉴스</a></h1></div><nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-equities">주식</a><a href="#sec-flows">수급</a><a href="#sec-bonds">채권</a><a href="#sec-fx">환율·원자재</a><a href="#sec-crypto">가상자산</a><a href="#sec-macro">거시</a><a href="#sec-realestate">부동산</a><a href="#sec-schedule">일정</a><a href="#sec-finance">업권별 동향</a></div></nav></div>
 <main class="w"><p class="lead">종가 기준 · 변동은 전주말(12/11) 종가 대비</p>
 <section class="kg" id="kpi"><div class="k kup"><div class="kt">KOSPI<span>12/18</span></div><div class="kv">5,150.5</div><div class="kb"><b>+1.7%</b><i>전주말 대비</i><svg aria-hidden="true" viewbox="0 0 60 24"><polyline points="2.0,2.0 11.3,16.9 20.7,10.5 30.0,22.0 39.3,19.2 48.7,8.4 58.0,8.7"></polyline></svg></div></div><div class="k kup"><div class="kt">S&amp;P500<span>12/18</span></div><div class="kv">7,301.3</div><div class="kb"><b>+3.3%</b><i>전주말 대비</i><svg aria-hidden="true" viewbox="0 0 60 24"><polyline points="2.0,2.0 11.3,14.3 20.7,18.0 30.0,22.0 39.3,18.4 48.7,8.6 58.0,3.9"></polyline></svg></div></div><div class="k kup"><div class="kt">국고채 10Y<span>12/18</span></div><div class="kv">3.677%</div><div class="kb"><b>+3.5bp</b><i>전주말 대비</i><svg aria-hidden="true" viewbox="0 0 60 24"><polyline points="2.0,2.0 11.3,16.9 20.7,18.3 30.0,20.9 39.3,22.0 48.7,16.6 58.0,14.2"></polyline></svg></div></div><div class="k kup"><div class="kt">미국채 10Y<span>12/18</span></div><div class="kv">4.98%</div><div class="kb"><b>+10.0bp</b><i>전주말 대비</i><svg aria-hidden="true" viewbox="0 0 60 24"><polyline points="2.0,10.0 11.3,16.7 20.7,19.3 30.0,22.0 39.3,14.0 48.7,2.0 58.0,3.3"></polyline></svg></div></div><div class="k kup"><div class="kt">원/달러<span>12/18</span></div><div class="kv">1,338.1</div><div class="kb"><b>+10.4원</b><i>전주말 대비</i><svg aria-hidden="true" viewbox="0 0 60 24"><polyline points="2.0,20.2 11.3,18.1 20.7,22.0 30.0,6.0 39.3,2.0 48.7,5.8 58.0,10.6"></polyline></svg></div></div><div class="k kup"><div class="kt">WTI<span>12/18</span></div><div class="kv">81.3</div><div class="kb"><b>+5.2%</b><i>전주말 대비</i><svg aria-hidden="true" viewbox="0 0 60 24"><polyline points="2.0,2.0 11.3,18.5 20.7,17.4 30.0,22.0 39.3,14.8 48.7,4.8 58.0,5.6"></polyline></svg></div></div></section>
 <p class="basis">국내 지표는 12/18(금) 종가, 미국 지표는 12/18(현지) 종가까지 반영 · 스테이블코인 12/18 시가총액은 집계 전으로 "—" 표시</p>
