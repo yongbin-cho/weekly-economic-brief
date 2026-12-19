@@ -6,6 +6,7 @@ E = html.escape
 
 YEAR_ID = '2026'
 YEAR_LABEL = '26년'
+YEARS = [('2026', '26년')]   # 연도 선택 목록 (최신이 위)
 ASOF = '12/18'
 COLS = [("전년말", "25년", "p"), ("3월말", "", ""), ("6월말", "", ""), ("9월말", "", ""), ("10월말", "", ""), ("11월말", "", ""), (ASOF, "현재", "")]
 
@@ -116,12 +117,13 @@ css = open('style2.css').read()
 ver = open('gh/version.txt').read().strip() if os.path.exists('gh/version.txt') else '0'
 vc = ("<script>{const V='" + ver + "';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();"
       "if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}</script>")
+yopts = ''.join(f'<option value="{y}"{" selected" if y == YEAR_ID else ""}>{E(l)}</option>' for y, l in YEARS)
 out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script>try{{if(sessionStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
 <title>연간 경제 동향 · {YEAR_LABEL}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap">
 <style>{css}</style></head><body>
-<header class="top"><div class="w bar"><span class="brand">{chartlib.per("연간")}</span><span class="mid"><select id="wkSel" aria-label="연도 선택"><option value="{YEAR_ID}" selected>{YEAR_LABEL}</option></select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
+<header class="top"><div class="w bar"><span class="brand">{chartlib.per("연간")}</span><span class="mid"><select id="wkSel" aria-label="연도 선택">{yopts}</select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">연간 경제 동향</span></h1><p class="ml">월말 종가 기준 · 변동은 전년말 종가 대비 · {ASOF}까지 반영</p></div></header>
 <nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">주요 지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">일정</a></div></nav>
 <main class="w">
@@ -137,7 +139,9 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 '''
 wk = open('index.html').read()
 scripts = re.findall(r"<script>\{const n=document\.querySelector\('\.(?:nv|stk)'\).*?</script>|<script>\{const r=document\.documentElement,b=document\.getElementById\('themeBtn'\).*?</script>|<script>\{const v=document\.getElementById\('vp'\).*?</script>", wk, flags=re.S)
-out += ''.join(scripts) + '</body></html>'
+ysel = ("<script>{const s=document.getElementById('wkSel');s.addEventListener('change',()=>{const y=s.value;"
+        "location.href=y==='" + YEARS[0][0] + "'?'annual.html':'years/'+y+'/index.html'})}</script>")
+out += ''.join(scripts) + ysel + '</body></html>'
 from news_add import restack
 out = restack(out)
 from bs4 import BeautifulSoup

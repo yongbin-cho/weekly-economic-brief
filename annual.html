@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><script>{const V='12200139';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}</script><meta charset="utf-8"/><script>try{if(sessionStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><meta content="width=device-width,initial-scale=1" id="vp" name="viewport"/>
+<html lang="ko"><head><script>{const V='12200142';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}</script><meta charset="utf-8"/><script>try{if(sessionStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><meta content="width=device-width,initial-scale=1" id="vp" name="viewport"/>
 <title>연간 경제 동향 · 26년</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&amp;display=swap" rel="stylesheet"/>
@@ -392,4 +392,4 @@ const fit=()=>{const pc=r.classList.contains('pcview');document.body.style.zoom=
 addEventListener('resize',fit);
 const set=pc=>{v.setAttribute('content',pc?'width=1280':'width=device-width,initial-scale=1');for(const [ru,t] of mq)ru.media.mediaText=pc?'not all':t;b.textContent=pc?'MOBILE':'PC';r.classList.toggle('pcview',pc);try{sessionStorage.setItem('pcview',pc?'1':'0')}catch(e){}setTimeout(fit,50)};
 if(small()){r.classList.add('smalldev');let pc=false;try{pc=sessionStorage.getItem('pcview')==='1'}catch(e){}if(pc)set(true);
-b.addEventListener('click',()=>{set(!r.classList.contains('pcview'));scrollTo(0,0)})}}</script></body></html>
+b.addEventListener('click',()=>{set(!r.classList.contains('pcview'));scrollTo(0,0)})}}</script><script>{const s=document.getElementById('wkSel');s.addEventListener('change',()=>{const y=s.value;location.href=y==='2026'?'annual.html':'years/'+y+'/index.html'})}</script></body></html>

@@ -15,4 +15,8 @@ cp gh/index.html gh/news.html gh/go.html gh/version.txt monthly.html annual.html
 W=$(python3 -c "import re;print(re.search(r\"WEEK_ID='([^']+)'\",open('gen2.py').read()).group(1))")
 mkdir -p $R/artifact && cp index.html news.html weeks.json monthly.html annual.html $R/artifact/ && cp weeks.json $R/
 python3 archive.py gh $R/weeks/$W && python3 archive.py . $R/artifact/weeks/$W
+M=$(python3 -c "import re;print(re.search(r\"MONTHS = \\[\\('([^']+)'\",open('monthly.py').read()).group(1))")
+Y=$(python3 -c "import re;print(re.search(r\"YEAR_ID = '([^']+)'\",open('annual.py').read()).group(1))")
+python3 archive_page.py monthly.html $R/months/$M && python3 archive_page.py monthly.html $R/artifact/months/$M
+python3 archive_page.py annual.html $R/years/$Y && python3 archive_page.py annual.html $R/artifact/years/$Y
 cd $R && git add -A && git -c user.name=nasyb86 -c user.email=nasyb86@users.noreply.github.com commit -qm "${1:-update}" && git -c push.negotiate=true push 2>&1 | tail -1
