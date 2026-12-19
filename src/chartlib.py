@@ -120,7 +120,7 @@ CSS = '''
 .fc .mo{display:none}
 @media(max-width:767px){html:not(.pcview) .fc .pc{display:none}html:not(.pcview) .fc .mo{display:block}html:not(.pcview) .fc .fh{flex-direction:column;align-items:flex-start;gap:4px}}
 .evl{list-style:none;padding:0;margin:10px 0 0}
-.evl li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:7px 0}
+.evl li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--bd)}
 .evl .no{width:20px;height:20px;border-radius:50%;background:var(--tx);color:var(--bg);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .evl .no.up{background:var(--up);color:#fff!important}.evl .no.dn{background:var(--dn);color:#fff!important}
 .evl b{font-size:14px;font-weight:700}.evl p{margin:1px 0 0;font-size:13.5px;color:var(--tm);line-height:1.5}
