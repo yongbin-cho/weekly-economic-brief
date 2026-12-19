@@ -264,6 +264,9 @@ h1.tabs .tb{color:var(--tm);text-decoration:none;transition:color .15s}
 h1.tabs a.tb:hover{color:var(--tx)}
 h1.tabs .tb.on{color:var(--tx)}
 h1.tabs .tsep{color:var(--bd2);font-weight:300;opacity:.5}
+/* anchor jumps land below the sticky tab bar */
+html{scroll-padding-top:calc(var(--navh,110px) + 16px)!important}
+.card,#kpi{scroll-margin-top:0!important}
 </style></head><body>
 <header class="top"><div class="w bar"><span class="brand">주간 경제 동향</span><span class="mid">26년 12월 3주차</span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><a class="tb" href="index.html">주간 경제 동향</a><span class="tsep" aria-hidden="true">|</span><span class="tb on" aria-current="page">뉴스</span></h1><p class="ml">12/9~18 주요 기사 · 기사별로 텔레그램·카카오톡 바로 보내기</p></div></header>
@@ -279,6 +282,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.sb');if(!
 if(b.classList.contains('kk')){if(window.Kakao&&Kakao.isInitialized&&Kakao.isInitialized()){const go=new URL('go.html?id='+n.dataset.id,location.href).href;try{Kakao.Share.sendDefault({objectType:'text',text:t+'\n'+n.dataset.s,link:{mobileWebUrl:go,webUrl:go},buttonTitle:'기사 보기'});return}catch(err){}}if(navigator.share){try{await navigator.share({title:t,text:t,url:u});return}catch(err){if(err&&err.name==='AbortError')return}}
 const ok=await copy(t+'\n'+u);toast(ok?'복사됨 · 카카오톡 대화방에 붙여넣기':'복사 실패 · 링크를 길게 눌러 복사');return}
 const ok=await copy(t+'\n'+u);toast(ok?'링크 복사됨':'복사 실패')});}</script>
+<script>{const n=document.querySelector('.nv');const f=()=>document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');f();addEventListener('resize',f);}</script>
 <script>{const r=document.documentElement,b=document.getElementById('themeBtn');b.addEventListener('click',()=>{const d=r.dataset.theme!=='dark';r.dataset.theme=d?'dark':'light';b.textContent=d?'LIGHT':'DARK'});}</script>
 <script>{const v=document.getElementById('vp'),b=document.getElementById('viewBtn'),r=document.documentElement;
 const small=()=>screen.width<=1060||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=1060);

@@ -265,6 +265,9 @@ h1.tabs .tb{color:var(--tm);text-decoration:none;transition:color .15s}
 h1.tabs a.tb:hover{color:var(--tx)}
 h1.tabs .tb.on{color:var(--tx)}
 h1.tabs .tsep{color:var(--bd2);font-weight:300;opacity:.5}
+/* anchor jumps land below the sticky tab bar */
+html{scroll-padding-top:calc(var(--navh,110px) + 16px)!important}
+.card,#kpi{scroll-margin-top:0!important}
 </style></head><body>
 <header class="top"><div class="w bar"><span class="brand">주간 경제 동향</span><span class="mid">26년 12월 3주차</span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span aria-current="page" class="tb on">주간 경제 동향</span><span aria-hidden="true" class="tsep">|</span><a class="tb" href="news.html">뉴스</a></h1><p class="ml">종가 기준 · 변동은 전주말(12/11) 종가 대비</p></div></header>
@@ -296,6 +299,7 @@ h1.tabs .tsep{color:var(--bd2);font-weight:300;opacity:.5}
 <div class="tw"><table class="s ev"><colgroup><col style="width:88px"/><col/><col/></colgroup><thead><tr><th class="c0">업권</th><th>주요 뉴스</th><th>업계 영향</th></tr></thead><tbody><tr><th scope="row">보험</th><td data-l="주요 뉴스">내년 실손보험료 8~10% 인상 검토, 예보료율 인상안에 업계 반발</td><td data-l="업계 영향">신규 가입자 보험료 부담 확대, 예보료 추가 부담 우려</td></tr><tr><th scope="row">증권</th><td data-l="주요 뉴스">유동성비율 규제 전 49개 증권사로 확대(27/1/1 시행)</td><td data-l="업계 영향">채무보증 많은 중소형사 유동성 확보 부담 증가</td></tr><tr><th scope="row">자산운용</th><td data-l="주요 뉴스">삼성운용 ETF 점유율 39.0%로 1위 격차 확대</td><td data-l="업계 영향">ETF 대형사 쏠림 심화, 배당·인컴형 상품 경쟁</td></tr><tr><th scope="row">저축은행</th><td data-l="주요 뉴스">지역대출 한도 상향·대형사 주식한도 2배, 레버리지 투자 규제 강화 입법예고</td><td data-l="업계 영향">대출·투자 여력 확대, 고위험 상품 투자는 제약</td></tr><tr><th scope="row">리츠</th><td data-l="주요 뉴스">리츠 자산 130조원 돌파, 5년간 법령 위반 812건</td><td data-l="업계 영향">시장 확대 속 감독 강화 압력</td></tr><tr><th scope="row">PE</th><td data-l="주요 뉴스">홈플러스 사태 여파로 차입한도 축소 등 규제 입법, MBK 등 일본 투자 확대</td><td data-l="업계 영향">국내 규제 강화로 해외·반도체 소부장 투자 이동</td></tr><tr><th scope="row">은행</th><td data-l="주요 뉴스">코픽스 3.74%로 2년 11개월 만에 최고, 예금금리 인상 경쟁</td><td data-l="업계 영향">대출금리 상승 압력, 예대금리차 축소</td></tr></tbody></table></div></section>
 </main>
 <footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC) · CoinGecko(스테이블코인 시가총액) · 한국은행 ECOS(국고채·원/달러 15:30 종가·기준금리·CPI) · FRED(미국채·연방기금금리·CPI) · 다음 금융(투자자별 매매) · 한국부동산원·KB부동산 · 주요 언론 보도<br/>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색으로 표시</footer>
+<script>{const n=document.querySelector('.nv');const f=()=>document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');f();addEventListener('resize',f);}</script>
 <script>{const r=document.documentElement,b=document.getElementById('themeBtn');b.addEventListener('click',()=>{const d=r.dataset.theme!=='dark';r.dataset.theme=d?'dark':'light';b.textContent=d?'LIGHT':'DARK'});}</script>
 <script>{const v=document.getElementById('vp'),b=document.getElementById('viewBtn'),r=document.documentElement;
 const small=()=>screen.width<=1060||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=1060);
