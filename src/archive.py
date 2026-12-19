@@ -7,6 +7,9 @@ if os.path.exists(os.path.join(src,'go.html')): shutil.copy(os.path.join(src,'go
 for f in ('index.html','news.html'):
     h=open(os.path.join(src,f)).read()
     h=h.replace('<html lang="ko"','<html lang="ko" data-root="../../"',1)
-    h=re.sub(r"<script>\{const V='\d+';.*?</script>","",h,count=1,flags=re.S)
+    if "<script>{const V='" not in h:  # 새 버전 확인 스크립트가 없으면 넣음
+        v=open(os.path.join(src,'version.txt')).read().strip() if os.path.exists(os.path.join(src,'version.txt')) else open(os.path.join(src,'gh','version.txt')).read().strip()
+        h=h.replace('<head>',"<head><script>{const V='"+v+"';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}</script>",1)
+    h=h.replace("fetch('version.txt?","fetch('../../version.txt?",1)  # 지난 주차도 새 버전이면 자동 새로고침
     h=h.replace('src="config.js','src="../../config.js')
     open(os.path.join(dst,f),'w').write(h)
