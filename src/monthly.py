@@ -160,13 +160,7 @@ CH = [
   ("11/20","dn","11/20 6만달러 붕괴","미 AI주 투매·금리 인상 우려"),
   ("11/30","dn","11월 △23.1%","연준 인상 우려·AI주 약세")], dp=0, every=7, bar_label="일간 등락률", marks=[("10/31", "전월말")] + WKT[1:])]
 import macro
-macsec = """<section class="card" id="sec-macro"><header class="sh"><span class="sn">02</span><h2>거시경제<span class="hu">(%, bp)</span></h2></header>
-<div class="mg">
-<div class="m"><span class="ml2">한국 기준금리</span><b>3.25%</b><span class="mc up">+25bp</span><small>11/26 인상</small></div>
-<div class="m"><span class="ml2">미국 기준금리</span><b>4.00%</b><small>9/16 인상 · 목표범위 상단</small></div>
-<div class="m"><span class="ml2">한국 CPI 전년비</span><b>2.7%</b><small>11월</small></div>
-<div class="m"><span class="ml2">미국 CPI 전년비</span><b>3.7%</b><small>11월</small></div>
-</div></section>"""   # 주간 화면과 같은 기준금리·CPI 구성
+macsec = macro.month_cards()   # 월간: 기준금리·CPI 카드
 flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
 
 css = open('style2.css').read()
