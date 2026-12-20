@@ -10,14 +10,15 @@ def _fmt(v, dp):
 def _w(s, px):  # 글자 폭 대략 계산
     return sum(px if ord(c) > 255 else px * 0.58 for c in s)
 
-def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='pct', marks=(), line_label='종가'):
+def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='pct', marks=(), line_label='종가', base='prev'):
     """미니멀 그래프: 가는 선(종가) + 옅은 막대(기간 등락) + 사건 각주 + 주요 시점 값.
     pts: [(라벨, 값)], events: [(라벨, 'up'|'dn'|'', 첫 줄, 둘째 줄)]"""
     vals = [v for _, v in pts]; n = len(pts)
-    if mode == 'pct': chg = [None] + [(vals[i] / vals[i - 1] - 1) * 100 for i in range(1, n)]; bu = '%'
-    elif mode == 'bp': chg = [None] + [(vals[i] - vals[i - 1]) * 100 for i in range(1, n)]; bu = 'bp'
-    elif mode == 'pp': chg = [None] + [round(vals[i] - vals[i - 1], 4) for i in range(1, n)]; bu = '%p'
-    else: chg = [None] + [vals[i] - vals[i - 1] for i in range(1, n)]; bu = '원'
+    b = (lambda i: vals[0]) if base == 'first' else (lambda i: vals[i - 1])   # first: 첫 값(전년말) 대비 누적
+    if mode == 'pct': chg = [None] + [(vals[i] / b(i) - 1) * 100 for i in range(1, n)]; bu = '%'
+    elif mode == 'bp': chg = [None] + [(vals[i] - b(i)) * 100 for i in range(1, n)]; bu = 'bp'
+    elif mode == 'pp': chg = [None] + [round(vals[i] - b(i), 4) for i in range(1, n)]; bu = '%p'
+    else: chg = [None] + [vals[i] - b(i) for i in range(1, n)]; bu = '원'
     marks = [m if isinstance(m, tuple) else (m, '') for m in marks]
     same = {l for l, g in marks if g == l}
     idx = {lab: i for i, (lab, _) in enumerate(pts)}

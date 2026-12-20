@@ -32,7 +32,7 @@ S = {
 PICK = [0, 3, 6, 9, 10, 11, 12]   # 표에 보일 열
 REASON = {
  "KOSPI": "상반기 AI 반도체 랠리로 9,385까지 오른 뒤 7월 폭락, 11월 AI 규제 우려로 추가 하락",
- "S&P500": "10/6 사상 최고 후 11월 AI 투자 우려로 10% 조정, 연초 대비로는 상승",
+ "S&P500": "10/6 사상 최고 후 11월 AI 투자 우려로 10% 조정, 전년말 대비로는 상승",
  "국고채 10Y": "이란 전쟁발 물가 압력과 한은 연속 인상에 9월 말 4.41%까지 상승",
  "미국채 3Y": "연준이 9월·12월 두 차례 인상하며 단기 금리 상승",
  "미국채 10Y": "유가발 물가 불안·연준 인상에 9월 말 5.29%까지 상승",
@@ -54,7 +54,7 @@ for name, (src, dp, kind, v) in S.items():
     rows += f'<tr><th scope="row">{E(name)}<small>{E(src)}</small></th>{tds}<td class="n chg{cl}">{E(c)}</td><td class="rs">{E(REASON[name])}</td></tr>'
 table = ('<div class="tw"><table class="ts"><colgroup><col class="w0">' + '<col class="wn">' * 7 + '<col class="wc"><col class="wr"></colgroup><thead><tr><th class="c0">지표</th>'
          + ''.join(f'<th class="{k or "t"}">{d}<span>{w}</span></th>' for d, w, k in COLS)
-         + '<th>연초<br>대비</th><th class="rh">한 해 흐름</th></tr></thead><tbody>' + rows + '</tbody></table></div>')
+         + '<th>전년말<br>대비</th><th class="rh">한 해 흐름</th></tr></thead><tbody>' + rows + '</tbody></table></div>')
 
 def spark(vals):
     lo, hi = min(vals), max(vals); r = (hi - lo) or 1; n = len(vals)
@@ -62,7 +62,7 @@ def spark(vals):
 kpi = ''
 for lab, dp, suf in (("KOSPI", 1, ''), ("S&P500", 1, ''), ("국고채 10Y", 3, '%'), ("미국채 10Y", 2, '%'), ("원/달러", 1, ''), ("WTI", 1, '')):
     src, _, kind, v = S[lab]; t = chg(kind, v); cl = ' kdn' if t.startswith('△') else (' kup' if t.startswith('+') else '')
-    kpi += f'<div class="k{cl}"><div class="kt">{E(lab)}<span>{ASOF}</span></div><div class="kv">{f(v[-1], dp)}{suf}</div><div class="kb"><b>{t}</b><i>연초 대비</i>{spark(v)}</div></div>'
+    kpi += f'<div class="k{cl}"><div class="kt">{E(lab)}<span>{ASOF}</span></div><div class="kv">{f(v[-1], dp)}{suf}</div><div class="kb"><b>{t}</b><i>전년말 대비</i>{spark(v)}</div></div>'
 
 P = lambda k: list(zip(M, S[k][3]))
 QM = ['전년말', '3월', '6월', '9월', ASOF]
@@ -73,36 +73,36 @@ CH = [
   ("5월", "up", "5/26 첫 8,000", "AI 반도체 랠리, 5월 KRX 반도체지수 +31%"),
   ("6월", "up", "6/19 장중 최고 9,385", "미 반도체지수 6% 급등, 상반기 코스피 +101%"),
   ("7월", "dn", "7월 △22.2%", "중국 CXMT 상장 흥행에 반도체 투매, 이틀 연속 서킷브레이커"),
-  ("11월", "dn", "11월 △8.9%", "중간선거 후 AI 규제 우려, 외국인 순매도 확대")], dp=0, every=1, bar_label="월간 등락률", marks=MM),
+  ("11월", "dn", "11월 △8.9%", "중간선거 후 AI 규제 우려, 외국인 순매도 확대")], dp=0, every=1, bar_label="전년말 대비 등락률", marks=MM, base='first'),
  chartlib.chart("S&P500", "pt", P("S&P500"), [
   ("3월", "dn", "3월 △5.1%", "이란 전쟁 발발에 유가 급등, 인플레이션 우려 확산"),
   ("10월", "up", "10/6 최고 7,819", "AI주 강세와 국채금리 하락에 사상 최고"),
-  ("11월", "dn", "11월 고점 대비 △10%", "AI 투자 수익성 우려에 중간선거 후 규제 우려 겹쳐")], dp=0, every=1, bar_label="월간 등락률", marks=MM),
+  ("11월", "dn", "11월 고점 대비 △10%", "AI 투자 수익성 우려에 중간선거 후 규제 우려 겹쳐")], dp=0, every=1, bar_label="전년말 대비 등락률", marks=MM, base='first'),
  chartlib.chart("국고채 10Y", "%", P("국고채 10Y"), [
   ("3월", "up", "3월 +43bp", "이란 전쟁 유가 급등에 물가 우려, 금리 인상 기대 확산"),
   ("9월", "up", "9월 말 4.41%", "미·이란 충돌 재확대로 유가 급등, 미국채 10Y 5% 돌파"),
-  ("10월", "dn", "10월 △40bp", "유가 100달러 하회, WGBI 편입 자금 등 외국인 매수 확대")], dp=3, every=1, bar_label="월간 변동폭", mode='bp', marks=MM),
+  ("10월", "dn", "10월 △40bp", "유가 100달러 하회, WGBI 편입 자금 등 외국인 매수 확대")], dp=3, every=1, bar_label="전년말 대비 변동폭", base='first', mode='bp', marks=MM),
  chartlib.chart("미국채 10Y", "%", P("미국채 10Y"), [
   ("2월", "dn", "2월 △29bp", "고용·소비 지표 부진에 연준 인하 기대 확산"),
   ("9월", "up", "9/16 연준 인상 (+54bp)", "유가발 물가 급등에 3년 2개월 만에 연준 인상"),
-  (ASOF, "up", "12/9 추가 인상", "물가 여전히 높아 긴축 지속")], dp=2, every=1, bar_label="월간 변동폭", mode='bp', marks=MM),
+  (ASOF, "up", "12/9 추가 인상", "물가 여전히 높아 긴축 지속")], dp=2, every=1, bar_label="전년말 대비 변동폭", base='first', mode='bp', marks=MM),
  chartlib.chart("원/달러", "원", P("원/달러"), [
   ("3월", "up", "3월 +90원", "이란 전쟁 고유가·달러 강세에 1,530원, 17년 만에 최고"),
   ("6월", "up", "6월 말 1,549원", "외국인 주식 순매도와 엔화 약세에 1,550원 육박"),
-  ("7월", "dn", "7월 △125원", "SK하이닉스 ADR 달러 유입·한은 인상에 금융위기 후 최대 하락")], dp=1, every=1, bar_label="월간 변동폭", mode='won', marks=MM),
+  ("7월", "dn", "7월 △125원", "SK하이닉스 ADR 달러 유입·한은 인상에 금융위기 후 최대 하락")], dp=1, every=1, bar_label="전년말 대비 변동폭", base='first', mode='won', marks=MM),
  chartlib.chart("WTI", "$/bbl", P("WTI"), [
   ("3월", "up", "3월 +51%", "이란 전쟁 발발로 호르무즈 해협 원유 공급 차질"),
   ("6월", "dn", "6월 △20.4%", "미·이란 종전 합의, 호르무즈 통항 재개로 공급 정상화"),
   ("10월", "up", "10월 104달러", "중동 분쟁 확산 우려에 공급 불안 재부각"),
-  ("11월", "dn", "11월 △21%", "종전 기대에 전쟁 중에도 중동 수출 지속, 공급과잉")], dp=0, every=1, bar_label="월간 등락률", marks=MM),
+  ("11월", "dn", "11월 △21%", "종전 기대에 전쟁 중에도 중동 수출 지속, 공급과잉")], dp=0, every=1, bar_label="전년말 대비 등락률", marks=MM, base='first'),
  chartlib.chart("국제 금", "$/oz", P("국제 금"), [
   ("1월", "dn", "1/29 최고 후 1/30 △9%", "매파 워시 연준 의장 지명에 달러 반등, 차익실현 매물"),
   ("6월", "dn", "6월 △12.1%", "중동 긴장 완화 속 연준 인상 기대·달러 강세"),
-  ("11월", "dn", "9~11월 연속 하락", "연준 인상과 추가 인상 기대에 달러 강세")], dp=0, every=1, bar_label="월간 등락률", marks=MM),
+  ("11월", "dn", "9~11월 연속 하락", "연준 인상과 추가 인상 기대에 달러 강세")], dp=0, every=1, bar_label="전년말 대비 등락률", marks=MM, base='first'),
  chartlib.chart("BTC", "$", P("BTC"), [
   ("10월", "dn", "10월 △7.3%", "바이낸스 63억달러 해킹에 가상자산 투자심리 급랭"),
   ("11월", "dn", "11월 △23%", "연준 인상 우려·AI주 약세에 현물 ETF 62억달러 유출"),
-  (ASOF, "dn", "12월 4만달러대", "AI 발전에 암호체계 붕괴 우려 확산, 4만달러대 추락")], dp=0, every=1, bar_label="월간 등락률", marks=MM)]
+  (ASOF, "dn", "12월 4만달러대", "AI 발전에 암호체계 붕괴 우려 확산, 4만달러대 추락")], dp=0, every=1, bar_label="전년말 대비 등락률", marks=MM, base='first')]
 import macro
 macsec = macro.charts(ASOF, 4.25)
 flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
