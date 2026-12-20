@@ -28,11 +28,11 @@ def charts(asof=None, us_asof_rate=None):
             ("6월", "up", "6월 3.2% (2년 6개월래 최고)", "중동전쟁에 석유류 24.7% 급등, 공업제품 물가도 상승"),
             ("7월", "dn", "7월 2.8% (△0.4%p)", "국제유가 하락과 석유 최고가격제로 석유류 오름폭 축소"),
             ("11월", "dn", "11월 2.7% (7개월래 최저)", "농산물 출하 증가·할인, 석유류는 전년 급등의 기저효과")],
-            dp=1, bar_label="전월 대비 변동폭", mode='pp', marks=mk(KR_CPI), line_label='전년동월비'),
+            dp=1, bar_label=None, mode='pp', marks=mk(KR_CPI), line_label='전년동월비'),
         chartlib.chart("미국 CPI", "%, 전년동월비, 10월분 미발표", US_CPI, [
             ("5월", "up", "5월 4.2% (연중 최고)", "이란 전쟁발 에너지 가격 급등, 휘발유가 상승 주도"),
             ("11월", "", "11월 3.7% (9월과 같음)", "이란·우크라 전쟁에 휘발유 전년동월비 +22% 지속")],
-            dp=1, bar_label="직전 발표 대비 변동폭", mode='pp', marks=mk(US_CPI), line_label='전년동월비'),
+            dp=1, bar_label=None, mode='pp', marks=mk(US_CPI), line_label='전년동월비'),
     ]
     return chartlib.section("sec-macro", "02", "거시경제 지표 추이", "", ch)
 

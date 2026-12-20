@@ -42,11 +42,12 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
         # 축: 최고·최저 값만, 선은 기준선 하나
         for v in (max(vals), min(vals)):
             y = Y(v); s += f'<text class="ax" x="{L-10}" y="{y+4:.1f}" text-anchor="end">{_fmt(v, dp)}</text><line class="tk" x1="{L-6}" x2="{L-2}" y1="{y:.1f}" y2="{y:.1f}"/>'
-        s += f'<line class="z" x1="{L}" x2="{W-R}" y1="{z:.1f}" y2="{z:.1f}"/>'
-        s += f'<text class="ax" x="{W-R+8}" y="{BT+4:.1f}">+{ms}{bu}</text><text class="ax" x="{W-R+8}" y="{BB+4:.1f}">△{ms}{bu}</text>'
+        if bar_label is not None:   # bar_label=None이면 막대 없이 선만
+            s += f'<line class="z" x1="{L}" x2="{W-R}" y1="{z:.1f}" y2="{z:.1f}"/>'
+            s += f'<text class="ax" x="{W-R+8}" y="{BT+4:.1f}">+{ms}{bu}</text><text class="ax" x="{W-R+8}" y="{BB+4:.1f}">△{ms}{bu}</text>'
         bw = max(1.6, (W - L - R) / n * 0.38)
         for i, c in enumerate(chg):
-            if c is None: continue
+            if c is None or bar_label is None: continue
             y = BY(c)
             s += f'<rect class="br {"up" if c > 0 else "dn"}" x="{X(i)-bw/2:.1f}" y="{min(y, z):.1f}" width="{bw:.1f}" height="{max(abs(y-z), .6):.1f}"/>'
         for i, (lab, _) in enumerate(pts):
@@ -115,18 +116,19 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
     build(1000, 0, 0, 0, 14, True, 0)
     top = 14 + build.used * 40
     build.miss = []
-    pc = build(1000, top + 26 + 150, top + 26 + 168, top + 26 + 216, 14, True, top)
+    nb = 10 if bar_label is None else 0   # 막대가 없으면 막대 자리를 접음
+    pc = build(1000, top + 26 + 150, top + 26 + (160 if nb else 168), top + 26 + (160 if nb else 216), 14, True, top)
     miss_pc = list(build.miss); build.miss = []
     mh = 120 + (60 if len(marks) > 8 else 30 if marks else 0)   # 값 표시가 많으면 휴대폰 그래프를 더 높게
-    mo = build(420, 26 + mh, 26 + mh + 16, 26 + mh + 56, 12, False, 0)
+    mo = build(420, 26 + mh, 26 + mh + (10 if nb else 16), 26 + mh + (10 if nb else 56), 12, False, 0)
     evlabs = {e[0] for e in events}
     if set(build.miss) & evlabs:   # 사건 시점 값이 가려지면 그 번호 원을 왼쪽으로 옮겨 다시 그림
         build.left = set(build.miss) & evlabs; build.miss = []
-        mo = build(420, 26 + mh, 26 + mh + 16, 26 + mh + 56, 12, False, 0)
+        mo = build(420, 26 + mh, 26 + mh + (10 if nb else 16), 26 + mh + (10 if nb else 56), 12, False, 0)
         build.left = set()
     if miss_pc or build.miss: MISS.append((title, miss_pc, list(build.miss)))   # 자리를 못 찾은 값 표시(점검용)
     lis = ''.join(f'<li><span class="no {d}">{k+1}</span><div><b>{E(l1)}</b><p>{E(l2)}</p></div></li>' for k, (lab, d, l1, l2) in enumerate(events))
-    lg = f'<div class="lg"><i class="lgl"></i>{E(line_label)}<i class="lgb"></i>{E(bar_label)}</div>'
+    lg = f'<div class="lg"><i class="lgl"></i>{E(line_label)}' + (f'<i class="lgb"></i>{E(bar_label)}' if bar_label is not None else '') + '</div>'
     return (f'<div class="fc"><div class="fh"><h3>{E(title)}<span class="hu">{E(unit)}</span></h3>{lg}</div>'
             f'<div class="pc">{pc}</div><div class="mo">{mo}<ol class="evl">{lis}</ol></div></div>')
 
