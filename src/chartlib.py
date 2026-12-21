@@ -231,6 +231,6 @@ CSS = '''
 '''
 
 def per(active, root=''):
-    items = [('주간', 'index.html'), ('월간', 'monthly.html'), ('연간', 'annual.html')]
+    items = [('주간', 'index.html'), ('월간', 'monthly.html'), ('분기', 'quarter.html'), ('반기', 'half.html'), ('연간', 'annual.html')]
     return '<nav class="per" aria-label="기간">' + ''.join(
         f'<span class="on" aria-current="page">{t}</span>' if t == active else f'<a href="{root}{h}">{t}</a>' for t, h in items) + '</nav>'

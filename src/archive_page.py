@@ -5,7 +5,7 @@ os.makedirs(dst, exist_ok=True)
 h = open(src).read()
 h = h.replace('<html lang="ko"', '<html lang="ko" data-root="../../"', 1)
 h = h.replace("fetch('version.txt?", "fetch('../../version.txt?", 1)   # 새 버전이면 자동 새로고침
-for p in ('index.html', 'monthly.html', 'annual.html', 'news.html'):
+for p in ('index.html', 'monthly.html', 'quarter.html', 'half.html', 'annual.html', 'news.html'):
     h = h.replace(f'<a href="{p}">', f'<a href="../../{p}">').replace(f'<a class="tb" href="{p}">', f'<a class="tb" href="../../{p}">')
 h = h.replace("?'monthly.html':'months/'", "?'../../monthly.html':'../../months/'")   # 월 선택
 h = h.replace("?'annual.html':'years/'", "?'../../annual.html':'../../years/'")      # 연도 선택
