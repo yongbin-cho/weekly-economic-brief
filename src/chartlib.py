@@ -60,7 +60,8 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
         if callout:
             # 각주는 그래프 왼쪽 끝(0)부터 오른쪽 끝(W)까지 넓게 쓰고, 줄 수는 가장 적게
             G, LO, HI = 18, 2.0, W - 2.0
-            items = [(e, X(idx[e[0]]), Y(vals[idx[e[0]]]), max(_w(e[2], fs), _w(e[3], fs - 1)) + 10) for e in evs]
+            _wl = lambda t, px: sum(px * (0.3 if c == ' ' else 0.92 if ord(c) > 255 and c not in '·△' else 0.56) for c in t)   # 실제 글꼴 폭에 맞춘 추정
+            items = [(e, X(idx[e[0]]), Y(vals[idx[e[0]]]), max(_wl(e[2], 13), _wl(e[3], 12)) + 12) for e in evs]
             def place(row):   # 한 줄 안에서 원래 위치에 최대한 가깝게, 겹치지 않게
                 c = [min(max(x, LO + w / 2), HI - w / 2) for _, x, _, w in row]
                 for j in range(1, len(row)): c[j] = max(c[j], c[j-1] + (row[j-1][3] + row[j][3]) / 2 + G)
@@ -86,6 +87,14 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
                             ya, yb = 14 + r2 * 40 - 13, 14 + r2 * 40 + 22
                             xs = [cx + (x1 - cx) * (yy - y0) / ((y1 - y0) or 1) for yy in (ya, yb)]
                             if min(xs) < cx2 + it2[3] / 2 and max(xs) > cx2 - it2[3] / 2: cost += 600
+                    segs = [(cx, 14 + r * 40 + 24, it[1], it[2]) for r, it, cx in pl]
+                    for i1 in range(len(segs)):   # 연결선끼리 엇갈리면 감점
+                        for i2 in range(i1 + 1, len(segs)):
+                            (a1, b1, c1, d1), (a2, b2, c2, d2) = segs[i1], segs[i2]
+                            den = (c1 - a1) * (d2 - b2) - (d1 - b1) * (c2 - a2)
+                            if abs(den) < 1e-9: continue
+                            t = ((a2 - a1) * (d2 - b2) - (b2 - b1) * (c2 - a2)) / den; u = ((a2 - a1) * (d1 - b1) - (b2 - b1) * (c1 - a1)) / den
+                            if 0 < t < 1 and 0 < u < 1: cost += 300
                     if best is None or cost < best[0]: best = (cost, k, rows, [c for _, c in res])
                 if best: break
             if best is None:
@@ -95,11 +104,18 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
                 for (e, x, y, w), cx in zip(row, c):
                     lab, d, l1, l2 = e
                     ly = 14 + r * 40
+                    # 양 끝에 닿은 설명은 글자 끝을 그래프 끝(범례 오른쪽 끝·왼쪽 끝)에 정확히 맞춤
+                    w1, w2 = _wl(l1, 13), _wl(l2, 12)
+                    if cx + w / 2 >= HI - .5:   # 오른쪽 끝: 긴 줄의 끝을 그래프 오른쪽 끝에 맞추고, 짧은 줄은 그 가운데에
+                        a1, x1_, a2, x2_ = (('end', HI, 'middle', HI - w1 / 2) if w1 >= w2 else ('middle', HI - w2 / 2, 'end', HI))
+                    elif cx - w / 2 <= LO + .5:
+                        a1, x1_, a2, x2_ = (('start', LO, 'middle', LO + w1 / 2) if w1 >= w2 else ('middle', LO + w2 / 2, 'start', LO))
+                    else: a1, x1_, a2, x2_ = 'middle', cx, 'middle', cx
                     boxes += [(cx - w / 2, ly - 13, cx + w / 2, ly + 22), (x - 7, y - 7, x + 7, y + 7)]
                     s += f'<line class="ld" x1="{x:.1f}" y1="{y-5:.1f}" x2="{cx:.1f}" y2="{ly+24:.1f}"/>'
                     fg += (f'<circle class="rg {d}" cx="{x:.1f}" cy="{y:.1f}" r="4"/>'
-                           f'<text class="t1 {d}" x="{cx:.1f}" y="{ly:.1f}" text-anchor="middle">{E(l1)}</text>'
-                           f'<text class="t2" x="{cx:.1f}" y="{ly+16:.1f}" text-anchor="middle">{E(l2)}</text>')
+                           f'<text class="t1 {d}" x="{x1_:.1f}" y="{ly:.1f}" text-anchor="{a1}">{E(l1)}</text>'
+                           f'<text class="t2" x="{x2_:.1f}" y="{ly+16:.1f}" text-anchor="{a2}">{E(l2)}</text>')
             build.used = used
         else:
             for e in evs:
