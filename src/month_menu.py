@@ -13,7 +13,7 @@ for base in (R, os.path.join(R, 'artifact')):
         if not os.path.exists(p): continue
         h = open(p).read()
         opts = ''.join(f'<option value="{m}"{" selected" if m == mid else ""}>{html.escape(l)}</option>' for m, l in MONTHS)
-        h = re.sub(r'(<select id="wkSel"[^>]*>).*?(</select>)', lambda x: x.group(1) + opts + x.group(2), h, count=1, flags=re.S)
+        h = re.sub(r'(<select[^>]*id="wkSel"[^>]*>).*?(</select>)', lambda x: x.group(1) + opts + x.group(2), h, count=1, flags=re.S)
         h = re.sub(r"location\.href=m==='[^']+'\?", f"location.href=m==='{DEFAULT}'?", h, count=1)
         h = re.sub(r"const V='[^']*'", f"const V='{ver}'", h, count=1)
         open(p, 'w').write(h)
