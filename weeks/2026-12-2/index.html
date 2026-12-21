@@ -353,6 +353,9 @@ a.nt:hover{text-decoration:none}
 header.top{position:sticky;top:0;z-index:21;background:var(--bg)}
 .stk{top:var(--toph,60px)!important}
 html{scroll-padding-top:calc(var(--toph,60px) + var(--navh,110px) + 16px)!important}
+/* PC 화면: 표 제목 줄은 모두 가운데 정렬 (본문 칸 정렬은 그대로) */
+@media(min-width:1061px){thead th,thead th.c0{text-align:center!important}}
+html.pcview thead th,html.pcview thead th.c0{text-align:center!important}
 </style></head><body>
 <header class="top"><div class="w bar"><span class="brand"><nav class="per" aria-label="기간"><span class="on" aria-current="page">주간</span><a href="../../monthly.html">월간</a><a href="../../annual.html">연간</a></nav></span><span class="mid"><select aria-label="주차 선택" id="wkSel"><option selected="" value="2026-12-2">26년 12월 2주차</option></select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 </header>
