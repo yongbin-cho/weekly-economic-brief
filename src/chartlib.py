@@ -58,21 +58,48 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
         boxes = []; fg = ''
         # 사건 각주
         if callout:
-            right = [L - 100.0] * 4; used = 0
-            for e in evs:
-                lab, d, l1, l2 = e; i = idx[lab]; x, y = X(i), Y(vals[i])
-                w = max(_w(l1, fs), _w(l2, fs - 1)) + 10
-                c = []
-                for r in range(4):
-                    cx = min(max(x, right[r] + w / 2 + 12, L + w / 2), W - R - w / 2)
-                    c.append((cx - w / 2 < right[r] + 11.5, abs(cx - x) + r * 30, r, cx))
-                _, _, r, cx = min(c); right[r] = cx + w / 2; used = max(used, r + 1)
-                ly = 14 + r * 40
-                boxes += [(cx - w / 2, ly - 13, cx + w / 2, ly + 22), (x - 7, y - 7, x + 7, y + 7)]
-                s += f'<line class="ld" x1="{x:.1f}" y1="{y-5:.1f}" x2="{cx:.1f}" y2="{ly+24:.1f}"/>'
-                fg += (f'<circle class="rg {d}" cx="{x:.1f}" cy="{y:.1f}" r="4"/>'
-                       f'<text class="t1 {d}" x="{cx:.1f}" y="{ly:.1f}" text-anchor="middle">{E(l1)}</text>'
-                       f'<text class="t2" x="{cx:.1f}" y="{ly+16:.1f}" text-anchor="middle">{E(l2)}</text>')
+            # 각주는 그래프 왼쪽 끝(0)부터 오른쪽 끝(W)까지 넓게 쓰고, 줄 수는 가장 적게
+            G, LO, HI = 18, 2.0, W - 2.0
+            items = [(e, X(idx[e[0]]), Y(vals[idx[e[0]]]), max(_w(e[2], fs), _w(e[3], fs - 1)) + 10) for e in evs]
+            def place(row):   # 한 줄 안에서 원래 위치에 최대한 가깝게, 겹치지 않게
+                c = [min(max(x, LO + w / 2), HI - w / 2) for _, x, _, w in row]
+                for j in range(1, len(row)): c[j] = max(c[j], c[j-1] + (row[j-1][3] + row[j][3]) / 2 + G)
+                if row: c[-1] = min(c[-1], HI - row[-1][3] / 2)
+                for j in range(len(row) - 2, -1, -1): c[j] = min(c[j], c[j+1] - (row[j][3] + row[j+1][3]) / 2 - G)
+                ok = not row or c[0] - row[0][3] / 2 >= LO - .5
+                return ok, c
+            import itertools
+            best = None
+            for k in range(1, 6):   # 줄 수가 가장 적은 배치 중, 각주가 제 점에서 가장 덜 벗어나는 배치
+                combos = itertools.product(range(k), repeat=len(items)) if k ** len(items) <= 60000 else [[j % k for j in range(len(items))]]
+                for a in combos:
+                    if k > 1 and len(set(a)) < k: continue
+                    rows = [[it for it, q in zip(items, a) if q == r] for r in range(k)]
+                    res = [place(r) for r in rows]
+                    if not all(ok for ok, _ in res): continue
+                    cost = sum(abs(cx - it[1]) for r, (_, c) in zip(rows, res) for it, cx in zip(r, c))
+                    pl = [(r, it, cx) for r, (_, c) in enumerate(res) for it, cx in zip(rows[r], c)]
+                    for r, it, cx in pl:   # 연결선이 아래 줄 각주 글자를 지나가면 크게 감점
+                        y0, x1, y1 = 14 + r * 40 + 24, it[1], it[2]
+                        for r2, it2, cx2 in pl:
+                            if r2 <= r: continue
+                            ya, yb = 14 + r2 * 40 - 13, 14 + r2 * 40 + 22
+                            xs = [cx + (x1 - cx) * (yy - y0) / ((y1 - y0) or 1) for yy in (ya, yb)]
+                            if min(xs) < cx2 + it2[3] / 2 and max(xs) > cx2 - it2[3] / 2: cost += 600
+                    if best is None or cost < best[0]: best = (cost, k, rows, [c for _, c in res])
+                if best: break
+            if best is None:
+                rows = [items[j::5] for j in range(5)]; best = (0, 5, rows, [place(r)[1] for r in rows])
+            _, used, rows, cs = best
+            for r, (row, c) in enumerate(zip(rows, cs)):
+                for (e, x, y, w), cx in zip(row, c):
+                    lab, d, l1, l2 = e
+                    ly = 14 + r * 40
+                    boxes += [(cx - w / 2, ly - 13, cx + w / 2, ly + 22), (x - 7, y - 7, x + 7, y + 7)]
+                    s += f'<line class="ld" x1="{x:.1f}" y1="{y-5:.1f}" x2="{cx:.1f}" y2="{ly+24:.1f}"/>'
+                    fg += (f'<circle class="rg {d}" cx="{x:.1f}" cy="{y:.1f}" r="4"/>'
+                           f'<text class="t1 {d}" x="{cx:.1f}" y="{ly:.1f}" text-anchor="middle">{E(l1)}</text>'
+                           f'<text class="t2" x="{cx:.1f}" y="{ly+16:.1f}" text-anchor="middle">{E(l2)}</text>')
             build.used = used
         else:
             for e in evs:
@@ -149,7 +176,8 @@ CSS = '''
 .fc .br.up{fill:var(--up);opacity:.22}.fc .br.dn{fill:var(--dn);opacity:.22}
 .fc .ld{stroke:var(--bd);stroke-width:.8}
 .fc .rg{fill:var(--bg);stroke:var(--tx);stroke-width:1.3}.fc .rg.up{stroke:var(--up)}.fc .rg.dn{stroke:var(--dn)}
-.fc .t1{font-size:13px;font-weight:600;fill:var(--tx);letter-spacing:.2px}.fc .t1.up{fill:var(--up)}.fc .t1.dn{fill:var(--dn)}
+.fc .t1{font-size:13px;font-weight:600;fill:var(--tx);letter-spacing:.2px}
+.fc .t1,.fc .t2{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}.fc .t1.up{fill:var(--up)}.fc .t1.dn{fill:var(--dn)}
 .fc .t2{font-size:12px;fill:var(--tm)}
 .fc .vd{fill:var(--tx)}.fc .vm{font-size:11.5px;fill:var(--tx);font-weight:500;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .fc .vt{font-size:10px;fill:var(--tm);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;letter-spacing:.2px}
