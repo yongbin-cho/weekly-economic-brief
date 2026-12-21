@@ -14,6 +14,7 @@ def sgn(x,dp,unit=''):
     s=f"{rnd(abs(x),dp):,.{dp}f}{unit}"
     return ('△'+s) if x<0 else ('+'+s if x>0 else s)
 def last(vals): return [v for v in vals if v is not None][-1]
+def nodata(vals): return vals[1] is None or all(v is None for v in vals[2:])  # 이번 주 종가가 아직 없으면 변동 "—"
 def wk_pct(vals): return (last(vals)/vals[1]-1)*100
 
 def row(name,src,vals,dp,chg_txt,neg,reason,flow=False):
@@ -49,7 +50,7 @@ EQ=[("KOSPI","Yahoo Finance",[5221.17,5241.55,5064.32,5131.24,5010.04,5039.69,51
 ("NASDAQ","Yahoo Finance",[24479.21,24186.78,23587.96,23308.75,23106.43,23448.50,24420.18,24888.18],1,
  "러트닉 상무장관 청문회 후 기술주 반등·마이크론 실적 기대로 반도체 급등")]
 
-def eok(x): return round(x/1e8)
+def eok(x): return None if x is None else round(x/1e8)
 FL_RAW={
  "KOSPI 외국인":[2959567167694,-1010333375887,-2659931440641,-963790761309,-2808155569817,-888799212872,-425867513916,-291257252657],
  "KOSPI 기관":[-1023683629876,565736202257,-517784782608,413693870786,297395613486,214645914944,841558180869,421967688794],
@@ -68,8 +69,8 @@ PREV={ # 12/7~12/11 일별 순매수(원), 다음 금융
  "KOSDAQ 기관":[-148640309163,88252268500,79538932426,40793723865,-130914125072]}
 FL=[]
 for k,v in FL_RAW.items():
-    e=[eok(x) for x in v]; e[1]=sum(eok(x) for x in PREV[k]); s=sum(e[2:])
-    FL.append((k,"다음 금융",e,0,f"{sgn(s,0)}",s<0,FL_R[k],True))
+    e=[eok(x) for x in v]; e[1]=sum(eok(x) for x in PREV[k]); s=sum(x for x in e[2:] if x is not None)
+    FL.append((k,"다음 금융",e,0,"—" if nodata(e) else f"{sgn(s,0)}",s<0,FL_R[k],True))
 
 BD=[("국고채 3Y","한국은행",[3.674,3.741,3.555,3.558,3.531,3.475,3.510,3.543],3,
  "12/15~16 증시 급락에 안전자산 선호 → 12/17~18 미 국채금리·유가 상승"),
@@ -94,20 +95,37 @@ CR=[("BTC","Yahoo Finance",[59535.66,D,46930.45,45696.64,44234.39,43988.54,44772
 ("USDT 시가총액","CoinGecko",[1735.19,D,1718.00,1717.91,1717.10,1715.65,1715.09,D],1,"가상자산 약세 속 환매 지속(10~11월 사상 최대 감소 흐름 연장)"),
 ("USDC 시가총액","CoinGecko",[691.30,D,694.75,696.12,689.84,691.25,692.30,D],1,"가상자산 약세 속 환매로 소폭 감소")]
 for r in CR: del r[2][1]
+CHG={}; LV={}; FLP={}; FLS={}  # 표에서 계산한 변동·수준 값 — 요약 문장은 이 값만 끌어다 씀
 def pct_rows(rows,kind):
     out=[]
     for name,src,vals,dp,reason in rows:
+        LV[name]=f(last(vals[1:]),dp) if any(v is not None for v in vals[1:]) else '—'
+        if nodata(vals): out.append(row(name,src,vals,dp,'—',False,E(reason))); CHG[name]='—'; continue
         if kind=='pct': ch=wk_pct(vals); txt=sgn(ch,1,'%')
         elif kind=='bp': ch=(last(vals)-vals[1])*100; txt=sgn(ch,1,'bp')
         elif kind=='won': ch=last(vals)-vals[1]; txt=sgn(ch,1,'원')
         elif kind=='usd': ch=last(vals)-vals[1]; txt=sgn(ch,1,'억달러')
-        out.append(row(name,src,vals,dp,txt,ch<0,E(reason)))
+        out.append(row(name,src,vals,dp,txt,ch<0,E(reason))); CHG[name]=txt
     return out
 
 fx_rows=pct_rows(FX[:1],'won')+pct_rows(FX[1:],'pct')
 cr_rows=pct_rows(CR[:1],'pct')+pct_rows(CR[1:],'usd')
 eq_rows=pct_rows(EQ,'pct'); bd_rows=pct_rows(BD,'bp')
 fl_rows=[row(n,s,v,dp,t,neg,E(r),True) for n,s,v,dp,t,neg,r,_ in FL]
+def jo(x):  # 억원 → '5조3,780억원'
+    a=abs(x); return (f"{a//10000}조{a%10000:,}억원" if a%10000 else f"{a//10000}조원") if a>=10000 else f"{a:,}억원"
+def flw(x): return jo(x)+(' 순매도' if x<0 else ' 순매수')
+for n,_s,v,dp,t,neg,r,_ in FL:
+    CHG[n]=t; FLP[n]=flw(v[1]); w=[x for x in v[2:] if x is not None]; FLS[n]=flw(sum(w)) if w else '—'
+import re as _re2
+def T(t):
+    """요약 문장의 자리표시자를 표 계산값으로 바꿈. 숫자를 손으로 적지 않으므로 카드·표·요약이 항상 같은 값을 씀.
+    [[지표]]=전주말 대비 변동(예: △2.0%), [[지표:v]]=표의 마지막 값, [[수급항목:s]]=이번 주 누적(예: 5조3,780억원 순매도),
+    [[수급항목:p]]=전주말 열 누적. 없는 이름을 쓰면 빌드가 멈춤."""
+    def g(m):
+        k,o=m.group(1),m.group(2)
+        return {'v':LV,'p':FLP,'s':FLS}[o][k] if o else CHG[k]
+    return E(_re2.sub(r'\[\[([^\]:]+)(?::(v|p|s))?\]\]',g,t))
 
 def spark(vals,neg):
     xs=[v for v in vals if v is not None]; lo,hi=min(xs),max(xs); r=(hi-lo) or 1; n=len(xs)
@@ -118,10 +136,22 @@ KPI=[("KOSPI","12/18",EQ[0],'pct',1,''),("S&P500","12/18",EQ[2],'pct',1,''),("�
 kpi=''
 for lab,dt,r,kind,dp,suf in KPI:
     vals=r[2]; lv=last(vals)
-    ch={'pct':wk_pct(vals),'bp':(lv-vals[1])*100,'won':lv-vals[1]}[kind]
-    txt=sgn(ch,1,{'pct':'%','bp':'bp','won':'원'}[kind])
+    ch=0 if nodata(vals) else {'pct':wk_pct(vals),'bp':(lv-vals[1])*100,'won':lv-vals[1]}[kind]
+    txt='—' if nodata(vals) else sgn(ch,1,{'pct':'%','bp':'bp','won':'원'}[kind])
+    assert txt==CHG[lab],(lab,txt,CHG[lab])  # 카드와 표 변동값 일치 확인
     kpi+=f'<div class="k{" kdn" if ch<0 else (" kup" if ch>0 else "")}"><div class="kt">{lab}<span>{dt}</span></div><div class="kv">{f(lv,dp)}{suf}</div><div class="kb"><b>{txt}</b><i>전주말 대비</i>{spark(vals,ch<0)}</div></div>'
 
+# ---- 주간 요약 문장: 시장 숫자는 반드시 자리표시자로 씀 (T() 설명 참고) ----
+SUM_EQ="국내외 증시는 주초 AI 투자 불확실성과 연준 추가 긴축 우려로 하락했으나, 12/16~17 미국 반도체주 급반등과 국내 기관 매수에 힘입어 KOSPI [[KOSPI]], S&P500 [[S&P500]]로 주간 상승 마감."
+SUM_FL="코스피에서 외국인은 주간 [[KOSPI 외국인:s]], 기관은 [[KOSPI 기관:s]]로 지수를 방어. 코스닥은 기관 [[KOSDAQ 기관:s]]가 상승을 이끌었음."
+SUM_BD="국고채는 12/15~16 위험회피로 하락했다가 12/17~18 미 금리·유가 상승에 반등. 단기물(3Y [[국고채 3Y]])보다 장기물(10Y [[국고채 10Y]], 30Y [[국고채 30Y]]) 상승폭이 커짐."
+SUM_FX="원/달러는 외국인 주식 매도에 12/16 1,350원까지 올랐다가 [[원/달러:v]]원으로 마감([[원/달러]]). WTI는 [[WTI]] 반등, 금은 [[국제 금]] 약세."
+SUM_CR="BTC는 긴축 우려 속 [[BTC]] 하락. 스테이블코인 시가총액은 USDT [[USDT 시가총액:v]]억달러([[USDT 시가총액]]), USDC [[USDC 시가총액:v]]억달러([[USDC 시가총액]])로 소폭 감소."
+# ---- 맨 위 '이번 주 핵심' 3줄: 시장 숫자는 같은 자리표시자 사용 ----
+TOP3=["AI 투자·추가 긴축 우려로 주초 급락 후 미 반도체 반등에 KOSPI [[KOSPI]], S&P500 [[S&P500]]",
+      "근원 PPI 예상 상회로 연준 추가 인상 우려, 미국채 10Y [[미국채 10Y:v]]%([[미국채 10Y]])",
+      "외국인 코스피 [[KOSPI 외국인:s]]에 원/달러 [[원/달러:v]]원([[원/달러]])"]
+top3='<section class="t3" aria-label="이번 주 핵심"><b>이번 주 핵심</b><ol>'+''.join(f'<li>{T(x)}</li>' for x in TOP3)+'</ol></section>'
 css=open('style2.css').read()
 import chartlib as _cl; _per=_cl.per('주간')
 out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{if(sessionStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
@@ -134,13 +164,14 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">주간 경제 동향</span><span class="tsep" aria-hidden="true">|</span><a class="tb" href="news.html">뉴스</a></h1><p class="ml">종가 기준 · 변동은 전주말(12/11) 종가 대비</p></div></header>
 <nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-equities">주식</a><a href="#sec-flows">수급</a><a href="#sec-bonds">채권</a><a href="#sec-fx">환율·원자재</a><a href="#sec-crypto">가상자산</a><a href="#sec-macro">거시</a><a href="#sec-realestate">부동산</a><a href="#sec-schedule">일정</a><a href="#sec-finance">업권별 동향</a></div></nav>
 <main class="w">
+{top3}
 <section id="kpi" class="kg">{kpi}</section>
 <p class="basis">국내 지표는 12/18(금) 종가, 미국 지표는 12/18(현지) 종가까지 반영 · 스테이블코인 12/18 시가총액은 집계 전으로 "—" 표시</p>
-{sec("sec-equities","01","주식시장","단위: pt, %",table(eq_rows,"전주말<br>대비")+summary("국내외 증시는 주초 AI 투자 불확실성과 연준 추가 긴축 우려로 하락했으나, 12/16~17 미국 반도체주 급반등과 국내 기관 매수에 힘입어 모두 주간 상승으로 마감."))}
-{sec("sec-flows","02","국내 증시 수급","단위: 억원",table(fl_rows,"12/14~18<br>누적").replace("전주말<span></span>","전주말<span>12/7~11 누적</span>",1)+summary("코스피에서 외국인은 주간 5조3,780억원을 순매도했고 기관은 2조1,893억원을 순매수해 지수를 방어. 코스닥은 기관 순매수(+3,438억원)가 상승을 이끌었음."))}
-{sec("sec-bonds","03","채권시장","단위: %, bp",table(bd_rows,"전주말<br>대비")+summary("국고채는 12/15~16 위험회피로 하락했다가 12/17~18 미 금리·유가 상승에 반등. 단기물(3Y △1.2bp)보다 장기물(10Y +3.5bp, 30Y +8.5bp) 상승폭이 커짐."))}
-{sec("sec-fx","04","환율·원자재","단위: 원, $/bbl, $/oz",table(fx_rows,"전주말<br>대비")+summary("원/달러는 외국인 주식 매도에 12/16 1,350원까지 올랐다가 1,338.1원으로 마감(+10.4원). WTI는 +5.6% 반등, 금은 △0.2% 약세."))}
-{sec("sec-crypto","05","가상자산","단위: $, 억달러",table(cr_rows,"전주말<br>대비")+summary("BTC는 긴축 우려 속 △4.6% 하락. 스테이블코인 시가총액은 USDT 1,715억달러(△2.9억달러), USDC 692억달러(△2.5억달러)로 소폭 감소."))}
+{sec("sec-equities","01","주식시장","단위: pt, %",table(eq_rows,"전주말<br>대비")+summary(T(SUM_EQ)))}
+{sec("sec-flows","02","국내 증시 수급","단위: 억원",table(fl_rows,"12/14~18<br>누적").replace("전주말<span></span>","전주말<span>12/7~11 누적</span>",1)+summary(T(SUM_FL)))}
+{sec("sec-bonds","03","채권시장","단위: %, bp",table(bd_rows,"전주말<br>대비")+summary(T(SUM_BD)))}
+{sec("sec-fx","04","환율·원자재","단위: 원, $/bbl, $/oz",table(fx_rows,"전주말<br>대비")+summary(T(SUM_FX)))}
+{sec("sec-crypto","05","가상자산","단위: $, 억달러",table(cr_rows,"전주말<br>대비")+summary(T(SUM_CR)))}
 <section class="card" id="sec-macro"><header class="sh"><span class="sn">06</span><h2>거시경제<span class="hu">(%, bp)</span></h2></header>
 <div class="mg">
 <div class="m"><span class="ml2">한국 기준금리</span><b>3.25%</b><span class="mc up">+25bp</span><small>11/26 인상</small></div>
