@@ -108,6 +108,7 @@ def restack(h):
     h=h.replace(m.group(0),'</header>')
     nv=re.search(r'<nav class="nv">.*?</nav>',h,flags=re.S).group(0)
     h=h.replace(nv,f'<div class="stk"><div class="w ttl">{h1}</div>{nv}</div>',1)
-    h=re.sub(r'(<main class="w[^"]*">)',lambda x:x.group(1)+f'<p class="lead">{ml}</p>',h,count=1)
+    # 안내 문구는 핵심 3줄 박스가 있으면 그 아래(지표 카드 위)에, 없으면 본문 맨 위에
+    h=re.sub(r'(<main class="w[^"]*">\s*(?:<section class="t3".*?</section>)?)',lambda x:x.group(1)+f'<p class="lead">{ml}</p>',h,count=1,flags=re.S)
     h=h.replace("document.querySelector('.nv');const f=","document.querySelector('.stk');const f=")
     return h
