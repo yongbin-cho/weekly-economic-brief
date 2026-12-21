@@ -10,9 +10,9 @@ for base in (R, os.path.join(R, 'artifact')):
             for f in fs:
                 if not f.endswith('.html'): continue
                 p = os.path.join(dp, f); h = open(p).read()
-                m = re.search(r'<nav class="per"[^>]*>.*?</nav>', h, re.S)
+                m = re.search(r'<nav[^>]*class="per"[^>]*>.*?</nav>', h, re.S)
                 if not m: continue
-                act = re.search(r'<span class="on"[^>]*>([^<]+)</span>', m.group(0))
+                act = re.search(r'<span[^>]*class="on"[^>]*>([^<]+)</span>', m.group(0))
                 if not act: continue
                 new = chartlib.per(act.group(1), '../../')
                 if new != m.group(0):
