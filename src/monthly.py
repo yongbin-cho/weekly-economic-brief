@@ -74,6 +74,12 @@ core_rows = [row(*EQ[0][:4], chg('pct', EQ[0][2]), EQ[0][4]), row(*EQ[2][:4], ch
              row(*BD[1][:4], chg('bp', BD[1][2]), BD[1][4]), row(*BD[4][:4], chg('bp', BD[4][2]), BD[4][4]),
              row(*FX[0][:4], chg('won', FX[0][2]), FX[0][4]), row(*FX[1][:4], chg('pct', FX[1][2]), FX[1][4]),
              row(*FX[2][:4], chg('pct', FX[2][2]), FX[2][4]), row(*CR[0][:4], chg('pct', CR[0][2]), CR[0][4])]
+# ---- 맨 위 '이번 달 핵심' 3줄: 숫자는 표 데이터에서 계산 ----
+_g = lambda rows, name: next(r for r in rows if r[0] == name)[2]
+TOP3 = lambda: [
+    f"미 중간선거 후 AI 규제 우려·AI주 투매에 KOSPI {chg('pct', _g(EQ, 'KOSPI'))}, S&P500 {chg('pct', _g(EQ, 'S&P500'))}",
+    f"나스닥 급락에 안전자산 선호, 한은 인상에도 국고채 10Y {chg('bp', _g(BD, '국고채 10Y'))}",
+    f"미·이란 종전 기대에 WTI {chg('pct', _g(FX, 'WTI'))}, 금리 인상 우려에 BTC {chg('pct', _g(CR, 'BTC'))}"]
 MSUM = '코스피는 미 중간선거 후 AI 규제 우려와 외국인 매도로 △8.9%. 국고채는 한은 인상에도 위험회피로 하락했고, WTI는 종전 기대에 약 21% 급락, BTC도 △23.1%.'
 eq_rows = [row(n, s, v, dp, chg('pct', v), r) for n, s, v, dp, r in EQ]
 bd_rows = [row(n, s, v, dp, chg('bp', v), r) for n, s, v, dp, r in BD]
@@ -164,6 +170,7 @@ macsec = macro.month_cards()   # 월간: 기준금리·CPI 카드
 flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
 
 css = open('style2.css').read()
+top3 = '<section class="t3" id="top3" aria-label="이번 달 핵심"><b>이번 달 핵심</b><ol>' + ''.join(f'<li>{E(x)}</li>' for x in TOP3()) + '</ol></section>'
 ver = open('gh/version.txt').read().strip() if os.path.exists('gh/version.txt') else '0'
 vc = ("<script>{const V='" + ver + "';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();"
       "if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}</script>")
@@ -176,8 +183,9 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <style>{css}</style></head><body>
 <header class="top"><div class="w bar"><span class="brand">{chartlib.per("월간")}</span><span class="mid"><select id="wkSel" aria-label="월 선택">{opts}</select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">월간 경제 동향</span></h1><p class="ml">종가 기준 · 변동은 전월말(10/30, BTC는 10/31) 종가 대비</p></div></header>
-<nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">주요 지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">일정</a></div></nav>
+<nav class="nv"><div class="w"><a href="#top3">핵심 요약</a><a href="#sec-flow">주요 지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">일정</a></div></nav>
 <main class="w">
+{top3}
 <section id="kpi" class="kg">{kpi}</section>
 <p class="basis">11/30(월) 종가 기준(미국은 현지 날짜) · 주차 열은 그 주 금요일 종가 · 전년말은 국내 25/12/30, 미국 25/12/31</p>
 {flowsec}

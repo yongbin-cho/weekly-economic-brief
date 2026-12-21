@@ -261,7 +261,7 @@ h1.tabs .tb.on{color:var(--tx)}
 h1.tabs .tsep{color:var(--bd2);font-weight:300;opacity:.5}
 /* anchor jumps land below the sticky tab bar */
 html{scroll-padding-top:calc(var(--navh,110px) + 16px)!important}
-.card,#kpi{scroll-margin-top:0!important}
+.card,#kpi,#top3{scroll-margin-top:0!important}
 /* sticky block: title tabs + section tabs */
 .stk{position:sticky;top:0;z-index:20;background:var(--bg);border-top:1px solid var(--bd2);border-bottom:1px solid var(--bd2)}
 .stk .nv{position:static;background:none;backdrop-filter:none;border:0!important}
@@ -276,7 +276,7 @@ main.news .lead{margin-bottom:-8px}
 /* land on the section heading, not on the empty space above it */
 .card{scroll-margin-top:-52px!important}
 @media(min-width:1061px){.card{scroll-margin-top:-72px!important}}
-#kpi{scroll-margin-top:-8px!important}
+#kpi,#top3{scroll-margin-top:-8px!important}
 /* news: PC 3-pane (list | article | AI summary) */
 .nview,.nsum{display:none}
 @media(min-width:1061px){

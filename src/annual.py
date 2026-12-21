@@ -127,6 +127,11 @@ while i < len(EVENTS):
     i = j
 
 css = open('style2.css').read()
+_c = lambda name: chg(S[name][2], S[name][3])
+TOP3 = [f"AI 반도체 랠리에 6/19 장중 9,385 최고 후 7월 폭락, KOSPI {_c('KOSPI')}, S&P500 {_c('S&P500')}",
+        f"이란 전쟁발 유가 급등에 WTI {_c('WTI')}, 물가 우려로 한은 3차례·연준 2차례 인상",
+        f"연속 금리 인상에 국고채 10Y {_c('국고채 10Y')}, 미국채 10Y {_c('미국채 10Y')}"]
+top3 = '<section class="t3" id="top3" aria-label="올해 핵심"><b>올해 핵심</b><ol>' + ''.join(f'<li>{E(x)}</li>' for x in TOP3) + '</ol></section>'
 ver = open('gh/version.txt').read().strip() if os.path.exists('gh/version.txt') else '0'
 vc = ("<script>{const V='" + ver + "';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();"
       "if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}</script>")
@@ -138,8 +143,9 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <style>{css}</style></head><body>
 <header class="top"><div class="w bar"><span class="brand">{chartlib.per("연간")}</span><span class="mid"><select id="wkSel" aria-label="연도 선택">{yopts}</select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">연간 경제 동향</span></h1><p class="ml">월말 종가 기준 · 변동은 전년말 종가 대비 · {ASOF}까지 반영</p></div></header>
-<nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-flow">주요 지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">일정</a></div></nav>
+<nav class="nv"><div class="w"><a href="#top3">핵심 요약</a><a href="#sec-flow">주요 지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">일정</a></div></nav>
 <main class="w">
+{top3}
 <section id="kpi" class="kg">{kpi}</section>
 <p class="basis">{ASOF} 종가 기준(미국은 현지 날짜) · 전년말은 국내 25/12/30, 미국 25/12/31 · 원/달러는 15:30 종가 · 코스닥은 월말 자료를 모으는 중이라 이번 판에서 제외</p>
 {flowsec}

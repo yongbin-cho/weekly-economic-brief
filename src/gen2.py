@@ -151,7 +151,7 @@ SUM_CR="BTC는 긴축 우려 속 [[BTC]] 하락. 스테이블코인 시가총액
 TOP3=["AI 투자·추가 긴축 우려로 주초 급락 후 미 반도체 반등에 KOSPI [[KOSPI]], S&P500 [[S&P500]]",
       "근원 PPI 예상 상회로 연준 추가 인상 우려, 미국채 10Y [[미국채 10Y:v]]%([[미국채 10Y]])",
       "외국인 코스피 [[KOSPI 외국인:s]]에 원/달러 [[원/달러:v]]원([[원/달러]])"]
-top3='<section class="t3" aria-label="이번 주 핵심"><b>이번 주 핵심</b><ol>'+''.join(f'<li>{T(x)}</li>' for x in TOP3)+'</ol></section>'
+top3='<section class="t3" id="top3" aria-label="이번 주 핵심"><b>이번 주 핵심</b><ol>'+''.join(f'<li>{T(x)}</li>' for x in TOP3)+'</ol></section>'
 css=open('style2.css').read()
 import chartlib as _cl; _per=_cl.per('주간')
 out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{if(sessionStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
@@ -162,7 +162,7 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 <style>{css}</style></head><body>
 <header class="top"><div class="w bar"><span class="brand">{_per}</span><span class="mid"><select id="wkSel" aria-label="주차 선택"><option value="{WEEK_ID}" selected>{WEEK_LABEL}</option></select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">주간 경제 동향</span><span class="tsep" aria-hidden="true">|</span><a class="tb" href="news.html">뉴스</a></h1><p class="ml">종가 기준 · 변동은 전주말(12/11) 종가 대비</p></div></header>
-<nav class="nv"><div class="w"><a href="#kpi">핵심 요약</a><a href="#sec-equities">주식</a><a href="#sec-flows">수급</a><a href="#sec-bonds">채권</a><a href="#sec-fx">환율·원자재</a><a href="#sec-crypto">가상자산</a><a href="#sec-macro">거시</a><a href="#sec-realestate">부동산</a><a href="#sec-schedule">일정</a><a href="#sec-finance">업권별 동향</a></div></nav>
+<nav class="nv"><div class="w"><a href="#top3">핵심 요약</a><a href="#sec-equities">주식</a><a href="#sec-flows">수급</a><a href="#sec-bonds">채권</a><a href="#sec-fx">환율·원자재</a><a href="#sec-crypto">가상자산</a><a href="#sec-macro">거시</a><a href="#sec-realestate">부동산</a><a href="#sec-schedule">일정</a><a href="#sec-finance">업권별 동향</a></div></nav>
 <main class="w">
 {top3}
 <section id="kpi" class="kg">{kpi}</section>
