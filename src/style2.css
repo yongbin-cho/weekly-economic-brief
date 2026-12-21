@@ -286,8 +286,18 @@ main.news .lead{margin-bottom:-8px}
 @media(min-width:1061px){
 main.news.w{max-width:none;padding-inline:24px}
 main.news .lead{margin:18px 0 12px}
-.nwrap{display:grid;grid-template-columns:380px minmax(0,1fr) 400px;border:1px solid var(--bd2);height:calc(100vh - var(--toph,60px) - var(--navh,110px) - 56px);min-height:520px}
-.ncol{overflow:auto;border-right:1px solid var(--bd);padding:0 18px}
+.nwrap{display:flex;border:1px solid var(--bd2);overflow:hidden;height:calc(100vh - var(--toph,60px) - var(--navh,110px) - 56px);min-height:520px}
+.ncol{flex:0 0 100%;min-width:0;overflow:auto;border-right:1px solid transparent;padding:0 18px;transition:flex-basis .7s cubic-bezier(.4,0,.2,1),border-color .7s}
+/* 처음엔 기사 목록만 넓게, 기사 제목 클릭 시 목록이 줄고 원문→핵심요약 순서로 밝기 변화(페이드) */
+.nview{flex:1 1 0}.nsum{flex:0 0 0;overflow:hidden}
+.nwrap:not(.open) .nview,.nwrap:not(.open) .nsum{opacity:0;visibility:hidden}
+.nwrap:not(.open) .nsum{padding-inline:0}
+.nwrap.open .ncol{flex-basis:380px;border-right-color:var(--bd)}
+.nwrap.open .nsum{flex-basis:400px;overflow:auto}
+.nsum{transition:flex-basis .7s cubic-bezier(.4,0,.2,1),padding .7s}
+@keyframes nfade{from{opacity:0}to{opacity:1}}
+.nwrap.fx1 .nview{animation:nfade .6s ease .6s both}.nwrap.fx1 .nsum{animation:nfade .6s ease 1.15s both}
+.nwrap.fx2 .nview{animation:nfade .45s ease both}.nwrap.fx2 .nsum{animation:nfade .45s ease .3s both}
 .ncol .card{padding-top:18px!important}
 .ncol .sh h2{font-size:18px}.ncol .sh{padding-bottom:8px}
 .ncol .nw{cursor:pointer;margin:0 -18px;padding:14px 18px}
