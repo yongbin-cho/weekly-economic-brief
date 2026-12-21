@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><script>{const V='12211135';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}</script><meta charset="utf-8"/><script>try{if(sessionStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><meta content="width=device-width,initial-scale=1" id="vp" name="viewport"/>
+<html lang="ko"><head><script>{const V='12211137';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}</script><meta charset="utf-8"/><script>try{if(sessionStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><meta content="width=device-width,initial-scale=1" id="vp" name="viewport"/>
 <title>연간 경제 동향 · 26년</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&amp;display=swap" rel="stylesheet"/>
@@ -284,6 +284,8 @@ main.news .lead{margin-bottom:-8px}
 #kpi,#top3{scroll-margin-top:-8px!important}
 /* news: PC 3-pane (list | article | AI summary) */
 .nview,.nsum{display:none}
+/* 뉴스 PC: 맨 아래 안내 줄을 기사 상자와 같은 폭·시작점에 맞춤 */
+@media(min-width:1061px){main.news~footer.w{max-width:none;margin-inline:24px;padding-inline:0;margin-top:40px}}
 /* 모바일 기사 카드: 시사점 */
 .nw .si0{margin:8px 0 10px;padding:7px 10px;background:var(--cmbg);border-left:3px solid var(--cw);border-radius:0 6px 6px 0;font-size:13.5px;line-height:1.55;font-weight:600}
 .nw .si0 b{display:block;color:var(--cw);font-size:12.5px;margin-bottom:1px}
