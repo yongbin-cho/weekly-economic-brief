@@ -4,8 +4,9 @@ E = html.escape
 NUMS = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫'
 MISS = []
 
-def _fmt(v, dp):
-    return f"{v:,.{dp}f}"
+def _fmt(v, dp):   # 표·카드와 같은 반올림(5는 올림)
+    from decimal import Decimal, ROUND_HALF_UP
+    return f"{float(Decimal(str(v)).quantize(Decimal(1).scaleb(-dp), rounding=ROUND_HALF_UP)):,.{dp}f}"
 
 def _w(s, px):  # 글자 폭 대략 계산
     return sum(px if ord(c) > 255 else px * 0.58 for c in s)
