@@ -287,8 +287,18 @@ main.news .lead{margin-bottom:-8px}
 @media(min-width:1061px){
 main.news.w{max-width:none;padding-inline:24px}
 main.news .lead{margin:18px 0 12px}
-.nwrap{display:grid;grid-template-columns:380px minmax(0,1fr) 400px;border:1px solid var(--bd2);height:calc(100vh - var(--toph,60px) - var(--navh,110px) - 56px);min-height:520px}
-.ncol{overflow:auto;border-right:1px solid var(--bd);padding:0 18px}
+.nwrap{display:flex;border:1px solid var(--bd2);overflow:hidden;height:calc(100vh - var(--toph,60px) - var(--navh,110px) - 56px);min-height:520px}
+.ncol{flex:0 0 100%;min-width:0;overflow:auto;border-right:1px solid transparent;padding:0 18px;transition:flex-basis .7s cubic-bezier(.4,0,.2,1),border-color .7s}
+/* 처음엔 기사 목록만 넓게, 기사 제목 클릭 시 목록이 줄고 원문→핵심요약 순서로 밝기 변화(페이드) */
+.nview{flex:1 1 0}.nsum{flex:0 0 0;overflow:hidden}
+.nwrap:not(.open) .nview,.nwrap:not(.open) .nsum{opacity:0;visibility:hidden}
+.nwrap:not(.open) .nsum{padding-inline:0}
+.nwrap.open .ncol{flex-basis:380px;border-right-color:var(--bd)}
+.nwrap.open .nsum{flex-basis:400px;overflow:auto}
+.nsum{transition:flex-basis .7s cubic-bezier(.4,0,.2,1),padding .7s}
+@keyframes nfade{from{opacity:0}to{opacity:1}}
+.nwrap.fx1 .nview{animation:nfade .6s ease .6s both}.nwrap.fx1 .nsum{animation:nfade .6s ease 1.15s both}
+.nwrap.fx2 .nview{animation:nfade .45s ease both}.nwrap.fx2 .nsum{animation:nfade .45s ease .3s both}
 .ncol .card{padding-top:18px!important}
 .ncol .sh h2{font-size:18px}.ncol .sh{padding-bottom:8px}
 .ncol .nw{cursor:pointer;margin:0 -18px;padding:14px 18px}
@@ -379,12 +389,12 @@ if(b.classList.contains('kk')){if(navigator.share){try{await navigator.share({ti
 const ok=await copy(t+'\n'+u);toast(ok?'복사됨 · 카카오톡 대화방에 붙여넣기':'복사 실패 · 링크를 길게 눌러 복사');return}
 const ok=await copy(t+'\n'+u);toast(ok?'링크 복사됨':'복사 실패')});}</script>
 <script>{const mq=matchMedia('(min-width:1061px)');const V=document.querySelector('.nview'),F=V.querySelector('.vf'),X=V.querySelector('.vx');
-const sel=n=>{document.querySelectorAll('.nw.sel').forEach(x=>x.classList.remove('sel'));n.classList.add('sel');const u=n.dataset.u;
+const W=document.querySelector('.nwrap');const sel=n=>{if(W.classList.contains('open')){W.classList.remove('fx1','fx2');void W.offsetWidth;W.classList.add('fx2')}else W.classList.add('open','fx1');document.querySelectorAll('.nw.sel').forEach(x=>x.classList.remove('sel'));n.classList.add('sel');const u=n.dataset.u;
 V.querySelector('.vt').textContent=n.dataset.t;V.querySelector('.vs').textContent=n.dataset.s;V.querySelector('.vo').href=u;X.querySelector('.vo2').href=u;
 if(n.dataset.emb==='1'){X.hidden=true;F.hidden=false;if(F.getAttribute('src')!==u)F.setAttribute('src',u)}else{F.hidden=true;F.removeAttribute('src');X.hidden=false}
 const A=document.querySelector('.nsum');A.querySelector('.ss').textContent=n.dataset.s;A.querySelector('.sl').innerHTML=n.querySelector('.sm').innerHTML;const q=n.querySelector('.si0');A.querySelector('.si span').textContent=q?q.lastChild.textContent:'';A.querySelector('.si').hidden=!q};
 document.addEventListener('click',e=>{const t=e.target.closest('a.nt');if(!t||!mq.matches)return;e.preventDefault();sel(t.closest('.nw'))});
-const first=()=>{if(mq.matches&&!document.querySelector('.nw.sel')){const h=location.hash.match(/^#a(\d+)$/);sel(h&&document.getElementById('a'+h[1])||document.querySelector('.nw'))}};
+const first=()=>{if(mq.matches&&!document.querySelector('.nw.sel')){const h=location.hash.match(/^#a(\d+)$/),a=h&&document.getElementById('a'+h[1]);if(a){sel(a);a.scrollIntoView({block:'nearest'})}}};
 first();mq.addEventListener('change',first);}</script>
 <script>{const n=document.querySelector('.stk');const f=()=>document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');f();addEventListener('resize',f);}</script>
 <script>{const r=document.documentElement,b=document.getElementById('themeBtn');if(r.dataset.theme==='dark')b.textContent='LIGHT';b.addEventListener('click',()=>{const d=r.dataset.theme!=='dark';r.dataset.theme=d?'dark':'light';b.textContent=d?'LIGHT':'DARK';try{sessionStorage.setItem('wbTheme',r.dataset.theme)}catch(e){}});}</script>
