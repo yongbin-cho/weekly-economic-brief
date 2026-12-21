@@ -8,7 +8,9 @@ D = None
 
 MONTH_ID = '2026-12'
 MONTH_LABEL = '26년 12월'
-MONTHS = [('2026-12', '26년 12월'), ('2026-11', '26년 11월')]
+MONTHS = [('2026-12', '26년 12월 (진행 중)'), ('2026-11', '26년 11월')]   # 선택 상자 목록 (최신이 위)
+FINAL = False                # 이 달 화면이 확정본인지 (달이 끝나 핵심 3줄을 쓴 뒤 True)
+DEFAULT_MONTH = '2026-11'    # '월간' 탭을 열면 기본으로 보여 줄 달 = 가장 최근 확정된 달
 ASOF = '12/18'   # 달 진행 중: 가장 최근 반영 거래일 (BTC는 BTC_ASOF)
 BTC_ASOF = '12/19'   # 드롭다운 목록 (최신이 위)
 
@@ -171,9 +173,9 @@ macsec = macro.month_cards()   # 월간: 기준금리·CPI 카드
 flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
 
 css = open('style2.css').read()
-_t3 = TOP3()   # 비어 있으면(달 진행 중) 박스를 숨기고 '핵심 요약' 바로가기는 지표 카드로 감
-top3 = '' if not _t3 else '<section class="t3" id="top3" aria-label="이번 달 핵심"><b>이번 달 핵심</b><ol>' + ''.join(f'<li>{E(x)}</li>' for x in _t3) + '</ol></section>'
-TOPA = '#top3' if _t3 else '#kpi'
+_t3 = TOP3() if FINAL else ['—', '—', '—']   # 달 진행 중: 핵심 3줄은 '—'로 비워 두고 월말 확정 후 씀
+top3 = '<section class="t3" id="top3" aria-label="이번 달 핵심"><b>이번 달 핵심</b><ol>' + ''.join(f'<li>{E(x)}</li>' for x in _t3) + '</ol></section>'
+TOPA = '#top3'
 ver = open('gh/version.txt').read().strip() if os.path.exists('gh/version.txt') else '0'
 vc = ("<script>{const V='" + ver + "';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=(t||'').trim();"
       "if(t&&t!==V&&new URLSearchParams(location.search).get('v')!==t)location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}catch(e){}}</script>")
@@ -202,7 +204,7 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 wk = open('index.html').read()
 scripts = re.findall(r'<script>\{const n=document\.querySelector\(\'\.(?:nv|stk)\'\).*?</script>|<script>\{const r=document\.documentElement,b=document\.getElementById\(\'themeBtn\'\).*?</script>|<script>\{const v=document\.getElementById\(\'vp\'\).*?</script>', wk, flags=re.S)
 sel = ("<script>{const s=document.getElementById('wkSel');s.addEventListener('change',()=>{const m=s.value;"
-       "location.href=m==='" + MONTHS[0][0] + "'?'monthly.html':'months/'+m+'/index.html'})}</script>")
+       "location.href=m==='" + DEFAULT_MONTH + "'?'monthly.html':'months/'+m+'/index.html'})}</script>")
 out += ''.join(scripts) + sel + '</body></html>'
 from news_add import restack
 out = restack(out)   # 제목 탭을 바로가기 줄과 함께 상단 고정 (주간과 동일)
