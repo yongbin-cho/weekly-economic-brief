@@ -42,6 +42,28 @@ SUM=[
 ["리서치알음, 한패스 투자의견 '긍정적'·적정주가 1만1,600원","11월 말 이나인페이 해킹(약 25억원) 이후 한패스로 고객 유입 가속","12월 일평균 송금 건수 전월 같은 기간 대비 두 자릿수 증가","월 별도 적자 7월 5.4억원 → 9월 1.1억원, 10월 흑자 추정","27년 매출 899억원(+29.4%)·영업이익 92억원 흑자전환 전망"],
 ["개정 외국환거래법·시행령·규정 12/3 시행","소액해외송금·PG·선불 등 핀테크 외국환업무를 '해외지급결제업무'로 통합, 전자결제대금예치·전자고지결제 2개 업종 신설","본인 명의 선불전자지급수단으로 소액해외송금 연 10만달러 허용","유학생 등록금·기숙사비를 등록 PG사로 납부 가능","가상자산이전업자 26곳 등록, 이전 내역은 한국은행 보고"],
 ]
+# 기사별 시사점 (핵심요약 아래 '▶ 시사점') — N과 같은 순서, 원문 사실에 근거해 한 문장
+IMP=[
+"일본 금리 상승이 이어지면 엔화 약세 완화와 글로벌 채권금리 상승 압력 요인",
+"AI 수익성 우려 속 외국인 매도 지속, 마이크론 실적이 반도체 투자심리의 분기점",
+"5,000선이 지지선 역할, 미 PPI·마이크론 실적 결과에 따라 변동성 확대 가능",
+"중소형 증권사는 유동자산 확충·우발채무 관리 부담 확대, PF 익스포저 축소 유인",
+"저축은행의 지역 대출 여력과 대형사 운용 자율성 확대, 투자 건전성 관리는 과제",
+"변동형 주담대 금리 상승 압력 지속, 가계 이자 부담 증가와 대출 수요 위축 요인",
+"리츠가 부동산 자금조달 창구로 커졌지만 내부통제·감독 강화가 함께 필요",
+"보험료 인상으로 가입자 부담 확대, 손해율 개선 여부가 보험사 실적의 핵심 변수",
+"단기 저점 재시험 가능성, 연준 정책과 달러 흐름이 반등 여부를 좌우",
+"강남권 중심 매수심리 위축, 금리 상승기 서울 집값 조정 확대 가능성",
+"하락세가 경기 상급지로 확산, 대출 규제·금리 부담으로 거래 위축 장기화 가능성",
+"거래 급감으로 거래소 수수료 수익 감소, 업비트 우위 속 점유율 경쟁 지속",
+"상장폐지 종목은 유동성 급감, 투자자는 출금 기한(27/2/17) 안에 자산 이전 필요",
+"해킹 리스크가 송금 핀테크 밸류에이션 할인 요인으로 작용, 공모가 조정 압력",
+"보안사고가 상장 일정 지연으로 이어져 송금업계 전반의 보안 투자 확대 압력",
+"스테이블코인 송금 상용화 시 기존 송금업체의 수수료·속도 경쟁력 약화 가능성",
+"경쟁사 보안사고가 반사이익으로 연결, 송금 시장 점유율은 보안·신뢰가 좌우",
+"해외지급결제업으로 업무 범위 확대, 송금 핀테크의 신규 서비스·제휴 기회 확대",
+]
+assert len(IMP)==len(N)==len(SUM)
 NOEMB={7,14,15}  # 사이트가 미리보기를 막은 기사(supple.kr, mt.co.kr, fnnews.com)
 CATS=["금융", "증권", "부동산", "업계", "가상자산", "해외송금", "해외경제"]
 def md(d): m,dd=d.split('/'); return int(m)*100+int(dd)
@@ -53,7 +75,7 @@ PCJS=r'''<script>{const mq=matchMedia('(min-width:1061px)');const V=document.que
 const sel=n=>{document.querySelectorAll('.nw.sel').forEach(x=>x.classList.remove('sel'));n.classList.add('sel');const u=n.dataset.u;
 V.querySelector('.vt').textContent=n.dataset.t;V.querySelector('.vs').textContent=n.dataset.s;V.querySelector('.vo').href=u;X.querySelector('.vo2').href=u;
 if(n.dataset.emb==='1'){X.hidden=true;F.hidden=false;if(F.getAttribute('src')!==u)F.setAttribute('src',u)}else{F.hidden=true;F.removeAttribute('src');X.hidden=false}
-const A=document.querySelector('.nsum');A.querySelector('.ss').textContent=n.dataset.s;A.querySelector('.sl').innerHTML=n.querySelector('.sm').innerHTML};
+const A=document.querySelector('.nsum');A.querySelector('.ss').textContent=n.dataset.s;A.querySelector('.sl').innerHTML=n.querySelector('.sm').innerHTML;const q=n.querySelector('.si0');A.querySelector('.si span').textContent=q?q.textContent:'';A.querySelector('.si').hidden=!q};
 document.addEventListener('click',e=>{const t=e.target.closest('a.nt');if(!t||!mq.matches)return;e.preventDefault();sel(t.closest('.nw'))});
 const first=()=>{if(mq.matches&&!document.querySelector('.nw.sel')){const h=location.hash.match(/^#a(\d+)$/);sel(h&&document.getElementById('a'+h[1])||document.querySelector('.nw'))}};
 first();mq.addEventListener('change',first);}</script>
@@ -75,11 +97,11 @@ def build(out,gh=False):
             tg='https://t.me/share/url?url='+up.quote(u,safe='')+'&text='+up.quote(t,safe='')
             body+=(f'<article class="nw" id="a{nid}" data-id="{nid}" data-emb="{0 if (nid in NOEMB or not gh) else 1}" data-s="{html.escape(src)} · {d}" data-t="{html.escape(t)}" data-u="{html.escape(u)}"><div class="nm"><span class="nd">{d}</span><span class="ns">{html.escape(src)}</span></div>'
                    f'<a class="nt" href="{html.escape(u)}" target="_blank" rel="noopener">{html.escape(t)}</a><p class="nx">{html.escape(s)}</p>'
-                   f'<div class="nb"><a class="sb tg" href="{html.escape(tg)}" target="_blank" rel="noopener">텔레그램</a>{kk_btn(nid,gh)}<button type="button" class="sb cp">링크 복사</button></div><ul class="sm" hidden>'+''.join(f'<li>{html.escape(x)}</li>' for x in SUM[nid])+'</ul></article>')
+                   f'<div class="nb"><a class="sb tg" href="{html.escape(tg)}" target="_blank" rel="noopener">텔레그램</a>{kk_btn(nid,gh)}<button type="button" class="sb cp">링크 복사</button></div><ul class="sm" hidden>'+''.join(f'<li>{html.escape(x)}</li>' for x in SUM[nid])+f'</ul><p class="si0" hidden>{html.escape(IMP[nid])}</p></article>')
         body+='</div></section>'
     body+=('</div><section class="nview" aria-label="기사 보기"><div class="vh"><div><span class="vs"></span><b class="vt"></b></div><a class="vo" target="_blank" rel="noopener">원문 새 창 ↗</a></div>'
            '<div class="vb"><iframe class="vf" title="기사 원문" referrerpolicy="no-referrer"></iframe><div class="vx" hidden><p>이 언론사는 다른 사이트 안에서 기사를 보여주지 않도록 막아 두었습니다.</p><a class="vo2 sb" target="_blank" rel="noopener">원문 새 창으로 열기</a></div></div></section>'
-           '<aside class="nsum" aria-label="AI 요약"><h3>AI 요약</h3><p class="ss"></p><ul class="sl"></ul><p class="sn2">원문을 바탕으로 Claude가 정리한 요약입니다. 정확한 내용은 원문을 확인하십시오.</p></aside></div>')
+           '<aside class="nsum" aria-label="핵심요약"><h3>핵심요약</h3><p class="ss"></p><ul class="sl"></ul><p class="si"><b>▶ 시사점</b><span></span></p></aside></div>')
     body+='</main><div id="toast" role="status"></div>\n<footer class="w">기사 제목·링크는 각 언론사 원문 · 요약은 원문을 바탕으로 짧게 정리</footer>\n'
     js="""<script>{const T=document.getElementById('toast');let h;const toast=m=>{T.textContent=m;T.classList.add('on');clearTimeout(h);h=setTimeout(()=>T.classList.remove('on'),2200)};
 const copy=async s=>{try{await navigator.clipboard.writeText(s);return true}catch(e){const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}};

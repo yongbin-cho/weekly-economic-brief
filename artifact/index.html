@@ -288,7 +288,7 @@ main.news .lead{margin-bottom:-8px}
 @media(min-width:1061px){
 main.news.w{max-width:none;padding-inline:24px}
 main.news .lead{margin:18px 0 12px}
-.nwrap{display:grid;grid-template-columns:400px minmax(0,1fr) 340px;border:1px solid var(--bd2);height:calc(100vh - var(--toph,60px) - var(--navh,110px) - 56px);min-height:520px}
+.nwrap{display:grid;grid-template-columns:380px minmax(0,1fr) 400px;border:1px solid var(--bd2);height:calc(100vh - var(--toph,60px) - var(--navh,110px) - 56px);min-height:520px}
 .ncol{overflow:auto;border-right:1px solid var(--bd);padding:0 18px}
 .ncol .card{padding-top:18px!important}
 .ncol .sh h2{font-size:18px}.ncol .sh{padding-bottom:8px}
@@ -384,10 +384,21 @@ html{scroll-padding-top:calc(var(--toph,60px) + var(--navh,110px) + 16px)!import
 /* PC 화면: 표 제목 줄은 모두 가운데 정렬 (본문 칸 정렬은 그대로) */
 @media(min-width:1061px){thead th,thead th.c0{text-align:center!important}}
 html.pcview thead th,html.pcview thead th.c0{text-align:center!important}
+/* 뉴스 PC: 가운데 원문은 80% 배율로 넓게, 오른쪽 핵심요약 디자인 */
+.vb{overflow:hidden}.vf{width:125%;height:125%;transform:scale(.8);transform-origin:0 0}
+.nsum h3{margin:0 0 2px;font-size:15px;font-weight:800;letter-spacing:.04em;color:var(--cw)}
+.nsum .sl{list-style:none;padding:0;margin:0;display:block;font-size:14px;line-height:1.6}
+.nsum .sl li{position:relative;padding:9px 0 9px 16px;border-top:1px solid var(--bd)}
+.nsum .sl li:first-child{border-top:0;padding-top:2px}
+.nsum .sl li::before{content:'';position:absolute;left:2px;top:18px;width:6px;height:6px;border-radius:50%;background:var(--cw)}
+.nsum .sl li:first-child::before{top:11px}
+.nsum .si{margin:12px 0 0;padding:9px 12px;background:var(--cmbg);border-left:3px solid var(--cw);border-radius:0 6px 6px 0;font-size:14px;line-height:1.6;font-weight:600}
+.nsum .si b{display:block;color:var(--cw);font-size:13px;margin-bottom:2px}
+.nsum .si[hidden]{display:none}
 </style></head><body>
 <header class="top"><div class="w bar"><span class="brand"><nav aria-label="기간" class="per"><span aria-current="page" class="on">주간</span><a href="monthly.html">월간</a><a href="annual.html">연간</a></nav></span><span class="mid"><select aria-label="주차 선택" id="wkSel"><option selected="" value="2026-12-3">26년 12월 3주차</option></select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 </header>
-<div class="stk"><div class="w ttl"><h1 class="tabs"><span aria-current="page" class="tb on">주간 경제 동향</span><span aria-hidden="true" class="tsep">|</span><a class="tb" href="news.html?v=12211050">뉴스</a></h1></div><nav class="nv"><div class="w"><a href="#top3">핵심 요약</a><a href="#sec-equities">주식</a><a href="#sec-flows">수급</a><a href="#sec-bonds">채권</a><a href="#sec-fx">환율·원자재</a><a href="#sec-crypto">가상자산</a><a href="#sec-macro">거시</a><a href="#sec-realestate">부동산</a><a href="#sec-schedule">일정</a><a href="#sec-finance">업권별 동향</a></div></nav></div>
+<div class="stk"><div class="w ttl"><h1 class="tabs"><span aria-current="page" class="tb on">주간 경제 동향</span><span aria-hidden="true" class="tsep">|</span><a class="tb" href="news.html?v=12211056">뉴스</a></h1></div><nav class="nv"><div class="w"><a href="#top3">핵심 요약</a><a href="#sec-equities">주식</a><a href="#sec-flows">수급</a><a href="#sec-bonds">채권</a><a href="#sec-fx">환율·원자재</a><a href="#sec-crypto">가상자산</a><a href="#sec-macro">거시</a><a href="#sec-realestate">부동산</a><a href="#sec-schedule">일정</a><a href="#sec-finance">업권별 동향</a></div></nav></div>
 <main class="w">
 <section aria-label="이번 주 핵심" class="t3" id="top3"><b>이번 주 핵심</b><ol><li>AI 투자·추가 긴축 우려로 주초 급락 후 미 반도체 반등에 KOSPI +1.7%, S&amp;P500 +3.3%</li><li>근원 PPI 예상 상회로 연준 추가 인상 우려, 미국채 10Y 4.98%(+10.0bp)</li><li>연준 추가 인상 전망에 강달러, 원/달러 1,338.1원(+10.4원)</li></ol></section><p class="lead">종가 기준 · 변동은 전주말(12/11) 종가 대비</p>
 <section class="kg" id="kpi"><div class="k kup"><div class="kt">KOSPI<span>12/18</span></div><div class="kv">5,150.5</div><div class="kb"><b>+1.7%</b><i>전주말 대비</i><svg aria-hidden="true" viewbox="0 0 60 24"><polyline points="2.0,2.0 11.3,16.9 20.7,10.5 30.0,22.0 39.3,19.2 48.7,8.4 58.0,8.7"></polyline></svg></div></div><div class="k kup"><div class="kt">S&amp;P500<span>12/18</span></div><div class="kv">7,301.3</div><div class="kb"><b>+3.3%</b><i>전주말 대비</i><svg aria-hidden="true" viewbox="0 0 60 24"><polyline points="2.0,2.0 11.3,14.3 20.7,18.0 30.0,22.0 39.3,18.4 48.7,8.6 58.0,3.9"></polyline></svg></div></div><div class="k kup"><div class="kt">국고채 10Y<span>12/18</span></div><div class="kv">3.677%</div><div class="kb"><b>+3.5bp</b><i>전주말 대비</i><svg aria-hidden="true" viewbox="0 0 60 24"><polyline points="2.0,2.0 11.3,16.9 20.7,18.3 30.0,20.9 39.3,22.0 48.7,16.6 58.0,14.2"></polyline></svg></div></div><div class="k kup"><div class="kt">미국채 10Y<span>12/18</span></div><div class="kv">4.98%</div><div class="kb"><b>+10.0bp</b><i>전주말 대비</i><svg aria-hidden="true" viewbox="0 0 60 24"><polyline points="2.0,10.0 11.3,16.7 20.7,19.3 30.0,22.0 39.3,14.0 48.7,2.0 58.0,3.3"></polyline></svg></div></div><div class="k kup"><div class="kt">원/달러<span>12/18</span></div><div class="kv">1,338.1</div><div class="kb"><b>+10.4원</b><i>전주말 대비</i><svg aria-hidden="true" viewbox="0 0 60 24"><polyline points="2.0,20.2 11.3,18.1 20.7,22.0 30.0,6.0 39.3,2.0 48.7,5.8 58.0,10.6"></polyline></svg></div></div><div class="k kup"><div class="kt">WTI<span>12/18</span></div><div class="kv">81.3</div><div class="kb"><b>+5.2%</b><i>전주말 대비</i><svg aria-hidden="true" viewbox="0 0 60 24"><polyline points="2.0,2.0 11.3,18.5 20.7,17.4 30.0,22.0 39.3,14.8 48.7,4.8 58.0,5.6"></polyline></svg></div></div></section>
