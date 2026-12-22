@@ -155,6 +155,11 @@ TOP3=[]  # 주중(최종본 전): 비워 두면 박스는 유지하고 "—" 세
 _t3=[T(x) for x in TOP3] if TOP3 else ['—','—','—']
 top3='<section class="t3" id="top3" aria-label="이번 주 핵심"><b>이번 주 핵심</b><ol>'+''.join(f'<li>{x}</li>' for x in _t3)+'</ol></section>'
 TOPA='#top3'
+# ---- 업권별 주요 동향: 그 주 뉴스 기반이라 토요일 최종본에서만 채움 (사용자 지정, 26/12/22) ----
+# 주중(최종본 전)에는 FIN을 빈 dict로 두면 업권 9행이 모두 "—"로 표시됨
+FIN_ORDER=['보험','증권','자산운용','저축은행','리츠','PE','은행','가상자산','해외송금']
+FIN={}  # 예: {'보험':('주요 뉴스','업계 영향'), ...}
+fin_rows=''.join(f'<tr><th scope="row">{k}</th><td>{E(FIN.get(k,("—","—"))[0])}</td><td>{E(FIN.get(k,("—","—"))[1])}</td></tr>' for k in FIN_ORDER)
 css=open('style2.css').read()
 import chartlib as _cl; _per=_cl.per('주간')
 out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{if(sessionStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
@@ -191,7 +196,7 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 <section class="card" id="sec-schedule"><header class="sh"><span class="sn">08</span><h2>주요 일정·이벤트<span class="hu">(한국시간 기준)</span></h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">국가</th><th>일시</th><th>발표</th><th>결과</th><th>영향</th></tr></thead><tbody><tr><th scope="row" rowspan="1">한국</th><td class="dt">12/21</td><td class="ev">12월 1~20일 수출</td><td>788.6억달러(전년동기비 +83.5%) 사상 최대, 반도체 +237.3%</td><td>—</td></tr><tr><th scope="row" rowspan="2">미국</th><td class="dt">12/20(현지)</td><td class="ev">상원, 대중 반도체 수출통제 강화 법안 통과</td><td>첨단 AI 반도체의 중국 수출 통제 강화</td><td>12/21(현지) 반도체 장비주 약세</td></tr><tr><td class="dt">12/23 22:30</td><td class="ev">11월 개인소비지출(PCE) 물가</td><td>발표 예정(12월 연준 인상 후 첫 발표)</td><td>—</td></tr></tbody></table></div></section>
 <section class="card" id="sec-finance"><header class="sh"><span class="sn">09</span><h2>업권별 주요 동향</h2></header>
-<div class="tw"><table class="s ev"><colgroup><col style="width:88px"><col><col></colgroup><thead><tr><th class="c0">업권</th><th>주요 뉴스</th><th>업계 영향</th></tr></thead><tbody><tr><th scope="row">보험</th><td>27년 실손보험료 8~10% 인상 검토, 예보료율 인상안에 업계 반발</td><td>신규 가입자 보험료 부담 확대, 예보료 추가 부담 우려</td></tr><tr><th scope="row">증권</th><td>유동성비율 규제 전 49개 증권사로 확대(27년 1월 시행)</td><td>채무보증 많은 중소형사 유동성 확보 부담 증가</td></tr><tr><th scope="row">자산운용</th><td>삼성운용 ETF 점유율 39.0%로 1위 격차 확대</td><td>ETF 대형사 쏠림 심화, 배당·인컴형 상품 경쟁</td></tr><tr><th scope="row">저축은행</th><td>지역대출 한도 상향·대형사 주식한도 2배, 레버리지 투자 규제</td><td>대출·투자 여력 확대, 고위험 상품 투자는 제약</td></tr><tr><th scope="row">리츠</th><td>리츠 자산 130조원 돌파, 5년간 법령 위반 812건</td><td>시장 확대 속 감독 강화 압력</td></tr><tr><th scope="row">PE</th><td>홈플러스 사태로 차입한도 축소 입법, MBK 등 일본 투자 확대</td><td>국내 규제 강화로 해외·반도체 소부장 투자 이동</td></tr><tr><th scope="row">은행</th><td>코픽스 3.74%로 2년 11개월 만에 최고, 예금금리 인상 경쟁</td><td>대출금리 상승 압력, 예대금리차 축소</td></tr><tr><th scope="row">가상자산</th><td>5대 거래소 주간 거래대금 12.3조원(△38.6%), 2종 상장폐지</td><td>거래 위축 지속, 업비트 점유율 59.2%(△2.4%p)</td></tr><tr><th scope="row">해외송금</th><td>외국환거래법 개정 시행, 이나인페이 해킹에 IPO 27년 1월 연기</td><td>한패스 송금 증가, 은행권 스테이블코인 송금 준비로 경쟁 재편</td></tr></tbody></table></div></section>
+<div class="tw"><table class="s ev"><colgroup><col style="width:88px"><col><col></colgroup><thead><tr><th class="c0">업권</th><th>주요 뉴스</th><th>업계 영향</th></tr></thead><tbody>{fin_rows}</tbody></table></div></section>
 </main>
 <footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC) · CoinGecko(스테이블코인 시가총액) · 한국은행 ECOS(국고채·원/달러 15:30 종가·기준금리·CPI) · FRED(미국채·연방기금금리·CPI) · 다음 금융(투자자별 매매) · 한국부동산원·KB부동산 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색으로 표시</footer>
 <script>{{const n=document.querySelector('.nv');const f=()=>document.documentElement.style.setProperty('--navh',n.offsetHeight+'px');f();addEventListener('resize',f);}}</script>
