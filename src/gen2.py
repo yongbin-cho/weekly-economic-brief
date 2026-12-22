@@ -150,10 +150,11 @@ SUM_BD="국고채는 연휴 앞 미 국채금리·유가 추가 상승이 제한
 SUM_FX="원/달러는 반도체 기업 달러 매도에 [[원/달러:v]]원([[원/달러]]). WTI는 이란의 유조선 공격 확대에 [[WTI]], 금은 미 국채금리 5% 상회에 [[국제 금]]."
 SUM_CR="BTC는 현물 ETF 유출과 이란발 긴장에 [[BTC]]. USDC 시가총액은 [[USDC 시가총액:v]]억달러([[USDC 시가총액]]), USDT는 12/21 값 집계 전."
 # ---- 맨 위 '이번 주 핵심' 3줄: 시장 숫자는 같은 자리표시자 사용 ----
-TOP3=[]  # 주중(최종본 전): 박스 숨김, 토요일 최종본에서 작성
-# TOP3가 비어 있으면(주중, 최종본 전) 박스를 숨기고 '핵심 요약' 바로가기는 지표 카드로 감
-top3='' if not TOP3 else '<section class="t3" id="top3" aria-label="이번 주 핵심"><b>이번 주 핵심</b><ol>'+''.join(f'<li>{T(x)}</li>' for x in TOP3)+'</ol></section>'
-TOPA='#top3' if TOP3 else '#kpi'
+TOP3=[]  # 주중(최종본 전): 비워 두면 박스는 유지하고 "—" 세 줄 표시, 토요일 최종본에서 작성
+# 사용자 지정(26/12/22): 주중에도 '이번 주 핵심' 박스는 항상 보이고, 최종본 전에는 "—"로 비워 둠
+_t3=[T(x) for x in TOP3] if TOP3 else ['—','—','—']
+top3='<section class="t3" id="top3" aria-label="이번 주 핵심"><b>이번 주 핵심</b><ol>'+''.join(f'<li>{x}</li>' for x in _t3)+'</ol></section>'
+TOPA='#top3'
 css=open('style2.css').read()
 import chartlib as _cl; _per=_cl.per('주간')
 out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{if(sessionStorage.getItem('wbTheme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
