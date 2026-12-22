@@ -73,29 +73,29 @@ for k,v in FL_RAW.items():
     FL.append((k,"다음 금융",e,0,"—" if nodata(e) else f"{sgn(s,0)}",s<0,FL_R[k],True))
 
 BD=[("국고채 3Y","한국은행",[3.674,3.555,3.543,3.528,D,D,D,D],3,
- "크리스마스 연휴 앞 미 국채 방향성 부재·유가 약세"),
+ "미 국채금리·유가 추가 상승 제한, 원화 강세"),
 ("국고채 10Y","한국은행",[3.841,3.642,3.677,3.671,D,D,D,D],3,
- "미 국채 방향성 부재·유가 약세로 소폭 하락"),
+ "연휴 앞 미 국채 방향성 부재, 원화 강세로 소폭 하락"),
 ("국고채 30Y","한국은행",[3.887,3.801,3.886,3.873,D,D,D,D],3,
- "미 국채 방향성 부재·유가 약세로 장기물 강세"),
-("미국채 3Y","미 재무부",[4.74,4.72,4.82,D,D,D,D,D],2,
- "12/21 값 미확인"),
+ "연휴 앞 미 국채 방향성 부재, 원화 강세로 장기물 강세"),
+("미국채 3Y","미 재무부",[4.74,4.72,4.82,4.86,D,D,D,D],2,
+ "11월 PCE 발표 앞 연준 추가 인상 베팅"),
 ("미국채 10Y","미 재무부",[4.93,4.88,4.98,5.02,D,D,D,D],2,
  "11월 PCE 발표 앞 긴축 우려, 2주 만에 5% 재돌파"),
 ("미국채 30Y","미 재무부",[5.31,5.26,5.37,5.41,D,D,D,D],2,
  "PCE 발표 앞 긴축 우려에 장기물 약세")]
 FX=[("원/달러","한국은행",[1324.8,1327.7,1338.1,1332.4,D,D,D,D],1,
  "반도체 기업 달러 매도·원화 환전 대기 수요"),
-("WTI","Yahoo Finance",[82.40,77.20,81.25,D,D,D,D,D],1,
- "12/21 결산가 미확인"),
-("국제 금","Yahoo Finance",[3665.80,3743.70,3677.90,D,D,D,D,D],1,
- "12/21 결산가 미확인")]
+("WTI","Yahoo Finance",[82.40,77.20,81.25,81.67,D,D,D,D],1,
+ "이란의 유조선 공격 확대·후티 반군의 사우디 시설 공격"),
+("국제 금","Yahoo Finance",[3665.80,3743.70,3677.90,3635.90,D,D,D,D],1,
+ "연준 추가 인상 베팅에 미국채 10Y 5% 상회, 3주 만에 최저")]
 
 for L in (EQ,BD,FX):
     for r in L: del r[2][1]
-CR=[("BTC","Yahoo Finance",[59535.66,D,45702.83,D,D,D,D,D],0,"12/21(UTC) 종가 확정 후 반영"),
+CR=[("BTC","Yahoo Finance",[59535.66,D,45702.83,44983.71,D,D,D,D],0,"현물 ETF 주간 9억달러 유출, 이란 해상봉쇄 대응 예고에 위험회피"),
 ("USDT 시가총액","CoinGecko",[1735.19,D,1700.54,D,D,D,D,D],1,"12/21 값은 12/22 집계 후 반영"),
-("USDC 시가총액","CoinGecko",[691.30,D,691.91,D,D,D,D,D],1,"12/21 값은 12/22 집계 후 반영")]
+("USDC 시가총액","CoinGecko",[691.30,D,691.91,690.93,D,D,D,D],1,"시가총액 소폭 감소(별도 원인 보도 없음)")]
 for r in CR: del r[2][1]
 CHG={}; LV={}; FLP={}; FLS={}  # 표에서 계산한 변동·수준 값 — 요약 문장은 이 값만 끌어다 씀
 def pct_rows(rows,kind):
@@ -134,7 +134,7 @@ def spark(vals,neg):
     pts=' '.join(f'{2+56*i/(n-1):.1f},{22-20*(x-lo)/r:.1f}' for i,x in enumerate(xs))
     return f'<svg viewBox="0 0 60 24" aria-hidden="true"><polyline points="{pts}"/></svg>'
 KPI=[("KOSPI","12/21",EQ[0],'pct',1,''),("S&P500","12/21",EQ[2],'pct',1,''),("국고채 10Y","12/21",BD[1],'bp',3,'%'),
-     ("미국채 10Y","12/21",BD[4],'bp',2,'%'),("원/달러","12/21",FX[0],'won',1,''),("WTI","12/18",FX[1],'pct',1,'')]
+     ("미국채 10Y","12/21",BD[4],'bp',2,'%'),("원/달러","12/21",FX[0],'won',1,''),("WTI","12/21",FX[1],'pct',1,'')]
 kpi=''
 for lab,dt,r,kind,dp,suf in KPI:
     vals=r[2]; lv=last(vals)
@@ -146,9 +146,9 @@ for lab,dt,r,kind,dp,suf in KPI:
 # ---- 주간 요약 문장: 시장 숫자는 반드시 자리표시자로 씀 (T() 설명 참고) ----
 SUM_EQ="연말 배당 수요에 기관 매수가 몰리고 CES 2027 로봇 기대에 현대차가 급등하며 KOSPI [[KOSPI]](12/21). 미국은 AI 관련주 강세에 S&P500 [[S&P500]], 대중 반도체 수출통제 강화 법안에 반도체주는 약세."
 SUM_FL="12/21 코스피에서 외국인은 [[KOSPI 외국인:s]], 기관은 [[KOSPI 기관:s]]. 코스닥은 외국인 [[KOSDAQ 외국인:s]], 기관 [[KOSDAQ 기관:s]]."
-SUM_BD="국고채는 크리스마스 연휴 앞 미 국채 방향성 부재와 유가 약세로 소폭 하락(3Y [[국고채 3Y]], 10Y [[국고채 10Y]]). 미국채 10Y는 11월 PCE 발표 앞 긴축 우려에 [[미국채 10Y:v]]%로 5% 재돌파."
-SUM_FX="원/달러는 반도체 기업 달러 매도에 [[원/달러:v]]원([[원/달러]]). WTI·국제 금은 12/21 결산가 확인 후 반영."
-SUM_CR="BTC와 스테이블코인 시가총액은 12/21(UTC) 하루가 끝난 뒤 반영."
+SUM_BD="국고채는 연휴 앞 미 국채금리·유가 추가 상승이 제한되고 원화가 강세를 보이며 소폭 하락(3Y [[국고채 3Y]], 10Y [[국고채 10Y]]). 미국채 10Y는 11월 PCE 발표 앞 긴축 우려에 [[미국채 10Y:v]]%로 5% 재돌파."
+SUM_FX="원/달러는 반도체 기업 달러 매도에 [[원/달러:v]]원([[원/달러]]). WTI는 이란의 유조선 공격 확대에 [[WTI]], 금은 미 국채금리 5% 상회에 [[국제 금]]."
+SUM_CR="BTC는 현물 ETF 유출과 이란발 긴장에 [[BTC]]. USDC 시가총액은 [[USDC 시가총액:v]]억달러([[USDC 시가총액]]), USDT는 12/21 값 집계 전."
 # ---- 맨 위 '이번 주 핵심' 3줄: 시장 숫자는 같은 자리표시자 사용 ----
 TOP3=[]  # 주중(최종본 전): 박스 숨김, 토요일 최종본에서 작성
 # TOP3가 비어 있으면(주중, 최종본 전) 박스를 숨기고 '핵심 요약' 바로가기는 지표 카드로 감
@@ -168,7 +168,7 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 <main class="w">
 {top3}
 <section id="kpi" class="kg">{kpi}</section>
-<p class="basis">국내 지표는 12/21(월) 종가, 미국 지표는 12/21(현지) 종가까지 반영 · WTI·국제 금·BTC·스테이블코인·미국채 3Y는 12/21 값 확인 전</p>
+<p class="basis">국내 지표는 12/21(월) 종가, 미국 지표는 12/21(현지) 종가까지 반영 · USDT 시가총액은 12/21 값 집계 전</p>
 {sec("sec-equities","01","주식시장","단위: pt, %",table(eq_rows,"전주말<br>대비")+summary(T(SUM_EQ)))}
 {sec("sec-flows","02","국내 증시 수급","단위: 억원",table(fl_rows,"12/21~25<br>누적").replace("전주말<span></span>","전주말<span>12/14~18 누적</span>",1)+summary(T(SUM_FL)))}
 {sec("sec-bonds","03","채권시장","단위: %, bp",table(bd_rows,"전주말<br>대비")+summary(T(SUM_BD)))}
@@ -188,7 +188,7 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 <tr><th scope="row">매수우위지수 <em>기준 100</em></th><td>—</td><td>44.4 <span class="dn">(△2.5p)</span></td><td class="rs">집값 하락 전환에 매수 심리 위축</td></tr>
 </tbody></table></div><p class="note">매수우위지수는 KB부동산만 집계 · 12/14 조사분 미확인으로 12/7 조사분 표시</p></section>
 <section class="card" id="sec-schedule"><header class="sh"><span class="sn">08</span><h2>주요 일정·이벤트<span class="hu">(한국시간 기준)</span></h2></header>
-<div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">국가</th><th>일시</th><th>발표</th><th>결과</th><th>영향</th></tr></thead><tbody><tr><th scope="row" rowspan="1">한국</th><td class="dt">12/21</td><td class="ev">12월 1~20일 수출</td><td>788.6억달러(+83.5%) 사상 최대, 반도체 +237.3%</td><td>—</td></tr><tr><th scope="row" rowspan="2">미국</th><td class="dt">12/20(현지)</td><td class="ev">상원, 대중 반도체 수출통제 강화 법안 통과</td><td>첨단 AI 반도체의 중국 수출 통제 강화</td><td>12/21(현지) 반도체 장비주 약세</td></tr><tr><td class="dt">12/23 22:30</td><td class="ev">11월 개인소비지출(PCE) 물가</td><td>발표 예정(12월 연준 인상 후 첫 발표)</td><td>—</td></tr></tbody></table></div></section>
+<div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">국가</th><th>일시</th><th>발표</th><th>결과</th><th>영향</th></tr></thead><tbody><tr><th scope="row" rowspan="1">한국</th><td class="dt">12/21</td><td class="ev">12월 1~20일 수출</td><td>788.6억달러(전년동기비 +83.5%) 사상 최대, 반도체 +237.3%</td><td>—</td></tr><tr><th scope="row" rowspan="2">미국</th><td class="dt">12/20(현지)</td><td class="ev">상원, 대중 반도체 수출통제 강화 법안 통과</td><td>첨단 AI 반도체의 중국 수출 통제 강화</td><td>12/21(현지) 반도체 장비주 약세</td></tr><tr><td class="dt">12/23 22:30</td><td class="ev">11월 개인소비지출(PCE) 물가</td><td>발표 예정(12월 연준 인상 후 첫 발표)</td><td>—</td></tr></tbody></table></div></section>
 <section class="card" id="sec-finance"><header class="sh"><span class="sn">09</span><h2>업권별 주요 동향</h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:88px"><col><col></colgroup><thead><tr><th class="c0">업권</th><th>주요 뉴스</th><th>업계 영향</th></tr></thead><tbody><tr><th scope="row">보험</th><td>27년 실손보험료 8~10% 인상 검토, 예보료율 인상안에 업계 반발</td><td>신규 가입자 보험료 부담 확대, 예보료 추가 부담 우려</td></tr><tr><th scope="row">증권</th><td>유동성비율 규제 전 49개 증권사로 확대(27년 1월 시행)</td><td>채무보증 많은 중소형사 유동성 확보 부담 증가</td></tr><tr><th scope="row">자산운용</th><td>삼성운용 ETF 점유율 39.0%로 1위 격차 확대</td><td>ETF 대형사 쏠림 심화, 배당·인컴형 상품 경쟁</td></tr><tr><th scope="row">저축은행</th><td>지역대출 한도 상향·대형사 주식한도 2배, 레버리지 투자 규제</td><td>대출·투자 여력 확대, 고위험 상품 투자는 제약</td></tr><tr><th scope="row">리츠</th><td>리츠 자산 130조원 돌파, 5년간 법령 위반 812건</td><td>시장 확대 속 감독 강화 압력</td></tr><tr><th scope="row">PE</th><td>홈플러스 사태로 차입한도 축소 입법, MBK 등 일본 투자 확대</td><td>국내 규제 강화로 해외·반도체 소부장 투자 이동</td></tr><tr><th scope="row">은행</th><td>코픽스 3.74%로 2년 11개월 만에 최고, 예금금리 인상 경쟁</td><td>대출금리 상승 압력, 예대금리차 축소</td></tr><tr><th scope="row">가상자산</th><td>5대 거래소 주간 거래대금 12.3조원(△38.6%), 2종 상장폐지</td><td>거래 위축 지속, 업비트 점유율 59.2%(△2.4%p)</td></tr><tr><th scope="row">해외송금</th><td>외국환거래법 개정 시행, 이나인페이 해킹에 IPO 27년 1월 연기</td><td>한패스 송금 증가, 은행권 스테이블코인 송금 준비로 경쟁 재편</td></tr></tbody></table></div></section>
 </main>
