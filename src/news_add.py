@@ -65,7 +65,8 @@ def build(out,gh=False):
     head,rest=out.split('<main class="w">',1)
     scripts=rest[rest.index('<script>'):]
     head=re.sub(r'<div class="w intro">.*?</div></header>','<div class="w intro"><h1 class="tabs"><a class="tb" href="index.html">주간 경제 동향</a><span class="tsep" aria-hidden="true">|</span><span class="tb on" aria-current="page">뉴스</span></h1><p class="ml">'+NEWS_PERIOD+' 주요 기사 · '+('기사별로 텔레그램·카카오톡 바로 보내기' if N else '이번 주 기사는 토요일 최종본에서 정리')+'</p></div></header>',head,flags=re.S)
-    nav='<nav class="nv"><div class="w">'+''.join(f'<a href="#n-{i}">{c}</a>' for i,c in enumerate(CATS))+'</div></nav>'
+    _show=[(i,c) for i,c in enumerate(CATS) if (not N) or any(x[1]==c for x in N)]  # 기사 없는 분류는 메뉴에서 뺌
+    nav='<nav class="nv"><div class="w">'+''.join(f'<a href="#n-{i}">{c}</a>' for i,c in _show)+'</div></nav>'
     head=re.sub(r'<nav class="nv">.*?</nav>',nav,head,flags=re.S)
     head=head.replace('<title>주간 경제 동향 · ','<title>주간 경제 뉴스 · ',1)
     body='<main class="w news"><div class="nwrap"><div class="ncol">'
@@ -75,7 +76,8 @@ def build(out,gh=False):
             body+=f'<section class="card" id="n-{i}"><header class="sh"><span class="sn">{i+1:02d}</span><h2>{c}</h2></header><div class="nl"><p class="nx">—</p></div></section>'
             continue
         if not items: continue
-        body+=f'<section class="card" id="n-{i}"><header class="sh"><span class="sn">{i+1:02d}</span><h2>{c}<span class="hu">({len(items)}건)</span></h2></header><div class="nl">'
+        _no=[k for k,_ in _show].index(i)+1
+        body+=f'<section class="card" id="n-{i}"><header class="sh"><span class="sn">{_no:02d}</span><h2>{c}<span class="hu">({len(items)}건)</span></h2></header><div class="nl">'
         for d,_,src,t,s,u in items:
             nid=N.index((d,_,src,t,s,u))
             tg='https://t.me/share/url?url='+up.quote(u,safe='')+'&text='+up.quote(t,safe='')
