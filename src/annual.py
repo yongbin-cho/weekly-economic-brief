@@ -18,6 +18,8 @@ def sgn(x, dp, unit=''):
 
 # 월말 종가: [25년말, 1월 … 11월, 12/18]
 M = ['전년말', '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', ASOF]
+LAST = {'미국채 3Y': '12/21', '미국채 10Y': '12/21', 'BTC': '12/21'}   # 현재 값이 ASOF보다 이른 지표의 실제 기준일
+LB = lambda k: LAST.get(k, ASOF)
 S = {
  "KOSPI":   ("Yahoo Finance", 1, 'pct', [4214.17, 5224.36, 6244.13, 5052.46, 6598.87, 8476.15, 8476.48, 6595.45, 6820.02, 6838.04, 5730.74, 5221.17, 5173.41]),
  "S&P500":  ("Yahoo Finance", 1, 'pct', [6845.50, 6939.03, 6878.88, 6528.52, 7209.01, 7580.06, 7499.36, 7489.72, 7686.14, 7651.54, 7580.07, 7344.73, 7318.07]),
@@ -62,9 +64,10 @@ def spark(vals):
 kpi = ''
 for lab, dp, suf in (("KOSPI", 1, ''), ("S&P500", 1, ''), ("국고채 10Y", 3, '%'), ("미국채 10Y", 2, '%'), ("원/달러", 1, ''), ("WTI", 1, '')):
     src, _, kind, v = S[lab]; t = chg(kind, v); cl = ' kdn' if t.startswith('△') else (' kup' if t.startswith('+') else '')
-    kpi += f'<div class="k{cl}"><div class="kt">{E(lab)}<span>{ASOF}</span></div><div class="kv">{f(v[-1], dp)}{suf}</div><div class="kb"><b>{t}</b><i>전년말 대비</i>{spark(v)}</div></div>'
+    kpi += f'<div class="k{cl}"><div class="kt">{E(lab)}<span>{LB(lab)}</span></div><div class="kv">{f(v[-1], dp)}{suf}</div><div class="kb"><b>{t}</b><i>전년말 대비</i>{spark(v)}</div></div>'
 
-P = lambda k: list(zip(M, S[k][3]))
+P = lambda k: list(zip(M[:-1] + [LB(k)], S[k][3]))
+MK = lambda k: [(m, m) for m in M[:-1] + [LB(k)]]
 QM = ['전년말', '3월', '6월', '9월', ASOF]
 MM = [(m, m) for m in M]   # 전년말·1~12월 모든 시점 값과 시점 이름
 CH = [
@@ -85,7 +88,7 @@ CH = [
  chartlib.chart("미국채 10Y", "%", P("미국채 10Y"), [
   ("2월", "dn", "2월 △29.0bp", "고용·소비 지표 부진에 연준 인하 기대 확산"),
   ("9월", "up", "9월 +54.0bp", "유가발 물가 급등에 3년 2개월 만에 연준 인상"),
-  (ASOF, "up", "12/9 연준 추가 인상", "물가 여전히 높아 긴축 지속")], dp=2, every=1, bar_label="전월말 대비 변동폭", mode='bp', marks=MM),
+  (LB("미국채 10Y"), "up", "12/9 연준 추가 인상", "물가 여전히 높아 긴축 지속")], dp=2, every=1, bar_label="전월말 대비 변동폭", mode='bp', marks=MK("미국채 10Y")),
  chartlib.chart("원/달러", "원", P("원/달러"), [
   ("3월", "up", "3월 +90.4원", "이란 전쟁 고유가·달러 강세에 1,530원, 17년 만에 최고"),
   ("6월", "up", "6월 말 1,549.4원", "외국인 주식 순매도와 엔화 약세에 1,550원 육박"),
@@ -102,7 +105,7 @@ CH = [
  chartlib.chart("BTC", "$", P("BTC"), [
   ("10월", "dn", "10월 △7.3%", "바이낸스 63억달러 해킹에 가상자산 투자심리 급랭"),
   ("11월", "dn", "11월 △23.1%", "연준 인상 우려·AI주 약세에 현물 ETF 62억달러 유출"),
-  (ASOF, "dn", "12월 4만달러대", "AI 발전에 암호체계 붕괴 우려 확산, 4만달러대 추락")], dp=0, every=1, bar_label="전월말 대비 등락률", marks=MM)]
+  (LB("BTC"), "dn", "12월 4만달러대", "AI 발전에 암호체계 붕괴 우려 확산, 4만달러대 추락")], dp=0, every=1, bar_label="전월말 대비 등락률", marks=MK("BTC"))]
 import macro
 macsec = macro.charts(ASOF, 4.25)
 flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
