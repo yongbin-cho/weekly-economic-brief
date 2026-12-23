@@ -42,7 +42,7 @@ def summary(t): return f'<p class="sum"><b>주간 요약</b>{t}</p>'
 
 # ---- data (종가) ----
 EQ=[("KOSPI","Yahoo Finance",[5221.17,5064.32,5150.48,5290.34,5173.41,5223.44,D,D],1,
- "12/22 미 대중 반도체 수출통제법 가결에 급락 후 12/23 미래대응기금 위탁운용 개시에 기관 매수로 반등"),
+ "12/22 미 대중 반도체 수출통제법 가결에 급락 후 12/23 미래대응기금 유입 기대 속 기관 매수에 반등"),
 ("KOSDAQ","Yahoo Finance",[736.55,707.88,746.92,759.19,744.27,740.53,D,D],1,
  "12/22 미 반도체 수출통제 우려에 장비주 약세, 12/23에도 반도체 장비·부품주 하락"),
 ("S&P500","Yahoo Finance",[7344.73,7066.17,7301.33,7349.16,7318.07,7378.44,D,D],1,
@@ -58,7 +58,7 @@ FL_RAW={  # [전월말 열, (삭제), 전주말 자리(PREV 합계로 대체), 1
  "KOSDAQ 기관":[288140004430,0,0,128500000000,-149900000000,-53600000000,D,D]}
 FL_R={
  "KOSPI 외국인":"미 추가 긴축 경계·반도체 수출통제법에 13거래일 순매도 후 12/23 소폭 순매수",
- "KOSPI 기관":"12/23 미래대응기금 위탁운용 개시에 투신·사모펀드 중심 순매수",
+ "KOSPI 기관":"12/23 미래대응기금 운용 개시일, 투신·사모펀드 중심 순매수",
  "KOSDAQ 외국인":"12/21~23 순매도, 반도체 장비주 약세(매도 원인 기사 미확인)",
  "KOSDAQ 기관":"12/21 순매수 후 12/22~23 순매도(원인 기사 미확인)"}
 for k in FL_RAW: del FL_RAW[k][1]
@@ -144,13 +144,13 @@ for lab,dt,r,kind,dp,suf in KPI:
     kpi+=f'<div class="k{" kdn" if ch<0 else (" kup" if ch>0 else "")}"><div class="kt">{lab}<span>{dt}</span></div><div class="kv">{f(lv,dp)}{suf}</div><div class="kb"><b>{txt}</b><i>전주말 대비</i>{spark(vals,ch<0)}</div></div>'
 
 # ---- 주간 요약 문장: 시장 숫자는 반드시 자리표시자로 씀 (T() 설명 참고) ----
-SUM_EQ="KOSPI는 12/22 미 하원의 대중 반도체 수출통제법 가결에 급락했으나 12/23 미래대응기금 위탁운용 개시에 기관 매수가 들어오며 반등, 주간 [[KOSPI]]. 미국은 12/23 미·중 무역휴전 6개월 연장에 반도체주가 반등하며 S&P500 [[S&P500]], NASDAQ [[NASDAQ]]."
+SUM_EQ="KOSPI는 12/22 미 하원의 대중 반도체 수출통제법 가결에 급락했으나 12/23 미래대응기금 운용 개시로 유입 기대가 커진 가운데 기관 매수가 들어오며 반등, 주간 [[KOSPI]]. 미국은 12/23 미·중 무역휴전 6개월 연장에 반도체주가 반등하며 S&P500 [[S&P500]], NASDAQ [[NASDAQ]]."
 SUM_FL="12/21~23 코스피에서 외국인은 [[KOSPI 외국인:s]], 기관은 [[KOSPI 기관:s]]. 코스닥은 외국인 [[KOSDAQ 외국인:s]], 기관 [[KOSDAQ 기관:s]]."
 SUM_BD="국고채는 12/22 반도체 수출통제법발 증시 급락에 안전자산 선호가 커지며 하락(3Y [[국고채 3Y]], 10Y [[국고채 10Y]]). 미국채 10Y는 연준 추가 인상 전망에 12/21 [[미국채 10Y:v]]%로 5% 재돌파."
 SUM_FX="원/달러는 [[원/달러:v]]원([[원/달러]]). WTI는 12/22 중동 충돌 격화에 3주 만에 최고였다가 12/23 트럼프의 이란 추가 공격 계획 부인에 반락해 [[WTI]], 금은 연준 추가 인상 베팅에 [[국제 금]]."
 SUM_CR="BTC는 현물 ETF 유출과 이란발 긴장에 12/21까지 [[BTC]]. USDC 시가총액은 [[USDC 시가총액:v]]억달러([[USDC 시가총액]]), USDT는 12/21 값 미확인."
 # ---- 맨 위 '이번 주 핵심' 3줄: 시장 숫자는 같은 자리표시자 사용 ----
-TOP3=["미 대중 반도체 수출통제법 가결에 12/22 KOSPI △2.2%, 미래기금 매수에 반등해 주간 [[KOSPI]]",
+TOP3=["미 대중 반도체 수출통제법 가결에 12/22 KOSPI △2.2%, 미래기금 유입 기대에 반등, 주간 [[KOSPI]]",
       "연준 추가 인상 전망에 미국채 10Y [[미국채 10Y:v]]%로 5% 재돌파, 근원 PCE 3.4%로 3년래 최고",
       "미·중 무역휴전 7/10까지 6개월 연장에 12/23 NASDAQ +1.1%, 반도체주 반등"]
 # 사용자 지정(26/12/22): 핵심 3줄·업권별 동향·뉴스는 지표 업데이트 때마다 그 주 기사로 함께 갱신, 더 중요한 기사가 나오면 교체.
@@ -205,7 +205,7 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 <tr><th scope="row">매수우위지수 <em>기준 100</em></th><td>—</td><td>42.3 <span class="dn">(△2.1p)</span></td><td class="rs">집값 하락 전환에 매수 심리 위축, 4주 연속 하락</td></tr>
 </tbody></table></div><p class="note">매수우위지수는 KB부동산만 집계 · 12/21 조사분은 12/24 이후 발표</p></section>
 <section class="card" id="sec-schedule"><header class="sh"><span class="sn">08</span><h2>주요 일정·이벤트<span class="hu">(한국시간 기준)</span></h2></header>
-<div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">국가</th><th>일시</th><th>발표</th><th>결과</th><th>영향</th></tr></thead><tbody><tr><th scope="row" rowspan="2">한국</th><td class="dt">12/21</td><td class="ev">12월 1~20일 수출</td><td>788.6억달러(전년동기비 +83.5%) 사상 최대, 반도체 +237.3%</td><td>—</td></tr><tr><td class="dt">12/23</td><td class="ev">미래대응기금 여유자금 위탁운용 개시</td><td>여유자금 129.2조원, 주식 목표 비중 15.2%</td><td>투신·사모 순매수에 KOSPI +1.0% 반등</td></tr><tr><th scope="row" rowspan="4">미국</th><td class="dt">12/20~21(현지)</td><td class="ev">상·하원, 대중 반도체 수출통제 강화법 가결</td><td>하원 331대 0 가결, 대통령 서명만 남음</td><td>12/22 KOSPI △2.2%, SK하이닉스 △5.2%</td></tr><tr><td class="dt">12/22(현지)</td><td class="ev">S&amp;P글로벌, 엔비디아 신용등급 강등</td><td>AA→AA-, 내부통제 중대 결함·수출통제 위반 조사</td><td>엔비디아 △4.6%, 필라델피아 반도체지수 △4.6%</td></tr><tr><td class="dt">12/23 22:30</td><td class="ev">11월 개인소비지출(PCE) 물가</td><td>전년동월비 3.8%(예상 3.7%), 근원 3.4% 3년래 최고</td><td>CME 1월 인상 확률 83→85%로 상승</td></tr><tr><td class="dt">12/23(현지)</td><td class="ev">미·중 무역휴전 6개월 연장</td><td>27/1/10 만료→7/10까지, 현 관세 수준 유지</td><td>뉴욕 3대 지수 상승, NASDAQ +1.1%</td></tr></tbody></table></div></section>
+<div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">국가</th><th>일시</th><th>발표</th><th>결과</th><th>영향</th></tr></thead><tbody><tr><th scope="row" rowspan="2">한국</th><td class="dt">12/21</td><td class="ev">12월 1~20일 수출</td><td>788.6억달러(전년동기비 +83.5%) 사상 최대, 반도체 +237.3%</td><td>—</td></tr><tr><td class="dt">12/23</td><td class="ev">미래대응기금 여유자금 위탁운용 개시</td><td>여유자금 129.2조원, 주식 목표 비중 15.2%</td><td>개시일 KOSPI +1.0%, 기관 9,583억원 순매수</td></tr><tr><th scope="row" rowspan="4">미국</th><td class="dt">12/20~21(현지)</td><td class="ev">상·하원, 대중 반도체 수출통제 강화법 가결</td><td>하원 331대 0 가결, 대통령 서명만 남음</td><td>12/22 KOSPI △2.2%, SK하이닉스 △5.2%</td></tr><tr><td class="dt">12/22(현지)</td><td class="ev">S&amp;P글로벌, 엔비디아 신용등급 강등</td><td>AA→AA-, 내부통제 중대 결함·수출통제 위반 조사</td><td>엔비디아 △4.6%, 필라델피아 반도체지수 △4.6%</td></tr><tr><td class="dt">12/23 22:30</td><td class="ev">11월 개인소비지출(PCE) 물가</td><td>전년동월비 3.8%(예상 3.7%), 근원 3.4% 3년래 최고</td><td>CME 1월 인상 확률 83→85%로 상승</td></tr><tr><td class="dt">12/23(현지)</td><td class="ev">미·중 무역휴전 6개월 연장</td><td>27/1/10 만료→7/10까지, 현 관세 수준 유지</td><td>뉴욕 3대 지수 상승, NASDAQ +1.1%</td></tr></tbody></table></div></section>
 <section class="card" id="sec-finance"><header class="sh"><span class="sn">09</span><h2>업권별 주요 동향</h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:88px"><col><col></colgroup><thead><tr><th class="c0">업권</th><th>주요 뉴스</th><th>업계 영향</th></tr></thead><tbody>{fin_rows}</tbody></table></div></section>
 </main>
