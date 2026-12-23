@@ -1,6 +1,7 @@
 # 서울 아파트 매매·전세 가격 추이 (월간·분기·반기·연간 공용)
 # 출처: 한국부동산원 전국주택가격동향조사(월간, 매달 15일 전후 발표)·주간아파트가격동향(매주 목요일 발표)
-# 선: 기간 시작점 대비 누적 변동률(%, 월·주 변동률을 복리로 누적), 막대: 그 달(주) 발표 변동률
+# 선: 기간 시작점 대비 누적 변동률(월·주 상승률을 이어서 누적), 막대: 그 달(주) 발표 상승률
+# KB부동산 월간 주택가격동향(매월 중순 조사 기준)도 같은 방식으로 나란히 그림
 import math
 import chartlib
 E = chartlib.E
@@ -10,6 +11,10 @@ M_LABEL = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월
 SALE = [1.07, 0.74, 0.34, 0.55, 1.06, 1.21, 1.27, 1.05, 0.74, 0.54, 0.24]
 JEON = [0.58, 0.41, 0.56, 0.82, 1.15, 1.37, 1.28, 0.95, 0.80, 0.76, 0.69]
 LAST_M = len(SALE)   # 발표된 마지막 달(11월 = 11)
+
+# ---- KB부동산 월간 주택가격동향: 서울 아파트 매매·전세가격 전월 대비 변동률(%) — 26년 1~11월 (매월 중순 조사 기준) ----
+KB_SALE = [0.87, 1.34, 1.43, 1.00, 0.83, 1.07, 1.05, 1.14, 1.13, 0.61, 0.68]
+KB_JEON = [0.47, 0.59, 0.75, 0.86, 0.83, 1.43, 1.34, 1.10, 1.00, 0.50, 0.77]
 
 # ---- 주간: 서울 아파트 매매·전세가격지수 전주 대비 변동률(%) — (조사 기준일, 매매, 전세) ----
 WEEK = {
@@ -35,22 +40,32 @@ EV_JEON = {
  "11월": ("", "11월 0.69%", "역세권·대단지 임차수요 지속, 매매보다 상승폭 커"),
 }
 
+# KB 그래프 사건: KB부동산 발표와 그 발표를 옮긴 기사에 나온 원인만 씀
+KB_EV_SALE = {
+ "3월": ("up", "3월 1.43% (연중 최고)", "고가 단지 급매 속 15억 이하 중저가 단지 강세"),
+ "10월": ("dn", "10월 0.61% (연중 최저)", "세제개편안 발표 뒤 고가 단지 약세, 강남·서초 하락"),
+}
+KB_EV_JEON = {
+ "6월": ("up", "6월 1.43% (연중 최고)", "전세 매물 부족에 도봉·송파·은평 등 급등"),
+}
+
 def _ev(table, labels, pick):
     return [(l, *table[l]) for l in labels if l in table and l in pick]
 
-def monthly_section(num, a, b, base_label, pick_sale, pick_jeon, note_extra=''):
+def monthly_section(num, a, b, base_label, pick_sale, pick_jeon, pick_kb=((), ()), note_extra=''):
     """a: 시작 월 인덱스(0=전년말, 6=6월말 …), b: 끝 월 인덱스(12면 ASOF) — 발표된 달(11월)까지만 그림"""
     now = b > LAST_M; b = min(b, LAST_M)
     labels = [base_label] + M_LABEL[a:b]
-    s, j = SALE[a:b], JEON[a:b]
-    cs, cj = cum(s), cum(j)
     mk = [(l, l) for l in labels]
-    ch = [chartlib.chart("서울 아파트 매매가격", f"%, {base_label} 대비 누적", list(zip(labels, cs)), _ev(EV_SALE, labels[1:], pick_sale),
-                         dp=2, bar_label="월간 변동률", mode='pp', marks=mk, line_label='누적 변동률', bars=s, bar_unit='%'),
-          chartlib.chart("서울 아파트 전세가격", f"%, {base_label} 대비 누적", list(zip(labels, cj)), _ev(EV_JEON, labels[1:], pick_jeon),
-                         dp=2, bar_label="월간 변동률", mode='pp', marks=mk, line_label='누적 변동률', bars=j, bar_unit='%')]
-    note = (f"한국부동산원 월간 주택가격동향(서울 아파트) · 선은 {base_label} 대비 누적, 막대는 그 달 변동률 · 누적은 발표 변동률을 복리로 계산한 값(부동산원 발표 누적과 소폭 차이 가능)"
-            + (" · 12월분은 27년 1월 중순 발표 예정, 12월 주간 매매가격은 11/30부터 3주 연속 하락(12/14 △0.10%)" if now else "") + note_extra)
+    def one(title, rates, table, pick):
+        return chartlib.chart(title, f"%, {base_label} 대비 누적", list(zip(labels, cum(rates))), _ev(table, labels[1:], pick),
+                              dp=2, bar_label="월별 변동률", mode='pp', marks=mk, line_label='누적 변동률', bars=rates, bar_unit='%')
+    ch = [one("서울 아파트 매매 · 한국부동산원", SALE[a:b], EV_SALE, pick_sale),
+          one("서울 아파트 매매 · KB부동산", KB_SALE[a:b], KB_EV_SALE, pick_kb[0]),
+          one("서울 아파트 전세 · 한국부동산원", JEON[a:b], EV_JEON, pick_jeon),
+          one("서울 아파트 전세 · KB부동산", KB_JEON[a:b], KB_EV_JEON, pick_kb[1])]
+    note = (f"선은 {base_label} 대비 누적 변동률, 막대는 월별 변동률 · 한국부동산원과 KB부동산 월간 발표 기준"
+            + (" · 12월분은 아직 발표 전" if now else "") + note_extra)
     return chartlib.section("sec-realestate", num, "서울 아파트 가격 추이", note, ch)
 
 def weekly_section(num, month_id, ev_sale=(), ev_jeon=(), note_extra=''):
@@ -58,11 +73,11 @@ def weekly_section(num, month_id, ev_sale=(), ev_jeon=(), note_extra=''):
     labels = [base] + [d for d, _, _ in w]
     s, j = [x for _, x, _ in w], [x for _, _, x in w]
     mk = [(l, ('전월말' if i == 0 else f'{i}주')) for i, l in enumerate(labels)]
-    ch = [chartlib.chart("서울 아파트 매매가격", f"%, 전월 마지막 주({base}) 대비 누적", list(zip(labels, cum(s))), list(ev_sale),
-                         dp=2, bar_label="주간 변동률", mode='pp', marks=mk, line_label='누적 변동률', bars=s, bar_unit='%'),
-          chartlib.chart("서울 아파트 전세가격", f"%, 전월 마지막 주({base}) 대비 누적", list(zip(labels, cum(j))), list(ev_jeon),
-                         dp=2, bar_label="주간 변동률", mode='pp', marks=mk, line_label='누적 변동률', bars=j, bar_unit='%')]
-    note = "한국부동산원 주간아파트가격동향(서울 아파트, 조사 기준일) · 선은 전월 마지막 주 대비 누적, 막대는 그 주 변동률 · 누적은 발표 변동률을 복리로 계산한 값" + note_extra
+    ch = [chartlib.chart("서울 아파트 매매 · 한국부동산원", f"%, 전월 마지막 주({base}) 대비 누적", list(zip(labels, cum(s))), list(ev_sale),
+                         dp=2, bar_label="주별 변동률", mode='pp', marks=mk, line_label='누적 변동률', bars=s, bar_unit='%'),
+          chartlib.chart("서울 아파트 전세 · 한국부동산원", f"%, 전월 마지막 주({base}) 대비 누적", list(zip(labels, cum(j))), list(ev_jeon),
+                         dp=2, bar_label="주별 변동률", mode='pp', marks=mk, line_label='누적 변동률', bars=j, bar_unit='%')]
+    note = "선은 전월 마지막 주 대비 누적 변동률, 막대는 주별 변동률 · 한국부동산원 주간 발표 기준(날짜는 조사 기준일)" + note_extra
     return chartlib.section("sec-realestate", num, "서울 아파트 가격 추이", note, ch)
 
 if __name__ == '__main__':
