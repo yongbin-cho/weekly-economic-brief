@@ -180,11 +180,11 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
     build.loose = []
     mo = build(420, 26 + mh, 26 + mh + (10 if nb else 16), 26 + mh + (10 if nb else 56), 12, False, 0)
     mt = 0
-    if build.loose:   # 값 글자가 선을 피할 자리가 없으면 그래프 위쪽에 여백을 더 두고 다시 그림
+    if build.loose or build.miss:   # 값 글자 자리가 없거나 선을 피할 자리가 없으면 그래프 위쪽에 여백을 더 두고 다시 그림
         for mt in (24, 48):
             build.loose = []; build.miss = []
             mo = build(420, 26 + mt + mh, 26 + mt + mh + (10 if nb else 16), 26 + mt + mh + (10 if nb else 56), 12, False, mt)
-            if not build.loose: break
+            if not build.loose and not build.miss: break
     evlabs = {e[0] for e in events}
     if set(build.miss) & evlabs:   # 사건 시점 값이 가려지면 그 번호 원을 왼쪽으로 옮겨 다시 그림
         build.left = set(build.miss) & evlabs; build.miss = []
