@@ -110,7 +110,7 @@ import macro
 macsec = macro.charts(ASOF, 4.25)
 flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
 import realestate
-resec = realestate.monthly_section("03", 0, 12, "전년말", {"3월", "7월", "11월"}, {"6월"})
+resec = realestate.monthly_section("03", 0, 12, "전년말", {"3월", "7월", "11월"}, {"6월"}, ({"3월", "10월"}, {"6월"}))
 
 EVENTS = [("국제", "1/29~30", "금값 최고 후 급락", "1/29 5,595달러, 1/30 매파 워시 지명에 △9%", "은 △28%, 금·은 하루 약 7.4조달러 증발"),
           ("국제", "2월 말", "미국·이스라엘-이란 전쟁", "중동 원유 공급 차질", "3월 WTI +51.3%, 코스피 △19.1%"),
