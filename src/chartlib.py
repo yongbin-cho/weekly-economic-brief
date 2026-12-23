@@ -160,6 +160,7 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
                 bx = (x + dx - w / 2, y + dy - vfs - th, x + dx + w / 2, y + dy + 3)
                 if bx[1] >= (T - 24 if callout else 2) and bx[3] <= PB + 14 and not hit(bx, boxes) and not (strict and on_line(bx)):
                     boxes.append(bx)
+                    if not strict: build.loose.append(lab)
                     fg += (f'<circle class="vd" cx="{x:.1f}" cy="{y:.1f}" r="2"/>' if lab not in evl else '')
                     if tag: fg += f'<text class="vt" x="{x+dx:.1f}" y="{y+dy-vfs-1.5:.1f}" text-anchor="middle">{E(tag)}</text>'
                     fg += f'<text class="vm" x="{x+dx:.1f}" y="{y+dy:.1f}" text-anchor="middle">{txt}</text>'
@@ -168,7 +169,7 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
                 build.miss.append(lab)
         return s + fg + '</svg>'
 
-    build.used = 0; build.miss = []; build.left = set()
+    build.used = 0; build.miss = []; build.left = set(); build.loose = []
     build(1000, 0, 0, 0, 14, True, 0)
     top = 14 + build.used * 40
     build.miss = []
@@ -176,11 +177,18 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
     pc = build(1000, top + 26 + 150, top + 26 + (160 if nb else 168), top + 26 + (160 if nb else 216), 14, True, top)
     miss_pc = list(build.miss); build.miss = []
     mh = 120 + (60 if len(marks) > 8 else 30 if marks else 0)   # 값 표시가 많으면 휴대폰 그래프를 더 높게
+    build.loose = []
     mo = build(420, 26 + mh, 26 + mh + (10 if nb else 16), 26 + mh + (10 if nb else 56), 12, False, 0)
+    mt = 0
+    if build.loose:   # 값 글자가 선을 피할 자리가 없으면 그래프 위쪽에 여백을 더 두고 다시 그림
+        for mt in (24, 48):
+            build.loose = []; build.miss = []
+            mo = build(420, 26 + mt + mh, 26 + mt + mh + (10 if nb else 16), 26 + mt + mh + (10 if nb else 56), 12, False, mt)
+            if not build.loose: break
     evlabs = {e[0] for e in events}
     if set(build.miss) & evlabs:   # 사건 시점 값이 가려지면 그 번호 원을 왼쪽으로 옮겨 다시 그림
         build.left = set(build.miss) & evlabs; build.miss = []
-        mo = build(420, 26 + mh, 26 + mh + (10 if nb else 16), 26 + mh + (10 if nb else 56), 12, False, 0)
+        mo = build(420, 26 + mt + mh, 26 + mt + mh + (10 if nb else 16), 26 + mt + mh + (10 if nb else 56), 12, False, mt)
         build.left = set()
     if miss_pc or build.miss: MISS.append((title, miss_pc, list(build.miss)))   # 자리를 못 찾은 값 표시(점검용)
     lis = ''.join(f'<li><span class="no {d}">{k+1}</span><div><b>{E(l1)}</b><p>{E(l2)}</p></div></li>' for k, (lab, d, l1, l2) in enumerate(events))
