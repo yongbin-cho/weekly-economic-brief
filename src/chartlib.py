@@ -12,7 +12,7 @@ def _fmt(v, dp):   # 표·카드와 같은 반올림(5는 올림)
 def _w(s, px):  # 글자 폭 대략 계산
     return sum(px if ord(c) > 255 else px * 0.58 for c in s)
 
-def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='pct', marks=(), line_label='종가', base='prev', bars=None, bar_unit=None):
+def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='pct', marks=(), line_label='종가', base='prev', bars=None, bar_unit=None, extra=None):
     """미니멀 그래프: 가는 선(종가) + 옅은 막대(기간 등락) + 사건 각주 + 주요 시점 값.
     pts: [(라벨, 값)], events: [(라벨, 'up'|'dn'|'', 첫 줄, 둘째 줄)]"""
     vals = [v for _, v in pts]; n = len(pts)
@@ -23,6 +23,11 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
     else: chg = [None] + [vals[i] - b(i) for i in range(1, n)]; bu = '원'
     if bars is not None:   # 막대 값을 직접 지정(예: 부동산원이 발표한 월간·주간 변동률)
         chg = [None] + list(bars); bu = bar_unit or bu
+    # extra: 같은 그래프에 겹쳐 그릴 두 번째 선 {'name': 범례 이름, 'vals': 값, 'bars': 막대 값}
+    #        이때 막대는 출처별 색으로 나란히, 사건 튜플 5번째 값이 1이면 두 번째 선의 점에 붙음
+    ex = extra or None
+    allv = vals + (ex['vals'] if ex else [])
+    sv = lambda e: ex['vals'] if (ex and len(e) > 4 and e[4] == 1) else vals
     marks = [m if isinstance(m, tuple) else (m, '') for m in marks]
     same = {l for l, g in marks if g == l}
     idx = {lab: i for i, (lab, _) in enumerate(pts)}
@@ -36,28 +41,36 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
         L, R = 56, (60 if mode == 'pp' else 44)   # %p 표기는 오른쪽 여백을 조금 더
         T = top + 26
         H = BB + 34
-        lo, hi = min(vals), max(vals); pad = (hi - lo) * 0.06 or 1; lo -= pad * (1 if callout else 3); hi += pad
+        lo, hi = min(allv), max(allv); pad = (hi - lo) * 0.06 or 1; lo -= pad * (1 if callout else 3); hi += pad
         X = lambda i: L + (W - L - R) * (i + 0.5) / n
         Y = lambda v: T + (PB - T) * (1 - (v - lo) / (hi - lo))
-        m = max(abs(c) for c in chg[1:]) or 1; z = (BT + BB) / 2
+        m = max([abs(c) for c in chg[1:]] + ([abs(c) for c in ex['bars']] if ex else [])) or 1; z = (BT + BB) / 2
         ms = (f'{m:.2f}'.rstrip('0').rstrip('.') if mode == 'pp' else f'{m:.0f}')
         BY = lambda c: z - (BB - BT) / 2 * c / m
         s = f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{E(title)} 추이">'
         # 축: 최고·최저 값만, 선은 기준선 하나
-        for v in (max(vals), min(vals)):
+        for v in (max(allv), min(allv)):
             y = Y(v); s += f'<text class="ax" x="{L-10}" y="{y+4:.1f}" text-anchor="end">{_fmt(v, dp)}</text><line class="tk" x1="{L-6}" x2="{L-2}" y1="{y:.1f}" y2="{y:.1f}"/>'
         if bar_label is not None:   # bar_label=None이면 막대 없이 선만
             s += f'<line class="z" x1="{L}" x2="{W-R}" y1="{z:.1f}" y2="{z:.1f}"/>'
             s += f'<text class="ax" x="{W-R+8}" y="{BT+4:.1f}">+{ms}{bu}</text><text class="ax" x="{W-R+8}" y="{BB+4:.1f}">△{ms}{bu}</text>'
         bw = max(1.6, (W - L - R) / n * 0.38)
+        if ex and bar_label is not None:   # 두 출처: 출처별 색 막대를 나란히
+            w2 = min(bw * 0.8, 22 if callout else 10)
+            for i in range(1, n):
+                for k, (c, cl) in enumerate(((chg[i], 's1'), (ex['bars'][i - 1], 's2'))):
+                    if c is None: continue
+                    y = BY(c); x0 = X(i) - w2 - 0.6 if k == 0 else X(i) + 0.6
+                    s += f'<rect class="br {cl}" x="{x0:.1f}" y="{min(y, z):.1f}" width="{w2:.1f}" height="{max(abs(y-z), .6):.1f}"/>'
         for i, c in enumerate(chg):
-            if c is None or bar_label is None: continue
+            if ex or c is None or bar_label is None: continue
             y = BY(c)
             s += f'<rect class="br {"up" if c > 0 else "dn"}" x="{X(i)-bw/2:.1f}" y="{min(y, z):.1f}" width="{bw:.1f}" height="{max(abs(y-z), .6):.1f}"/>'
         for i, (lab, _) in enumerate(pts):
-            if not callout and lab in same: continue   # 휴대폰: 값 위에 같은 시점 이름이 있으면 아래 축 글자는 생략
+            if not callout and lab in same and not ex: continue   # 휴대폰: 값 위에 같은 시점 이름이 있으면 아래 축 글자는 생략
             if (i % every == 0 and n - 1 - i >= every / 2) or i == n - 1:
                 s += f'<text class="ax" x="{X(i):.1f}" y="{H-8}" text-anchor="middle">{E(lab)}</text>'
+        if ex: s += '<polyline class="ln s2" points="' + ' '.join(f'{X(i):.1f},{Y(v):.1f}' for i, v in enumerate(ex['vals'])) + '"/>'
         s += '<polyline class="ln" points="' + ' '.join(f'{X(i):.1f},{Y(v):.1f}' for i, v in enumerate(vals)) + '"/>'
         boxes = []; fg = ''
         # 사건 각주
@@ -65,7 +78,7 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
             # 각주는 그래프 왼쪽 끝(0)부터 오른쪽 끝(W)까지 넓게 쓰고, 줄 수는 가장 적게
             G, LO, HI = 18, 2.0, W - 2.0
             _wl = lambda t, px: sum(px * (0.3 if c == ' ' else 0.92 if ord(c) > 255 and c not in '·△' else 0.56) for c in t)   # 실제 글꼴 폭에 맞춘 추정
-            items = [(e, X(idx[e[0]]), Y(vals[idx[e[0]]]), max(_wl(e[2], 13), _wl(e[3], 12)) + 12) for e in evs]
+            items = [(e, X(idx[e[0]]), Y(sv(e)[idx[e[0]]]), max(_wl(e[2], 13), _wl(e[3], 12)) + 12) for e in evs]
             def place(row):   # 한 줄 안에서 원래 위치에 최대한 가깝게, 겹치지 않게
                 c = [min(max(x, LO + w / 2), HI - w / 2) for _, x, _, w in row]
                 for j in range(1, len(row)): c[j] = max(c[j], c[j-1] + (row[j-1][3] + row[j][3]) / 2 + G)
@@ -106,7 +119,7 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
             _, used, rows, cs = best
             for r, (row, c) in enumerate(zip(rows, cs)):
                 for (e, x, y, w), cx in zip(row, c):
-                    lab, d, l1, l2 = e
+                    lab, d, l1, l2 = e[:4]
                     ly = 14 + r * 40
                     # 양 끝에 닿은 설명은 글자 끝을 그래프 끝(범례 오른쪽 끝·왼쪽 끝)에 정확히 맞춤
                     w1, w2 = _wl(l1, 13), _wl(l2, 12)
@@ -122,22 +135,26 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
                            f'<text class="t2" x="{x2_:.1f}" y="{ly+16:.1f}" text-anchor="{a2}">{E(l2)}</text>')
             build.used = used
         else:
+            boxes += [(X(idx[e[0]]) - 5, Y(sv(e)[idx[e[0]]]) - 5, X(idx[e[0]]) + 5, Y(sv(e)[idx[e[0]]]) + 5) for e in evs]   # 사건 점끼리 가리지 않게
             for e in evs:
-                lab, d, l1, l2 = e; i = idx[lab]; x, y = X(i), Y(vals[i])
-                if lab in build.left:   # 값 자리가 없으면 번호 원을 점 왼쪽에 둠
-                    bx_, by_ = x - 17, y
-                    boxes += [(bx_ - 10, by_ - 10, x + 5, by_ + 10)]
-                    fg += (f'<line class="ld" x1="{x-3:.1f}" y1="{y:.1f}" x2="{bx_+8:.1f}" y2="{by_:.1f}"/><circle class="rg {d}" cx="{x:.1f}" cy="{y:.1f}" r="3"/>'
-                           f'<circle class="bb {d}" cx="{bx_:.1f}" cy="{by_:.1f}" r="8"/><text class="bn {d}" x="{bx_:.1f}" y="{by_+3.8:.1f}" text-anchor="middle">{num[id(e)]}</text>')
-                    continue
-                yy = y - 17
-                boxes += [(x - 10, yy - 10, x + 10, y + 5)]
-                fg += (f'<line class="ld" x1="{x:.1f}" y1="{y-3:.1f}" x2="{x:.1f}" y2="{yy+8:.1f}"/><circle class="rg {d}" cx="{x:.1f}" cy="{y:.1f}" r="3"/>'
-                       f'<circle class="bb {d}" cx="{x:.1f}" cy="{yy:.1f}" r="8"/><text class="bn {d}" x="{x:.1f}" y="{yy+3.8:.1f}" text-anchor="middle">{num[id(e)]}</text>')
+                lab, d, l1, l2 = e[:4]; i = idx[lab]; x, y = X(i), Y(sv(e)[i])
+                # 번호 원 자리: 위 → (값 자리가 없던 점은 왼쪽 먼저) → 다른 번호 원과 겹치지 않는 곳
+                opts = [(0, -17), (-17, 0), (17, 0), (-14, -14), (14, -14), (0, 17), (-17, -24), (17, -24)]
+                if lab in build.left: opts = [(-17, 0)] + opts
+                for dx, dy in opts:
+                    cx, cy = x + dx, y + dy
+                    bb_ = (cx - 10, cy - 10, cx + 10, cy + 10)
+                    if bb_[1] >= 2 and bb_[0] >= 2 and bb_[2] <= W - 2 and not hit(bb_, boxes): break
+                else:
+                    dx, dy = opts[0]; cx, cy = x + dx, y + dy
+                boxes += [(cx - 10, cy - 10, cx + 10, cy + 10), (x - 4, y - 4, x + 4, y + 4)]
+                L_ = (dx * dx + dy * dy) ** .5 or 1; ux, uy = dx / L_, dy / L_
+                fg += (f'<line class="ld" x1="{x+ux*3:.1f}" y1="{y+uy*3:.1f}" x2="{cx-ux*8:.1f}" y2="{cy-uy*8:.1f}"/><circle class="rg {d}" cx="{x:.1f}" cy="{y:.1f}" r="3"/>'
+                       f'<circle class="bb {d}" cx="{cx:.1f}" cy="{cy:.1f}" r="8"/><text class="bn {d}" x="{cx:.1f}" y="{cy+3.8:.1f}" text-anchor="middle">{num[id(e)]}</text>')
         # 주요 시점 값 (각주·점과 겹치지 않는 자리로)
         vfs = fs - 2; evl = {e[0] for e in evs}
         vfs, tfs = (11.5, 10) if callout else (10.5, 9)   # CSS .vm·.vt 글자 크기와 같게(휴대폰은 .mo 규칙)
-        segs_ = [(X(i), Y(vals[i]), X(i + 1), Y(vals[i + 1])) for i in range(n - 1)]
+        segs_ = [(X(i), Y(v_[i]), X(i + 1), Y(v_[i + 1])) for v_ in ([vals] + ([ex['vals']] if ex else [])) for i in range(n - 1)]
         def on_line(bx):   # 값 글자가 선(종가 선)과 겹치는지
             x0, y0, x1, y1 = bx[0] - 1, bx[1] - 1, bx[2] + 1, bx[3] + 1
             for ax, ay, cx_, cy_ in segs_:
@@ -145,9 +162,13 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
                     px, py = ax + (cx_ - ax) * k / 20, ay + (cy_ - ay) * k / 20
                     if x0 < px < x1 and y0 < py < y1: return True
             return False
-        for lab, tag in marks:
+        mk_use = [marks[0], marks[-1]] if (ex and not callout and marks) else marks   # 두 출처 휴대폰: 처음·마지막 값만
+        evl_s = [{e[0] for e in evs if not (len(e) > 4 and e[4] == 1)}, {e[0] for e in evs if len(e) > 4 and e[4] == 1}]
+        groups = [(vals, mk_use, '', evl_s[0])] + ([(ex['vals'], [(l, '') for l, _ in mk_use[1:]], ' s2', evl_s[1])] if ex else [])
+        for sv_, mlist, cls, evset in groups:
+          for lab, tag in mlist:
             if lab not in idx: continue
-            i = idx[lab]; x, y = X(i), Y(vals[i]); txt = _fmt(vals[i], dp)
+            i = idx[lab]; x, y = X(i), Y(sv_[i]); txt = _fmt(sv_[i], dp)
             w = max(_w(txt, vfs), _w(tag, tfs)) + 4; th = (tfs + 3) if tag else 0   # 시점 이름 줄 높이
             lo_x, hi_x = L - 4 + w / 2, W - R + 4 - w / 2
             cands = [(dx, dy, strict) for strict in (True, False) for dx, dy in ((0, 16 + th), (0, -9), (w / 2 + 6, 4 + th / 2), (-w / 2 - 6, 4 + th / 2), (0, 30 + th), (0, -24),
@@ -161,9 +182,9 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
                 if bx[1] >= (T - 24 if callout else 2) and bx[3] <= PB + 14 and not hit(bx, boxes) and not (strict and on_line(bx)):
                     boxes.append(bx)
                     if not strict: build.loose.append(lab)
-                    fg += (f'<circle class="vd" cx="{x:.1f}" cy="{y:.1f}" r="2"/>' if lab not in evl else '')
+                    fg += (f'<circle class="vd{cls}" cx="{x:.1f}" cy="{y:.1f}" r="2"/>' if lab not in evset else '')
                     if tag: fg += f'<text class="vt" x="{x+dx:.1f}" y="{y+dy-vfs-1.5:.1f}" text-anchor="middle">{E(tag)}</text>'
-                    fg += f'<text class="vm" x="{x+dx:.1f}" y="{y+dy:.1f}" text-anchor="middle">{txt}</text>'
+                    fg += f'<text class="vm{cls}" x="{x+dx:.1f}" y="{y+dy:.1f}" text-anchor="middle">{txt}</text>'
                     break
             else:
                 build.miss.append(lab)
@@ -191,8 +212,9 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
         mo = build(420, 26 + mt + mh, 26 + mt + mh + (10 if nb else 16), 26 + mt + mh + (10 if nb else 56), 12, False, mt)
         build.left = set()
     if miss_pc or build.miss: MISS.append((title, miss_pc, list(build.miss)))   # 자리를 못 찾은 값 표시(점검용)
-    lis = ''.join(f'<li><span class="no {d}">{k+1}</span><div><b>{E(l1)}</b><p>{E(l2)}</p></div></li>' for k, (lab, d, l1, l2) in enumerate(events))
-    lg = f'<div class="lg"><i class="lgl"></i>{E(line_label)}' + (f'<i class="lgb"></i>{E(bar_label)}' if bar_label is not None else '') + '</div>'
+    lis = ''.join(f'<li><span class="no {d}">{k+1}</span><div><b>{E(l1)}</b><p>{E(l2)}</p></div></li>' for k, (lab, d, l1, l2, *_) in enumerate(events))
+    lg = (f'<div class="lg"><i class="lgl"></i>{E(line_label)}' + (f'<i class="lgl s2"></i>{E(ex["name"])}' if ex else '')
+          + (f'<i class="lgb"></i>{E(bar_label)}' if bar_label is not None else '') + '</div>')
     return (f'<div class="fc"><div class="fh"><h3>{E(title)}<span class="hu">{E(unit)}</span></h3>{lg}</div>'
             f'<div class="pc">{pc}</div><div class="mo">{mo}<ol class="evl">{lis}</ol></div></div>')
 
