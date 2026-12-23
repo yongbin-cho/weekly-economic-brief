@@ -134,19 +134,28 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
         # 주요 시점 값 (각주·점과 겹치지 않는 자리로)
         vfs = fs - 2; evl = {e[0] for e in evs}
         vfs, tfs = (11.5, 10) if callout else (10.5, 9)   # CSS .vm·.vt 글자 크기와 같게(휴대폰은 .mo 규칙)
+        segs_ = [(X(i), Y(vals[i]), X(i + 1), Y(vals[i + 1])) for i in range(n - 1)]
+        def on_line(bx):   # 값 글자가 선(종가 선)과 겹치는지
+            x0, y0, x1, y1 = bx[0] - 1, bx[1] - 1, bx[2] + 1, bx[3] + 1
+            for ax, ay, cx_, cy_ in segs_:
+                for k in range(21):
+                    px, py = ax + (cx_ - ax) * k / 20, ay + (cy_ - ay) * k / 20
+                    if x0 < px < x1 and y0 < py < y1: return True
+            return False
         for lab, tag in marks:
             if lab not in idx: continue
             i = idx[lab]; x, y = X(i), Y(vals[i]); txt = _fmt(vals[i], dp)
             w = max(_w(txt, vfs), _w(tag, tfs)) + 4; th = (tfs + 3) if tag else 0   # 시점 이름 줄 높이
             lo_x, hi_x = L - 4 + w / 2, W - R + 4 - w / 2
-            for dx, dy in ((0, 16 + th), (0, -9), (w / 2 + 6, 4 + th / 2), (-w / 2 - 6, 4 + th / 2), (0, 30 + th), (0, -24),
+            cands = [(dx, dy, strict) for strict in (True, False) for dx, dy in ((0, 16 + th), (0, -9), (w / 2 + 6, 4 + th / 2), (-w / 2 - 6, 4 + th / 2), (0, 30 + th), (0, -24),
                            (0, 44 + th), (0, -39), (w / 2 + 6, -14), (-w / 2 - 6, -14), (w / 2 + 6, 22 + th), (-w / 2 - 6, 22 + th),
                            (0, 58 + th), (0, -54), (w / 2 + 6, -30), (-w / 2 - 6, -30),
                            (0, -69), (0, 72 + th), (w / 2 + 6, -46), (-w / 2 - 6, -46), (w / 2 + 6, 38 + th), (-w / 2 - 6, 38 + th),
-                           (w + 8, -14), (-w - 8, -14), (w + 8, 22 + th), (-w - 8, 22 + th), (w / 2 + 6, -62), (-w / 2 - 6, -62)):
+                           (w + 8, -14), (-w - 8, -14), (w + 8, 22 + th), (-w - 8, 22 + th), (w / 2 + 6, -62), (-w / 2 - 6, -62))]
+            for dx, dy, strict in cands:   # 먼저 선과 겹치지 않는 자리를 찾고, 없으면 선과 겹쳐도 되는 자리
                 dx = min(max(x + dx, lo_x), hi_x) - x   # 양 끝 값은 그래프 안쪽으로 밀어 넣음
                 bx = (x + dx - w / 2, y + dy - vfs - th, x + dx + w / 2, y + dy + 3)
-                if bx[1] >= (T - 24 if callout else 2) and bx[3] <= PB + 14 and not hit(bx, boxes):
+                if bx[1] >= (T - 24 if callout else 2) and bx[3] <= PB + 14 and not hit(bx, boxes) and not (strict and on_line(bx)):
                     boxes.append(bx)
                     fg += (f'<circle class="vd" cx="{x:.1f}" cy="{y:.1f}" r="2"/>' if lab not in evl else '')
                     if tag: fg += f'<text class="vt" x="{x+dx:.1f}" y="{y+dy-vfs-1.5:.1f}" text-anchor="middle">{E(tag)}</text>'
