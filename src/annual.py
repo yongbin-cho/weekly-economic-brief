@@ -109,6 +109,8 @@ CH = [
 import macro
 macsec = macro.charts(ASOF, 4.25)
 flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
+import realestate
+resec = realestate.monthly_section("03", 0, 12, "전년말", {"3월", "7월", "11월"}, {"6월"})
 
 EVENTS = [("국제", "1/29~30", "금값 최고 후 급락", "1/29 5,595달러, 1/30 매파 워시 지명에 △9%", "은 △28%, 금·은 하루 약 7.4조달러 증발"),
           ("국제", "2월 말", "미국·이스라엘-이란 전쟁", "중동 원유 공급 차질", "3월 WTI +51.3%, 코스피 △19.1%"),
@@ -118,7 +120,7 @@ EVENTS = [("국제", "1/29~30", "금값 최고 후 급락", "1/29 5,595달러, 1
           ("미국", "9/16(현지)", "연준 인상", "3.75→4.00%(상단), 유가발 물가 급등", "미국채 10Y 9월 +54.0bp, 5.29%"),
           ("국제", "10월", "바이낸스 해킹", "약 63억달러 탈취", "10월 BTC △7.3%"),
           ("미국", "11/3(현지)", "중간선거", "민주당 상·하원 장악", "AI 규제 우려에 기술주 급락, 유가 급락"),
-          ("한국", "11/26", "금통위 인상", "3.00→3.25%, 반도체 호황에 물가 압력", "한미 금리차 0.75%p로 축소"),
+          ("한국", "11/26", "금통위 인상", "3.00→3.25%, 반도체 호황에 물가 압력, 한미 금리차 0.75%p로 축소", "—"),
           ("미국", "12/9(현지)", "연준 인상", "4.00~4.25%, 27년 2회 인상 시사, 한미 금리차 1.00%p 확대", "추가 긴축 경계에 12/10 뉴욕증시 급락")]
 ev = ''; i = 0
 while i < len(EVENTS):
@@ -146,7 +148,7 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <style>{css}</style></head><body>
 <header class="top"><div class="w bar"><span class="brand">{chartlib.per("연간")}</span><span class="mid"><select id="wkSel" aria-label="연도 선택">{yopts}</select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">연간 경제 동향</span></h1><p class="ml">월말 종가 기준 · 변동은 전년말 종가 대비 · {ASOF}까지 반영</p></div></header>
-<nav class="nv"><div class="w"><a href="#top3">핵심 요약</a><a href="#sec-flow">주요 지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">일정</a></div></nav>
+<nav class="nv"><div class="w"><a href="#top3">핵심 요약</a><a href="#sec-flow">주요 지표</a><a href="#sec-macro">거시</a><a href="#sec-realestate">부동산</a><a href="#sec-schedule">일정</a></div></nav>
 <main class="w">
 {top3}
 <section id="kpi" class="kg">{kpi}</section>
@@ -154,7 +156,8 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 {flowsec}
 
 {macsec}
-<section class="card" id="sec-schedule"><header class="sh"><span class="sn">03</span><h2>주요 일정·이벤트<span class="hu">(현지 표기 외 한국시간)</span></h2></header>
+{resec}
+<section class="card" id="sec-schedule"><header class="sh"><span class="sn">04</span><h2>주요 일정·이벤트<span class="hu">(현지 표기 외 한국시간)</span></h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">구분</th><th>일시</th><th>사건</th><th>내용</th><th>영향</th></tr></thead><tbody>{ev}</tbody></table></div></section>
 </main>
 <footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC 월말 종가) · 금융투자협회(국고채) · 서울외환시장(원/달러 15:30 종가) · 미 재무부(미국채) · 한국은행 · 연준 · 국가데이터처 · 미 노동통계국 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색</footer>

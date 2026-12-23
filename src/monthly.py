@@ -174,6 +174,9 @@ CH = [
 import macro
 macsec = macro.month_cards()   # 월간: 기준금리·CPI 카드
 flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
+import realestate
+resec = realestate.weekly_section("03", MONTH_ID, ev_sale=[("12/14", "dn", "12/14 △0.10%", "강남3구 하락 확대·매수심리 둔화, 3년 8개월 만에 최대 낙폭")],
+                                  note_extra=" · 12/21 기준분은 12/24 발표")
 
 css = open('style2.css').read()
 _t3 = TOP3() if FINAL else ['—', '—', '—']   # 달 진행 중: 핵심 3줄은 '—'로 비워 두고 월말 확정 후 씀
@@ -191,14 +194,15 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <style>{css}</style></head><body>
 <header class="top"><div class="w bar"><span class="brand">{chartlib.per("월간")}</span><span class="mid"><select id="wkSel" aria-label="월 선택">{opts}</select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">월간 경제 동향</span></h1><p class="ml">종가 기준 · 변동은 전월말(11/30) 종가 대비</p></div></header>
-<nav class="nv"><div class="w"><a href="{TOPA}">핵심 요약</a><a href="#sec-flow">주요 지표</a><a href="#sec-macro">거시</a><a href="#sec-schedule">일정</a></div></nav>
+<nav class="nv"><div class="w"><a href="{TOPA}">핵심 요약</a><a href="#sec-flow">주요 지표</a><a href="#sec-macro">거시</a><a href="#sec-realestate">부동산</a><a href="#sec-schedule">일정</a></div></nav>
 <main class="w">
 {top3}
 <section id="kpi" class="kg">{kpi}</section>
 <p class="basis">일별 그래프는 {ASOF}(화) 종가까지 반영(미국은 현지 날짜, BTC도 {BTC_ASOF}) · 표·카드는 지난 주말(12/18) 기준 · 달이 끝날 때까지 매일 갱신 · '이번 달 핵심'은 월말 확정 후 작성</p>
 {flowsec}
 {macsec}
-<section class="card" id="sec-schedule"><header class="sh"><span class="sn">03</span><h2>주요 일정·이벤트<span class="hu">(한국시간 기준)</span></h2></header>
+{resec}
+<section class="card" id="sec-schedule"><header class="sh"><span class="sn">04</span><h2>주요 일정·이벤트<span class="hu">(한국시간 기준)</span></h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">국가</th><th>일시</th><th>내용</th><th>결과</th><th>영향</th></tr></thead><tbody>{ev}</tbody></table></div></section>
 </main>
 <footer class="w">출처: Yahoo Finance(주가지수·원자재·BTC) · 한국은행(국고채·원/달러 15:30 종가·기준금리) · 미 재무부(미국채) · 연준 · 국가데이터처 · 미 노동통계국 · 주요 언론 보도<br>증감 표기: 증가(+)는 빨간색, 감소(△)는 파란색</footer>
