@@ -19,5 +19,5 @@ M=$(python3 -c "import re;print(re.search(r\"MONTHS = \\[\\('([^']+)'\",open('mo
 Y=$(python3 -c "import re;print(re.search(r\"YEAR_ID = '([^']+)'\",open('annual.py').read()).group(1))")
 python3 archive_page.py monthly.html $R/months/$M && python3 archive_page.py monthly.html $R/artifact/months/$M
 python3 archive_page.py annual.html $R/years/$Y && python3 archive_page.py annual.html $R/artifact/years/$Y
-python3 nav_fix.py $R && python3 month_menu.py $R   # 월간 탭 기본 화면 = 가장 최근 확정된 달, 진행 중인 달은 선택 상자로
+python3 nav_fix.py $R && python3 month_menu.py $R   # 월간 탭 기본 화면 = DEFAULT_MONTH(진행 중인 달)
 cd $R && git add -A && git -c user.name=yongbin-cho -c user.email=yongbin-cho@users.noreply.github.com commit -qm "${1:-update}" && git -c push.negotiate=true push 2>&1 | tail -1

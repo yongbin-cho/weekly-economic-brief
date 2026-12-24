@@ -1,5 +1,5 @@
 # 월간 보관본(months/<월>/)의 선택 상자를 MONTHS 목록으로 맞추고,
-# '월간' 탭 기본 화면(monthly.html)은 DEFAULT_MONTH(가장 최근 확정된 달) 화면으로 만듦
+# '월간' 탭 기본 화면(monthly.html)은 DEFAULT_MONTH(진행 중인 달, 없으면 가장 최근 확정된 달) 화면으로 만듦
 # 사용법(빌드 폴더에서): python3 month_menu.py <저장소 루트>
 import os, re, sys, html
 R = sys.argv[1]
