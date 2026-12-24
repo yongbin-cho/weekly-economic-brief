@@ -82,7 +82,10 @@ def weekly_section(num, month_id, ev_sale=(), ev_jeon=(), kb_ev_sale=(), kb_ev_j
     """한 그래프에 한국부동산원(검은 선)과 KB부동산(주황 선) 주간 수치를 함께 그림
     ev_*: (조사일, 방향, 제목, 원인) — 제목 앞에 '부동산원'·'KB'를 붙임"""
     w = WEEK[month_id]; k = KB_WEEK[month_id]; base = WBASE[month_id]
-    assert [d for d, _, _ in w] == [d for d, _, _ in k]
+    assert [d for d, _, _ in w] == [d for d, _, _ in k], (
+        f'{month_id} 주간 날짜가 부동산원 {[d for d,_,_ in w]} / KB {[d for d,_,_ in k]}로 다름 — '
+        'KB 주간 수치는 KB부동산 데이터허브(data.kbland.kr) 주택가격동향조사 > 주간 아파트 매매·전세가격지수의 서울 지수로 확인해 KB_WEEK에 같은 조사일을 넣을 것. '
+        'KB가 아직 발표 전이면 부동산원 WEEK에도 그 주를 넣지 말 것')
     labels = [base] + [d for d, _, _ in w]
     s, j = [x for _, x, _ in w], [x for _, _, x in w]
     ks, kj = [x for _, x, _ in k], [x for _, _, x in k]
