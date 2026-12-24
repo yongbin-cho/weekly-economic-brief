@@ -185,7 +185,7 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 <main class="w">
 {top3}
 <section id="kpi" class="kg">{kpi}</section>
-<p class="basis">국내 지표는 12/24(목) 종가, 미국 지표는 12/24(현지) 종가까지 반영 · 12/25 성탄절 휴장 · 국제 금은 12/23까지(12/24 값 미확인) · BTC는 12/23(UTC)까지(12/22 값 미확인) · USDT 시가총액은 12/21 값 미확인</p>
+<p class="basis">국내 지표는 12/24(목) 종가, 미국 지표는 12/24(현지) 종가까지 반영 · 12/25 성탄절 휴장 · 국제 금은 12/23까지(12/24 값 미확인) · BTC는 12/23(UTC)까지(12/22 값 미확인) · USDT 시가총액은 12/21 값 미확인 · USDC는 12/21까지</p>
 {sec("sec-equities","01","주식시장","단위: pt, %",table(eq_rows,"전주말<br>대비")+summary(T(SUM_EQ)))}
 {sec("sec-flows","02","국내 증시 수급","단위: 억원",table(fl_rows,"12/21~25<br>누적").replace("전주말<span></span>","전주말<span>12/14~18 누적</span>",1)+summary(T(SUM_FL)))}
 {sec("sec-bonds","03","채권시장","단위: %, bp",table(bd_rows,"전주말<br>대비")+summary(T(SUM_BD)))}
