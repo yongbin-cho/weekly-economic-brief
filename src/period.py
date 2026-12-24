@@ -66,7 +66,7 @@ PERIODS = {
           ("미국", "12/9(현지)", "연준 인상", "4.00~4.25%, 27년 2회 인상 시사", "추가 긴축 경계에 12/10 뉴욕증시 급락")]),
  '2026-H2': dict(label='26년 하반기', kind='h', a=6, b=12, base='전반기말', basename='6월말', end=ASOF, now=True,
   TOP3=lambda c: [f"CXMT 상장 흥행·미 빅테크 실적 실망에 7·10월 급락, 하반기 KOSPI {c('KOSPI')}",
-                  f"유가발 물가에 9월·12월 연준 인상, 미국채 10Y {c('미국채 10Y')}(5.02%)",
+                  f"유가발 물가에 9월·12월 연준 인상, 미국채 10Y {c('미국채 10Y')}(5.03%)",
                   f"반도체 달러 공급에 원/달러 {c('원/달러')}, 해킹·ETF 유출에 BTC {c('BTC')}"],
   REASON={"KOSPI": "7월 CXMT 상장 흥행에 △22.2%, 10월 미 빅테크 실적 실망에 △16.2%",
           "S&P500": "10/6 사상 최고 후 11월 AI 투자 수익성 우려로 조정",
@@ -260,7 +260,7 @@ def build(pid, root, items, page, sub):
 <main class="w">
 {top3}
 <section id="kpi" class="kg">{kpi}</section>
-<p class="basis">{P["label"]}({MON[a+1]}~{MON[b]}) 월말 종가 기준(미국은 현지 날짜){(f" · {ASOF}은 최근 종가(미국채·BTC는 " + LAST.get('BTC', ASOF) + ")") if now else ""} · 원/달러는 15:30 종가 · 그래프 막대는 전월말 대비</p>
+<p class="basis">{P["label"]}({MON[a+1]}~{MON[b]}) 월말 종가 기준(미국은 현지 날짜){(f" · {ASOF}은 최근 종가" + ("(" + ", ".join(f"{k}는 {v}" for k, v in LAST.items()) + ")" if LAST else "")) if now else ""} · 원/달러는 15:30 종가 · 그래프 막대는 전월말 대비</p>
 {flowsec}
 {macsec}
 {resec}
