@@ -176,6 +176,11 @@ def chart(title, unit, pts, events, dp=1, every=1, bar_label='등락률', mode='
                            (0, 58 + th), (0, -54), (w / 2 + 6, -30), (-w / 2 - 6, -30),
                            (0, -69), (0, 72 + th), (w / 2 + 6, -46), (-w / 2 - 6, -46), (w / 2 + 6, 38 + th), (-w / 2 - 6, 38 + th),
                            (w + 8, -14), (-w - 8, -14), (w + 8, 22 + th), (-w - 8, 22 + th), (w / 2 + 6, -62), (-w / 2 - 6, -62))]
+            if ex:   # 두 출처: 그 시점 값이 더 높은 쪽 글자는 점 위, 낮은 쪽 글자는 점 아래를 먼저 찾음
+                oth = (ex['vals'] if cls == '' else vals)[i]
+                if oth is not None and sv_[i] != oth:
+                    up = sv_[i] > oth
+                    cands.sort(key=lambda c: (not c[2], (c[1] >= 0) if up else (c[1] <= 0)))
             for dx, dy, strict in cands:   # 먼저 선과 겹치지 않는 자리를 찾고, 없으면 선과 겹쳐도 되는 자리
                 dx = min(max(x + dx, lo_x), hi_x) - x   # 양 끝 값은 그래프 안쪽으로 밀어 넣음
                 bx = (x + dx - w / 2, y + dy - vfs - th, x + dx + w / 2, y + dy + 3)
