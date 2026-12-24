@@ -176,7 +176,8 @@ macsec = macro.month_cards()   # 월간: 기준금리·CPI 카드
 flowsec = chartlib.section("sec-flow", "01", "주요 지표 추이", "", CH)
 import realestate
 resec = realestate.weekly_section("03", MONTH_ID, ev_sale=[("12/14", "dn", "12/14 △0.10%", "강남3구 하락 확대·매수심리 둔화, 3년 8개월 만에 최대 낙폭")],
-                                  note_extra=" · 12/21 기준분은 12/24 발표")
+                                  kb_ev_sale=[("12/14", "dn", "12/14 △0.02% (97주 만에 하락)", "세제 개정안 통과·기준금리 인상 부담에 송파·강남 하락")],
+                                  note_extra=" · 12/21 기준분은 부동산원 12/24, KB 12/26 전후 발표")
 
 css = open('style2.css').read()
 _t3 = TOP3() if FINAL else ['—', '—', '—']   # 달 진행 중: 핵심 3줄은 '—'로 비워 두고 월말 확정 후 씀
