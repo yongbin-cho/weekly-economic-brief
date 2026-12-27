@@ -97,6 +97,19 @@ CR=[("BTC","Yahoo Finance",[59535.66,D,45702.83,44984.32,47983.52,46998.79,49187
 ("USDT 시가총액","CoinGecko",[1735.19,D,1700.54,1700.50,1697.68,1697.81,1698.56,1698.42],1,"보합(별도 원인 보도 없음)"),
 ("USDC 시가총액","CoinGecko",[691.30,D,691.91,690.93,688.73,685.46,692.45,692.94],1,"보합(별도 원인 보도 없음)")]
 for r in CR: del r[2][1]
+# ---- 주차 선택 상자의 "(진행 중)" 표시 (사용자 지정 26/12/27): 그 주 금요일 칸이 모두 채워질 때까지 자동으로 붙고, 다 채워지면 자동으로 빠짐 ----
+# 금요일이 휴장이면 그 시장(KR 국내·US 미국)의 지표는 비어 있어도 완료로 봄. 가상자산은 휴장일에도 채워야 완료. 금요일 휴장이 새로 생기면 여기에 추가
+FRI_CLOSED={'2026-12-25':'KR US','2027-01-01':'KR US','2027-03-26':'US','2027-06-18':'US','2027-12-24':'US','2027-12-31':'KR'}
+def week_friday(wid):  # 주차는 목요일이 속한 달 기준: N번째 목요일의 다음 날
+    import datetime as dt
+    y,m,n=map(int,wid.split('-')); d=dt.date(y,m,1)
+    return (d+dt.timedelta((3-d.weekday())%7+7*(n-1)+1)).isoformat()
+def week_missing():  # 아직 안 채워진 금요일 지표 이름
+    closed=FRI_CLOSED.get(week_friday(WEEK_ID),'').split()
+    KR=('KOSPI','KOSDAQ','국고채','원/달러')
+    rows=[(r[0],r[2]) for L in (EQ,BD,FX) for r in L]+list(FL_RAW.items())
+    return [n for n,v in rows if v[-1] is None and ('KR' if n.startswith(KR) else 'US') not in closed]+[r[0] for r in CR if r[2][-1] is None]
+WEEK_MENU=WEEK_LABEL+(' (진행 중)' if week_missing() else '')
 CHG={}; LV={}; FLP={}; FLS={}  # 표에서 계산한 변동·수준 값 — 요약 문장은 이 값만 끌어다 씀
 def pct_rows(rows,kind):
     out=[]
@@ -179,7 +192,7 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap">
 <style>{css}</style></head><body>
-<header class="top"><div class="w bar"><span class="brand">{_per}</span><span class="mid"><select id="wkSel" aria-label="주차 선택"><option value="{WEEK_ID}" selected>{WEEK_LABEL}</option></select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
+<header class="top"><div class="w bar"><span class="brand">{_per}</span><span class="mid"><select id="wkSel" aria-label="주차 선택"><option value="{WEEK_ID}" selected>{WEEK_MENU}</option></select></span><span class="acts"><button id="viewBtn" type="button">PC</button><button id="themeBtn" type="button">DARK</button></span></div>
 <div class="w intro"><h1 class="tabs"><span class="tb on" aria-current="page">주간 경제 동향</span><span class="tsep" aria-hidden="true">|</span><a class="tb" href="news.html">뉴스</a></h1><p class="ml">종가 기준 · 변동은 전주말(12/18) 종가 대비</p></div></header>
 <nav class="nv"><div class="w"><a href="{TOPA}">핵심 요약</a><a href="#sec-equities">주식</a><a href="#sec-flows">수급</a><a href="#sec-bonds">채권</a><a href="#sec-fx">환율·원자재</a><a href="#sec-crypto">가상자산</a><a href="#sec-macro">거시</a><a href="#sec-realestate">부동산</a><a href="#sec-schedule">일정</a><a href="#sec-finance">업권별 동향</a></div></nav>
 <main class="w">
@@ -222,7 +235,7 @@ if(small()){{r.classList.add('smalldev');let pc=false;try{{pc=sessionStorage.get
 b.addEventListener('click',()=>{{set(!r.classList.contains('pcview'));scrollTo(0,0)}})}}}}</script>
 </body></html>'''
 import weeks_menu as _wm
-out=out.replace('</body></html>',_wm.script(_wm.update(WEEK_ID,WEEK_LABEL))+'</body></html>')
+out=out.replace('</body></html>',_wm.script(_wm.update(WEEK_ID,WEEK_MENU))+'</body></html>')
 from news_add import restack as _rs
 open('index.html','w').write(_rs(out).replace('href="news.html"','href="news.html?v='+BUILD_V+'"'))
 print(len(out))

@@ -3,7 +3,7 @@ import json
 def update(week_id, label, path='weeks.json'):
     try: L=json.load(open(path))
     except Exception: L=[]
-    L=[w for w in L if w['id']!=week_id]+[{'id':week_id,'label':label}]
+    L=[{**w,'label':w['label'].replace(' (진행 중)','')} for w in L if w['id']!=week_id]+[{'id':week_id,'label':label}]
     L.sort(key=lambda w:[int(x) for x in w['id'].split('-')],reverse=True)
     open(path,'w').write(json.dumps(L,ensure_ascii=False))
     return L
