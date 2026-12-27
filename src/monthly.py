@@ -72,7 +72,7 @@ FX = [("원/달러", "한국은행", [1439.0, 1324.8, 1322.7, 1327.7, 1338.1, 13
        "호르무즈 유조선 피격에 급등 후 이스라엘 정권 교체로 긴장 완화"),
       ("국제 금", "Yahoo Finance", [4341.10, 3665.80, 3783.30, 3743.70, 3677.90, 3646.70, D], 1,
        "12/9까지 오른 뒤 연준 추가 인상 전망·강달러에 상승폭 반납")]
-CR = [("BTC", "Yahoo Finance", [87508.83, 59535.66, 45358.29, 46930.45, 45702.83, 49192.81, D], 0,
+CR = [("BTC", "Yahoo Finance", [87508.83, 59535.66, 45358.29, 46930.45, 45702.83, 49187.50, D], 0,
        "NSA 양자내성암호 전환 권고에 암호 해독 공포, 12/3~4 급락")]
 
 core_rows = [row(*EQ[0][:4], chg('pct', EQ[0][2]), EQ[0][4]), row(*EQ[2][:4], chg('pct', EQ[2][2]), EQ[2][4]),
@@ -81,7 +81,11 @@ core_rows = [row(*EQ[0][:4], chg('pct', EQ[0][2]), EQ[0][4]), row(*EQ[2][:4], ch
              row(*FX[2][:4], chg('pct', FX[2][2]), FX[2][4]), row(*CR[0][:4], chg('pct', CR[0][2]), CR[0][4])]
 # ---- 맨 위 '이번 달 핵심' 3줄: 숫자는 표 데이터에서 계산 ----
 _g = lambda rows, name: next(r for r in rows if r[0] == name)[2]
-TOP3 = lambda: []   # 달 진행 중: 월말 확정 후 그 달 핵심 3가지를 씀
+# 달 진행 중에도 매일 갱신: 그날까지 가장 중요한 3가지로 교체, 월말 최종 업데이트 때 확정 (사용자 지정 26/12/27)
+TOP3 = lambda: [
+    f"오픈AI 매출 정체 등 AI 수익성 우려에 12/4·12/11 5%대 급락 후 반등, KOSPI {chg('pct', _g(EQ, 'KOSPI'))}",
+    f"연준 인상(4.25%)·근원 PCE 3년래 최고에 미국채 10Y {chg('bp', _g(BD, '미국채 10Y'))}, 한은 단순매입에 국고채 10Y {chg('bp', _g(BD, '국고채 10Y'))}",
+    f"NSA 양자내성암호 권고에 BTC 12/3~4 △22.9%(월간 {chg('pct', _g(CR, 'BTC'))}), 서울 아파트값 부동산원·KB 모두 하락 전환"]
 _TOP3_NOV = lambda: [
     f"미 중간선거 후 AI 규제 우려·AI주 투매에 KOSPI {chg('pct', _g(EQ, 'KOSPI'))}, S&P500 {chg('pct', _g(EQ, 'S&P500'))}",
     f"나스닥 급락에 안전자산 선호, 한은 인상에도 국고채 10Y {chg('bp', _g(BD, '국고채 10Y'))}",
@@ -181,7 +185,7 @@ resec = realestate.weekly_section("03", MONTH_ID, ev_sale=[("12/14", "dn", "12/1
                                   kb_ev_sale=[("12/14", "dn", "12/14 △0.02% (97주 만에 하락)", "세제 개정안 통과·기준금리 인상 부담에 송파·강남 하락")])
 
 css = open('style2.css').read()
-_t3 = TOP3() if FINAL else ['—', '—', '—']   # 달 진행 중: 핵심 3줄은 '—'로 비워 두고 월말 확정 후 씀
+_t3 = TOP3()   # 진행 중에도 그날까지 가장 중요한 3가지를 보여 줌
 top3 = '<section class="t3" id="top3" aria-label="이번 달 핵심"><b>이번 달 핵심</b><ol>' + ''.join(f'<li>{E(x)}</li>' for x in _t3) + '</ol></section>'
 TOPA = '#top3'
 ver = open('gh/version.txt').read().strip() if os.path.exists('gh/version.txt') else '0'
@@ -200,7 +204,7 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <main class="w">
 {top3}
 <section id="kpi" class="kg">{kpi}</section>
-<p class="basis">일별 그래프는 {ASOF}(목) 종가까지 반영(미국은 현지 날짜, BTC는 {BTC_ASOF}) · 표·카드는 4주 마지막 거래일(12/24) 기준 · 달이 끝날 때까지 매일 갱신 · '이번 달 핵심'은 월말 확정 후 작성</p>
+<p class="basis">일별 그래프는 {ASOF}(목) 종가까지 반영(미국은 현지 날짜, BTC는 {BTC_ASOF}) · 표·카드는 4주 마지막 거래일(12/24) 기준 · '이번 달 핵심' 포함 달이 끝날 때까지 매일 갱신</p>
 {flowsec}
 {macsec}
 {resec}
