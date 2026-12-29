@@ -205,7 +205,7 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <main class="w">
 {top3}
 <section id="kpi" class="kg">{kpi}</section>
-<p class="basis">일별 그래프는 {ASOF}(화) 종가까지 반영(미국은 현지 날짜, BTC는 {BTC_ASOF}) · 표·카드는 4주 마지막 거래일(12/24) 기준 · '이번 달 핵심' 포함 달이 끝날 때까지 매일 갱신</p>
+<p class="basis">일별 그래프는 {ASOF}(화) 종가까지 반영(미국은 현지 날짜, BTC는 {BTC_ASOF}, 12/28 값은 NimbusCalc 일별 종가) · 표·카드는 4주 마지막 거래일(12/24) 기준 · '이번 달 핵심' 포함 달이 끝날 때까지 매일 갱신</p>
 {flowsec}
 {macsec}
 {resec}

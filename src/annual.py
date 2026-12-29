@@ -152,7 +152,7 @@ out = f'''<!DOCTYPE html><html lang="ko"><head>{vc}<meta charset="utf-8"><script
 <main class="w">
 {top3}
 <section id="kpi" class="kg">{kpi}</section>
-<p class="basis">{ASOF} 종가 기준(미국은 현지 날짜, 미국채는 {LB('미국채 10Y')}, BTC는 {LB('BTC')}(UTC)) · 전년말은 국내 25/12/30, 미국 25/12/31 · 원/달러는 15:30 종가 · 코스닥은 월말 자료를 모으는 중이라 이번 판에서 제외</p>
+<p class="basis">{ASOF} 종가 기준(미국은 현지 날짜, 미국채는 {LB('미국채 10Y')}, BTC는 {LB('BTC')}(UTC), 12/28 값은 NimbusCalc 일별 종가) · 전년말은 국내 25/12/30, 미국 25/12/31 · 원/달러는 15:30 종가 · 코스닥은 월말 자료를 모으는 중이라 이번 판에서 제외</p>
 {flowsec}
 
 {macsec}
