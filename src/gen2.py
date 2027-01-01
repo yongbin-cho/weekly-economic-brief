@@ -88,12 +88,12 @@ FX=[("원/달러","한국은행",[1324.8,D,1335.4,1335.8,1330.3,1333.0,D,D],1,
  "12/29 2주 만의 최저 후 12/30 FOMC 의사록 경계 속 달러 강세에 반등"),
 ("WTI","Yahoo Finance",[82.40,D,80.93,79.89,78.93,76.36,80.87,D],1,
  "12/30 원유 재고 급증에 △3.3% 후 12/31 미 이란 재공습 검토 보도에 +5.9%"),
-("국제 금","Yahoo Finance",[3665.80,D,3646.70,3603.10,3564.20,3533.60,D,D],1,
- "연준 의사록서 추가 인상 지지 확인·달러 강세, 3거래일 연속 하락")]
+("국제 금","Yahoo Finance",[3665.80,D,3646.70,3603.10,3564.20,3533.60,3596.70,D],1,
+ "연준 의사록 추가 인상 지지·달러 강세에 12/30까지 하락, 12/31 +1.8% 반등(원인 보도 미확인)")]
 
 for L in (EQ,BD,FX):
     for r in L: del r[2][1]
-CR=[("BTC","Yahoo Finance",[59535.66,D,49856.13,48965.03,48033.1,49938.2,D,D],0,"12/29까지 지정학 불확실성·미국채 10Y 5% 돌파에 약세, 12/30 +4.0% 반등(원인 보도 미확인)"),
+CR=[("BTC","Yahoo Finance",[59535.66,D,49856.13,48965.03,48033.1,49938.2,49322.44,D],0,"12/29까지 지정학 불확실성·미국채 10Y 5% 돌파에 약세, 12/30 +4.0% 반등 후 12/31 △1.2%(원인 보도 미확인)"),
 ("USDT 시가총액","CoinGecko",[1735.19,D,1698.42,1692.10,D,D,D,D],1,"소폭 감소(별도 원인 보도 없음), 12/29 열은 CoinGecko 확인 후 반영"),
 ("USDC 시가총액","CoinGecko",[691.30,D,692.94,692.23,D,D,D,D],1,"보합(별도 원인 보도 없음), 12/29 열은 CoinGecko 확인 후 반영")]
 for r in CR: del r[2][1]
@@ -160,12 +160,12 @@ for lab,dt,r,kind,dp,suf in KPI:
 SUM_EQ="KOSPI는 12/28 수출통제법 발효 확정·대주주 양도세 회피 매도에 급락한 뒤 12/29 반등했으나, 12/30 미 반도체주 약세와 메모리 피크아웃 우려로 다시 내려 주간 [[KOSPI]]. KOSDAQ은 바이오·2차전지 저가 매수와 순환매에 주간 [[KOSDAQ]]. 미국은 쿠바 공습·중국 CXMT 경쟁 우려에 이어 12/31 미국의 이란 재공습 검토 보도로 유가·금리가 급등해 4일 연속 하락, 주간 S&P500 [[S&P500]], NASDAQ [[NASDAQ]]."
 SUM_FL="이번 주 코스피 외국인 [[KOSPI 외국인:s]], 기관 [[KOSPI 기관:s]]. 개인은 12/28 대주주 양도세 회피 매도로 2조1,605억원 순매도 후 12/29 5,429억원, 12/30 1조1,406억원 순매수. 코스닥은 외국인 [[KOSDAQ 외국인:s]], 기관 [[KOSDAQ 기관:s]]."
 SUM_BD="국고채는 12/29 전 구간 금리가 오른 뒤 12/30 외국인 국채선물 매수에 장기물 중심으로 내려 주간 3Y [[국고채 3Y]], 10Y [[국고채 10Y]]. 미국채 10Y는 12/31 미국의 이란 재공습 검토 보도에 유가가 급등하고 연준 추가 인상 우려가 커져 [[미국채 10Y:v]]%(주간 [[미국채 10Y]])로 마감."
-SUM_FX="원/달러는 12/29 장중 2주 만의 최저까지 내린 뒤 12/30 FOMC 의사록 경계감 속 달러 강세에 [[원/달러:v]]원(주간 [[원/달러]]). WTI는 12/30 미 원유 재고 급증에 내렸다가 12/31 미국의 이란 재공습 검토 보도에 5.9% 급등해 주간 [[WTI]]. 금은 연준 의사록에서 추가 인상 지지가 확인되고 달러가 강세를 보여 12/30까지 [[국제 금]]."
-SUM_CR="BTC는 쿠바 공습에 따른 지정학 불확실성과 미국채 10Y 5% 돌파로 12/29까지 내렸다가, 12/30 연준 매파 의사록에도 4.0% 반등해 [[BTC:v]]달러(주간 [[BTC]], 반등 원인 보도는 미확인). 12/28 기준 USDT 시가총액 [[USDT 시가총액:v]]억달러, USDC [[USDC 시가총액:v]]억달러."
+SUM_FX="원/달러는 12/29 장중 2주 만의 최저까지 내린 뒤 12/30 FOMC 의사록 경계감 속 달러 강세에 [[원/달러:v]]원(주간 [[원/달러]]). WTI는 12/30 미 원유 재고 급증에 내렸다가 12/31 미국의 이란 재공습 검토 보도에 5.9% 급등해 주간 [[WTI]]. 금은 연준 의사록에서 추가 인상 지지가 확인되고 달러가 강세를 보여 12/30까지 내렸다가 12/31 1.8% 반등해 주간 [[국제 금]]."
+SUM_CR="BTC는 쿠바 공습에 따른 지정학 불확실성과 미국채 10Y 5% 돌파로 12/29까지 내렸다가, 12/30 연준 매파 의사록에도 4.0% 반등한 뒤 12/31 1.2% 내려 [[BTC:v]]달러(주간 [[BTC]], 12/30~31 등락 원인 보도는 미확인). 12/28 기준 USDT 시가총액 [[USDT 시가총액:v]]억달러, USDC [[USDC 시가총액:v]]억달러."
 # ---- 맨 위 '이번 주 핵심' 3줄: 시장 숫자는 같은 자리표시자 사용 ----
 TOP3=["미 대중 반도체 수출통제법 발효 임박·메모리 피크아웃 우려에 KOSPI [[KOSPI]], NASDAQ [[NASDAQ]]",
       "미 이란 재공습 검토 보도에 유가 급등, 미국채 10Y [[미국채 10Y]] 올라 [[미국채 10Y:v]]%",
-      "바이오·2차전지 저가 매수와 순환매에 KOSDAQ [[KOSDAQ]], 12/30 779선 마감"]
+      "AI 메모리 수요에 12월 반도체 수출 258.5% 급증, 26년 수출 첫 1조 달러 돌파"]
 # 사용자 지정(26/12/22): 핵심 3줄·업권별 동향·뉴스는 지표 업데이트 때마다 그 주 기사로 함께 갱신, 더 중요한 기사가 나오면 교체.
 # 새 주 첫 업데이트 전 등 쓸 내용이 없을 때만 TOP3=[] → 박스 유지, "—" 세 줄 표시
 _t3=[T(x) for x in TOP3] if TOP3 else ['—','—','—']
@@ -198,7 +198,7 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 <main class="w">
 {top3}
 <section id="kpi" class="kg">{kpi}</section>
-<p class="basis">국내 지표는 12/30(수) 올해 마지막 거래일 종가, 미국 지표는 12/31(현지) 종가까지 반영(국제 금 12/31 결산가는 확인 후 반영) · 12/31 국내 연말 휴장, 1/1 국내·미국 휴장 · BTC는 12/30(UTC)까지(12/28은 NimbusCalc, 12/29·30은 CoinGlass 일별 종가, 전주말 열은 12/25) · USDT·USDC 시가총액은 12/28까지</p>
+<p class="basis">국내 지표는 12/30(수) 올해 마지막 거래일 종가, 미국 지표는 12/31(현지) 종가까지 반영 · 12/31 국내 연말 휴장, 1/1 국내·미국 휴장 · BTC는 12/31(UTC)까지(12/28은 NimbusCalc, 12/29·30은 CoinGlass 일별 종가, 12/31은 Yahoo 일별 종가(Admiral Markets 인용), 전주말 열은 12/25) · USDT·USDC 시가총액은 12/28까지</p>
 {sec("sec-equities","01","주식시장","단위: pt, %",table(eq_rows,"전주말<br>대비")+summary(T(SUM_EQ)))}
 {sec("sec-flows","02","국내 증시 수급","단위: 억원",table(fl_rows,"12/28~1/1<br>누적").replace("전주말<span></span>","전주말<span>12/21~24 누적</span>",1)+summary(T(SUM_FL)))}
 {sec("sec-bonds","03","채권시장","단위: %, bp",table(bd_rows,"전주말<br>대비")+summary(T(SUM_BD)))}
@@ -218,7 +218,7 @@ out=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>try{{
 <tr><th scope="row">매수우위지수 <em>기준 100</em></th><td>—</td><td>40.2 <span class="dn">(△2.1p)</span></td><td class="rs">집값 하락세에 매수 심리 위축, 5주 연속 하락</td></tr>
 </tbody></table></div><p class="note">매수우위지수는 KB부동산만 집계</p></section>
 <section class="card" id="sec-schedule"><header class="sh"><span class="sn">08</span><h2>주요 일정·이벤트<span class="hu">(한국시간 기준)</span></h2></header>
-<div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">국가</th><th>일시</th><th>발표</th><th>결과</th><th>영향</th></tr></thead><tbody><tr><th scope="row" rowspan="3">한국</th><td class="dt">12/28</td><td class="ev">결산배당 매수·대주주 양도세 회피 매도 시한</td><td>대주주 기준 종목당 50억원 유지, 개인 2조1,605억원 순매도</td><td>KOSPI △2.0%(수출통제법 악재 겹침)</td></tr><tr><td class="dt">12/30</td><td class="ev">올해 증시 마지막 거래일</td><td>KOSPI 5,177.80, 연간 +22.9%(1/4 10시 개장)</td><td>—</td></tr><tr><td class="dt">12/31</td><td class="ev">12월 소비자물가</td><td>전년동월비 2.9%, 근원 3.0%로 4개월 만에 3%대</td><td>—</td></tr><tr><th scope="row" rowspan="4">미국</th><td class="dt">12/27(현지)</td><td class="ev">트럼프, 반도체 수출통제법 서명 없이 발효 허용</td><td>서명·거부권 모두 안 해 1/1 전후 자동 발효 전망</td><td>12/28 SK하이닉스 △3.7%, KOSPI △2.0%</td></tr><tr><td class="dt">12/28(현지)</td><td class="ev">미국, 쿠바 아바나 군사시설 공습</td><td>정밀폭탄 32발로 항구 인근 창고 4곳 타격</td><td>NASDAQ △0.4%, 원/달러 장 마감 후 1,340원 돌파</td></tr><tr><td class="dt">12/31 04:00</td><td class="ev">12월 FOMC 의사록 공개</td><td>거의 모든 참석자 추가 인상 적절, 일부 50bp 검토</td><td>달러 유로 대비 22개월 최고, 금 5주 만의 최저</td></tr><tr><td class="dt">12/31(현지)</td><td class="ev">미, 이란 재공습 검토 보도(NYT)</td><td>대규모 군사행동 재개 검토, 최종 결정은 아직</td><td>WTI +5.9%, 미국채 10Y 5.21%, S&amp;P500 △0.9%</td></tr></tbody></table></div></section>
+<div class="tw"><table class="s ev"><colgroup><col style="width:64px"><col style="width:104px"><col style="width:170px"><col><col></colgroup><thead><tr><th class="c0">국가</th><th>일시</th><th>발표</th><th>결과</th><th>영향</th></tr></thead><tbody><tr><th scope="row" rowspan="4">한국</th><td class="dt">12/28</td><td class="ev">결산배당 매수·대주주 양도세 회피 매도 시한</td><td>대주주 기준 종목당 50억원 유지, 개인 2조1,605억원 순매도</td><td>KOSPI △2.0%(수출통제법 악재 겹침)</td></tr><tr><td class="dt">12/30</td><td class="ev">올해 증시 마지막 거래일</td><td>KOSPI 5,177.80, 연간 +22.9%(1/4 10시 개장)</td><td>—</td></tr><tr><td class="dt">12/31</td><td class="ev">12월 소비자물가</td><td>전년동월비 2.9%, 근원 3.0%로 4개월 만에 3%대</td><td>—</td></tr><tr><td class="dt">1/1</td><td class="ev">12월·연간 수출입동향</td><td>12월 수출 1,413억달러(+103.3%), 반도체 +258.5%</td><td>—</td></tr><tr><th scope="row" rowspan="4">미국</th><td class="dt">12/27(현지)</td><td class="ev">트럼프, 반도체 수출통제법 서명 없이 발효 허용</td><td>서명·거부권 모두 안 해 1/1 전후 자동 발효 전망</td><td>12/28 SK하이닉스 △3.7%, KOSPI △2.0%</td></tr><tr><td class="dt">12/28(현지)</td><td class="ev">미국, 쿠바 아바나 군사시설 공습</td><td>정밀폭탄 32발로 항구 인근 창고 4곳 타격</td><td>NASDAQ △0.4%, 원/달러 장 마감 후 1,340원 돌파</td></tr><tr><td class="dt">12/31 04:00</td><td class="ev">12월 FOMC 의사록 공개</td><td>거의 모든 참석자 추가 인상 적절, 일부 50bp 검토</td><td>달러 유로 대비 22개월 최고, 금 5주 만의 최저</td></tr><tr><td class="dt">12/31(현지)</td><td class="ev">미, 이란 재공습 검토 보도(NYT)</td><td>대규모 군사행동 재개 검토, 최종 결정은 아직</td><td>WTI +5.9%, 미국채 10Y 5.21%, S&amp;P500 △0.9%</td></tr></tbody></table></div></section>
 <section class="card" id="sec-finance"><header class="sh"><span class="sn">09</span><h2>업권별 주요 동향</h2></header>
 <div class="tw"><table class="s ev"><colgroup><col style="width:88px"><col><col></colgroup><thead><tr><th class="c0">업권</th><th>주요 뉴스</th><th>업계 영향</th></tr></thead><tbody>{fin_rows}</tbody></table></div></section>
 </main>
